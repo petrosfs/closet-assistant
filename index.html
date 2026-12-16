@@ -53,6 +53,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips.scroll::-webkit-scrollbar{display:none}
 .chips.scroll>*{flex:none;white-space:nowrap}
 .sw.sm{width:36px}
+.clobar{padding-bottom:8px}.clobar .chip{border-radius:12px;font-weight:600}
+.cb{position:absolute;right:5px;top:5px;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(0,0,0,.62);color:#fff;border-radius:8px;padding:2px 6px;font-size:11px;line-height:1.3}
+.tile[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:-3px}
+.tile[aria-pressed=true]::after{content:'✓';position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;line-height:24px;text-align:center}
+.selbar{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+.selbar .row{margin-top:8px}.selbar .btn{padding:10px 12px}
+.clorow{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.clorow .t{flex:1;min-width:0;overflow-wrap:anywhere}
 .sech{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:14px 16px 8px;font-size:16px;color:var(--ink)}
 .sech span{color:var(--mut);font-size:13px}
 .fx{margin:0 16px 12px;padding:2px 12px 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
@@ -221,6 +228,16 @@ learnReset:'Σβήσε ό,τι έμαθα',learnResetQ:'Θα σβηστούν ό
 learnedColor:'Το πρότεινα από όσα μου έχεις δείξει πριν.',learnedCat:'Βοήθησαν και όσα έχεις επιβεβαιώσει πριν.',
 back:'Πίσω',subs:{athletic:'Αθλητικά',sneakers:'Sneakers',boots:'Μπότες',ankle:'Μποτάκια',heels:'Τακούνια',platform:'Πλατφόρμες',flats:'Μπαλαρίνες / Flats',sandals:'Σανδάλια / Σαγιονάρες',loafers:'Loafers / Μοκασίνια',mules:'Mules / Σαμπό',espadrilles:'Εσπαντρίγιες',slippers:'Παντόφλες',rainboots:'Γαλότσες',tunic:'Τουνίκ',wraptop:'Κρουαζέ τοπ (wrap)',cargo:'Cargo',palazzo:'Παντελόνα / palazzo',bermuda:'Βερμούδα',skort:'Φούστα-σορτς',parka:'Παρκά',fleece:'Fleece',overshirt:'Overshirt / πουκάμισο-μπουφάν',poncho:'Πόντσο / κάπα',kimono:'Κιμονό / ζακέτα-ρόμπα',fur:'Γούνινο',beret:'Μπερές',bucket:'Bucket hat',headband:'Κορδέλα μαλλιών',wallet:'Πορτοφόλι',suitcase:'Βαλίτσα / ταξιδιωτική',bikini:'Μπικίνι',swimsuit:'Ολόσωμο μαγιό',coverup:'Παρεό / cover-up',pajamas:'Πιτζάμες',nightgown:'Νυχτικό',robe:'Ρόμπα',lounge:'Σετ σπιτιού',tshirt:'T-shirt',longsleeve:'Μακρυμάνικο',tank:'Αμάνικο / Τοπάκι',crop:'Crop top',bustier:'Μπουστάκι / στράπλες',bodysuit:'Κορμάκι',blouse:'Μπλούζα',shirt:'Πουκάμισο',polo:'Polo',sweater:'Πουλόβερ',turtleneck:'Ζιβάγκο',sweatshirt:'Φούτερ crewneck',hoodie:'Φούτερ με κουκούλα',sportstop:'Αθλητικό τοπ',jeans:'Τζιν',trousers:'Παντελόνι',sweatpants:'Φόρμα / joggers',shorts:'Σορτς',skirtmini:'Φούστα κοντή',skirtmidi:'Φούστα μίντι',skirtlong:'Φούστα μακριά',leggings:'Κολάν',dressmini:'Φόρεμα κοντό',dressmidi:'Φόρεμα μίντι',dressmaxi:'Φόρεμα μακρύ',jumplong:'Ολόσωμη μακριά',romper:'Ολόσωμο σορτς',overalls:'Σαλοπέτα',jacket:'Τζάκετ / Μπουφάν',coat:'Παλτό',trench:'Καμπαρντίνα',puffer:'Φουσκωτό μπουφάν',puffercoat:'Φουσκωτό παλτό (μακρύ)',blazer:'Σακάκι',cardigan:'Ζακέτα',vest:'Γιλέκο',raincoat:'Αδιάβροχο / αντιανεμικό',handbag:'Τσάντα χειρός / ώμου',tote:'Τσάντα tote / shopper',crossbody:'Τσάντα χιαστί',backpack:'Σακίδιο πλάτης',clutch:'Clutch / Φάκελος',beltbag:'Τσαντάκι μέσης',cap:'Τζόκεϊ',beanie:'Σκούφος',sunhat:'Καπέλο ήλιου / ψάθινο',fedora:'Ρεπούμπλικα'},subQs:{top:'Τι είδους πάνω μέρος;',bottom:'Τι είδους κάτω μέρος;',dress:'Τι είδους φόρεμα;',jumpsuit:'Τι είδους ολόσωμη;',outer:'Τι είδους εξωτερικό;',shoes:'Τι είδος παπουτσιού;',bag:'Τι είδους τσάντα;',hat:'Τι είδους καπέλο;',swim:'Τι είδους μαγιό;',homewear:'Τι ρούχο σπιτιού;'},patCols:'Χρώματα με μοτίβο',foldLess:'▴ Λιγότερα',foldAdd:'＋ Πρόσθεσε',editB:'✎ Επεξεργασία',wantWear:'✨ Πρότεινε συνδυασμό με αυτό',costPer:v=>`Κόστος ανά φορά: ${v}`,priceL:'Τιμή',brandL:'Μάρκα',colOpen:'🎨 Αλλαγή χρώματος',colClose:'▴ Κλείσιμο παλέτας',eyeOn:'🎯 Δειγματολήπτης',eyeDone:'✓ Τέλος δειγματοληψίας',eyeHint:'Πάτα πάνω στη φωτογραφία, στο σημείο με το χρώμα που θέλεις. Μπορείς να ξαναπατήσεις σε άλλο σημείο.',eyeHintMulti:'Κάθε πάτημα σε νέο χρώμα το προσθέτει (έως 5).',eyeMiss:'Πάτα πάνω στο ρούχο, όχι στο φόντο.',eyeGot:'Δείγμα',dupNo:'Δεν είναι το ίδιο (θα το θυμάμαι)',
 navs:{all:'Όλα',top:'👚 Πάνω',bottom:'👖 Κάτω',one:'👗 Φορέματα',outer:'🧥 Εξωτερικά',shoes:'👟 Παπούτσια',home:'🏖️ Μαγιό & σπίτι',acc:'👜 Αξεσουάρ'},
+cloM:'🏠 Ντουλάπες',cloDef:'Η ντουλάπα μου',cloAll:'Όλες',cloMe:'🎒 Μαζί μου',cloAdd:'+ Νέα ντουλάπα',cloNew:'Νέα ντουλάπα',cloEdit:'Επεξεργασία ντουλάπας',cloName:'Όνομα',cloNamePh:'π.χ. Αθήνα, Εξοχικό',
+cloCity:'Πόλη για τον καιρό (προαιρετικό)',cloNoCity:'χωρίς πόλη',cloOn:'ενεργή',
+cloIntro:'Αν έχεις ρούχα σε περισσότερα από ένα σπίτια ή ντουλάπες, πρόσθεσέ τες εδώ. Οι προτάσεις γίνονται μόνο από την ενεργή ντουλάπα, με τον καιρό της πόλης της.',
+cloMeNote:'🎒 «Μαζί μου»: όσα κομμάτια σημειώσεις έτσι (π.χ. ρολόι, τσάντα) προτείνονται σε όποια ντουλάπα κι αν είσαι. Το ορίζεις εσύ σε κάθε κομμάτι.',
+cloNeed:'Γράψε ένα όνομα.',cloSame:'Υπάρχει ήδη ντουλάπα με αυτό το όνομα.',cloMax:'Έχεις φτάσει το όριο των ντουλαπών.',
+cloDel:'Διαγραφή ντουλάπας',cloDelQ:n=>`Να διαγραφεί η ντουλάπα «${n}»;`,cloDelTo:n=>n===1?'Έχει 1 κομμάτι. Σε ποια ντουλάπα να πάει;':`Έχει ${n} κομμάτια. Σε ποια ντουλάπα να πάνε;`,cloDelToQ:(a,b)=>`Τα κομμάτια θα πάνε στο «${b}» και η ντουλάπα «${a}» θα διαγραφεί. Συνέχεια;`,
+cloQ:'Σε ποια ντουλάπα;',cloL:'Ντουλάπα',cloMixed:'Σε διαφορετικές ντουλάπες:',cloElse:n=>n===1?'Βρέθηκε 1 σε άλλη ντουλάπα':`Βρέθηκαν ${n} σε άλλες ντουλάπες`,meEmpty:'Δεν έχεις σημειώσει κομμάτια ως «Μαζί μου». Άνοιξε ένα κομμάτι και πάτα «Μετακίνηση».',
+moveB:'Μετακίνηση',moveQ:n=>n===1?'Πού να μετακινηθεί το κομμάτι;':`Πού να μετακινηθούν τα ${n} κομμάτια;`,moved:(n,c)=>n===1?`1 κομμάτι μετακινήθηκε: ${c}.`:`${n} κομμάτια μετακινήθηκαν: ${c}.`,selB:'Επιλογή',selN:n=>n===1?'1 επιλεγμένο':`${n} επιλεγμένα`,selAll:'Όλα όσα φαίνονται',
+dupIn:c=>`Βρίσκεται στο: ${c}.`,dupMove:c=>`Είναι το ίδιο: μετακίνησέ το στο «${c}»`,
+packFrom:'Από ποια ντουλάπα;',packTo:'Πού πηγαίνεις;',packElse:'Αλλού',packThere:c=>`Υπάρχουν ήδη στο «${c}»:`,packAllThere:'Ό,τι χρειάζεσαι υπάρχει ήδη εκεί.',packToNo:'Η ντουλάπα προορισμού δεν έχει πόλη, οπότε θα θεωρηθεί μέτριος καιρός.',packToFail:'Δεν μπόρεσα να φέρω τον καιρό του προορισμού, οπότε θεωρήθηκε μέτριος.',packMove:(n,c)=>`Μετακίνηση των ${n} τσεκαρισμένων στο «${c}»`,packMoveHint:c=>`Πάτα το μόλις ετοιμάσεις τη βαλίτσα, για να περάσουν στο «${c}». Τα «Μαζί μου» δεν αλλάζουν.`,stClo:'Ανά ντουλάπα',
 filtersB:'Φίλτρα',fColor:'Χρώμα',fSeason:'Εποχή',fOcc:'Περίσταση',fPat:'Σχέδιο',fSort:'Ταξινόμηση',sorts:{new:'Νεότερα',old:'Παλαιότερα',most:'Πιο φορεμένα',least:'Λιγότερο φορεμένα'},fClear:'Καθαρισμός φίλτρων',nItems:n=>n===1?'1 είδος':`${n} είδη`,noSub:'Χωρίς είδος',
 detectedN:n=>`Ανίχνευσα ${n} χρώματα:`,onlyFirst:c=>`Μόνο ${c}`,mainCol:'κύριο',multiHint:'Για περισσότερα από ένα χρώματα, διάλεξε πρώτα σχέδιο (π.χ. Ριγέ, Φλοράλ, Πολύχρωμο).',multiOn:'Μπορείς να διαλέξεις έως 5 χρώματα. Το πρώτο είναι το κύριο. Πάτα ξανά σε ένα χρώμα για να το αφαιρέσεις.',
 autoNote:'✨ Συμπλήρωσα αυτόματα ό,τι έχει αστεράκι. Έλεγξέ τα και διόρθωσε ό,τι δεν ισχύει.',optQ:'Προαιρετικά',addPrice:'＋ Τιμή αγοράς',addBrand:'＋ Μάρκα',changePhoto:'📷 Αλλαγή φωτογραφίας',addPhoto:'📷 Προσθήκη φωτογραφίας',discardQ:'Να κλείσει χωρίς αποθήκευση;',
@@ -311,6 +328,16 @@ learnReset:'Erase what I learned',learnResetQ:'This erases what I learned from y
 learnedColor:'Suggested based on what you showed me before.',learnedCat:'What you confirmed before also helped.',
 back:'Back',subs:{athletic:'Athletic shoes',sneakers:'Sneakers',boots:'Boots',ankle:'Ankle boots',heels:'Heels',platform:'Platforms',flats:'Ballet flats / Flats',sandals:'Sandals / Flip-flops',loafers:'Loafers / Moccasins',mules:'Mules / Clogs',espadrilles:'Espadrilles',slippers:'Slippers',rainboots:'Rain boots',tunic:'Tunic',wraptop:'Wrap top',cargo:'Cargo pants',palazzo:'Wide-leg / palazzo',bermuda:'Bermuda shorts',skort:'Skort',parka:'Parka',fleece:'Fleece',overshirt:'Overshirt / shacket',poncho:'Poncho / cape',kimono:'Kimono / duster cardigan',fur:'Fur coat',beret:'Beret',bucket:'Bucket hat',headband:'Headband',wallet:'Wallet',suitcase:'Suitcase / travel bag',bikini:'Bikini',swimsuit:'One-piece swimsuit',coverup:'Cover-up / sarong',pajamas:'Pyjamas',nightgown:'Nightgown',robe:'Robe',lounge:'Lounge set',tshirt:'T-shirt',longsleeve:'Long-sleeve top',tank:'Tank top',crop:'Crop top',bustier:'Bustier / strapless',bodysuit:'Bodysuit',blouse:'Blouse',shirt:'Shirt',polo:'Polo shirt',sweater:'Sweater',turtleneck:'Turtleneck',sweatshirt:'Crewneck sweatshirt',hoodie:'Hoodie',sportstop:'Sports top',jeans:'Jeans',trousers:'Trousers',sweatpants:'Sweatpants / joggers',shorts:'Shorts',skirtmini:'Short skirt',skirtmidi:'Midi skirt',skirtlong:'Long skirt',leggings:'Leggings',dressmini:'Short dress',dressmidi:'Midi dress',dressmaxi:'Long dress',jumplong:'Long jumpsuit',romper:'Romper / playsuit',overalls:'Overalls / dungarees',jacket:'Jacket',coat:'Coat',trench:'Trench coat',puffer:'Puffer jacket',puffercoat:'Puffer coat (long)',blazer:'Blazer',cardigan:'Cardigan',vest:'Vest',raincoat:'Raincoat / windbreaker',handbag:'Handbag',tote:'Tote / shopper',crossbody:'Crossbody bag',backpack:'Backpack',clutch:'Clutch',beltbag:'Belt bag',cap:'Cap',beanie:'Beanie',sunhat:'Sun hat',fedora:'Fedora'},subQs:{top:'What kind of top?',bottom:'What kind of bottom?',dress:'What kind of dress?',jumpsuit:'What kind of jumpsuit?',outer:'What kind of outerwear?',shoes:'What kind of shoes?',bag:'What kind of bag?',hat:'What kind of hat?',swim:'What kind of swimwear?',homewear:'What kind of loungewear?'},patCols:'Pattern colours',foldLess:'▴ Less',foldAdd:'＋ Add',editB:'✎ Edit',wantWear:'✨ Suggest outfits with this',costPer:v=>`Cost per wear: ${v}`,priceL:'Price',brandL:'Brand',colOpen:'🎨 Change colour',colClose:'▴ Close palette',eyeOn:'🎯 Eyedropper',eyeDone:'✓ Done sampling',eyeHint:'Tap the photo where the colour you want is. You can tap again somewhere else.',eyeHintMulti:'Each tap on a new colour adds it (up to 5).',eyeMiss:'Tap on the item, not the background.',eyeGot:'Sample',dupNo:'Not the same (remember this)',
 navs:{all:'All',top:'👚 Tops',bottom:'👖 Bottoms',one:'👗 Dresses',outer:'🧥 Outerwear',shoes:'👟 Shoes',home:'🏖️ Swim & home',acc:'👜 Accessories'},
+cloM:'🏠 Closets',cloDef:'My closet',cloAll:'All',cloMe:'🎒 With me',cloAdd:'+ New closet',cloNew:'New closet',cloEdit:'Edit closet',cloName:'Name',cloNamePh:'e.g. City flat, Summer house',
+cloCity:'City for the weather (optional)',cloNoCity:'no city',cloOn:'active',
+cloIntro:'If you keep clothes in more than one home or closet, add them here. Suggestions only use the active closet, with the weather of its city.',
+cloMeNote:'🎒 “With me”: items you mark this way (e.g. a watch or a bag) are suggested in whichever closet you are. You decide this for each item.',
+cloNeed:'Enter a name.',cloSame:'There is already a closet with this name.',cloMax:'You have reached the limit of closets.',
+cloDel:'Delete closet',cloDelQ:n=>`Delete the closet “${n}”?`,cloDelTo:n=>n===1?'It has 1 item. Which closet should it go to?':`It has ${n} items. Which closet should they go to?`,cloDelToQ:(a,b)=>`The items will go to “${b}” and the closet “${a}” will be deleted. Continue?`,
+cloQ:'Which closet?',cloL:'Closet',cloMixed:'In different closets:',cloElse:n=>n===1?'1 found in another closet':`${n} found in other closets`,meEmpty:'You have not marked any items as “With me”. Open an item and tap “Move”.',
+moveB:'Move',moveQ:n=>n===1?'Where should the item go?':`Where should the ${n} items go?`,moved:(n,c)=>n===1?`1 item moved: ${c}.`:`${n} items moved: ${c}.`,selB:'Select',selN:n=>`${n} selected`,selAll:'All shown',
+dupIn:c=>`It is in: ${c}.`,dupMove:c=>`Same item: move it to “${c}”`,
+packFrom:'From which closet?',packTo:'Where are you going?',packElse:'Somewhere else',packThere:c=>`Already at “${c}”:`,packAllThere:'Everything you need is already there.',packToNo:'The destination closet has no city, so mild weather is assumed.',packToFail:'Could not fetch the weather at the destination, so mild weather was assumed.',packMove:(n,c)=>`Move the ${n} ticked to “${c}”`,packMoveHint:c=>`Tap it once your suitcase is ready, to move them to “${c}”. “With me” items do not change.`,stClo:'By closet',
 filtersB:'Filters',fColor:'Colour',fSeason:'Season',fOcc:'Occasion',fPat:'Pattern',fSort:'Sort',sorts:{new:'Newest',old:'Oldest',most:'Most worn',least:'Least worn'},fClear:'Clear filters',nItems:n=>n===1?'1 item':`${n} items`,noSub:'No type',
 detectedN:n=>`I detected ${n} colours:`,onlyFirst:c=>`Only ${c}`,mainCol:'main',multiHint:'For more than one colour, pick a pattern first (e.g. Striped, Floral, Multicolour).',multiOn:'You can pick up to 5 colours. The first is the main one. Tap a colour again to remove it.',
 autoNote:'✨ I filled in everything marked with a star. Check it and fix whatever is wrong.',optQ:'Optional',addPrice:'＋ Purchase price',addBrand:'＋ Brand',changePhoto:'📷 Change photo',addPhoto:'📷 Add photo',discardQ:'Close without saving?',
@@ -523,12 +550,63 @@ function cleanPlan(a){const m=new Map();
  return [...m.values()].sort((a,b)=>a.d<b.d?-1:1).slice(-90)}
 let PLAN=(()=>{try{return cleanPlan(JSON.parse(ls.get('plan'))).filter(p=>p.d>=today())}catch(e){return []}})();
 const savePlan=()=>ls.set('plan',JSON.stringify(PLAN));
-function loadLoc(){try{const o=JSON.parse(ls.get('loc'));if(o&&typeof o.name==='string'&&Number.isFinite(o.lat)&&Number.isFinite(o.lon))return {name:o.name,lat:o.lat,lon:o.lon,mine:o.mine===true}}catch(e){}return null}
+/* ---------- closets ----------
+   CLO: the user's closets [{id,name,loc}]; the first one always exists (an empty name shows as T.cloDef) and also owns the items that have
+   no closet yet or whose closet is unknown. Item field clo: a closet id, or 'me' = goes wherever the user is (only the user sets it).
+   S.clo is the active closet (suggestions, weather, new items); S.view is what the closet tab shows: 'clo' the active one, 'all' or 'me'.
+   With a single closet nothing of this appears on screen. */
+const CLO_MAX=12,CLO_RE=/^c\w{1,24}$/;
+const cleanLoc=o=>o&&typeof o.name==='string'&&o.name.length<200&&Number.isFinite(o.lat)&&Number.isFinite(o.lon)?{name:o.name,lat:o.lat,lon:o.lon,mine:o.mine===true}:null;
+const cleanCloName=x=>String(x||'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,30);
+function cleanClo(a){const m=new Map();
+ for(const c of Array.isArray(a)?a:[])if(c&&typeof c.id==='string'&&CLO_RE.test(c.id)&&!m.has(c.id))m.set(c.id,{id:c.id,name:typeof c.name==='string'?cleanCloName(c.name):'',loc:cleanLoc(c.loc)});
+ return [...m.values()].slice(0,40)}
+// the single location of earlier versions becomes the location of the first closet
+function loadLoc(){try{return cleanLoc(JSON.parse(ls.get('loc')))}catch(e){return null}}
+let CLO=(()=>{let a=[];try{a=cleanClo(JSON.parse(ls.get('closets')))}catch(e){}return a.length?a:[{id:'c1',name:'',loc:loadLoc()}]})();
+const saveClo=()=>ls.set('closets',JSON.stringify(CLO));
+const multi=()=>CLO.length>1;
+const cloById=id=>CLO.find(c=>c.id===id);
+const cloName=id=>id==='me'?T.cloMe:((cloById(id)||{}).name||T.cloDef);
+const cloOf=i=>i.clo==='me'||cloById(i.clo)?i.clo:CLO[0].id;
+const inClo=(i,id)=>{const c=cloOf(i);return c===id||c==='me'};
+const poolOf=id=>S.items.filter(i=>inClo(i,id));
+const vItems=()=>!multi()||S.view==='all'?S.items:S.view==='me'?S.items.filter(i=>cloOf(i)==='me'):poolOf(S.clo);
+const mustItem=()=>S.must&&poolOf(S.clo).find(i=>i.id===S.must)||null;
+const locName=l=>l.mine?T.myLoc:l.name;
+function resetWx(){S.wxAll=null;S.wxErr='';S.editLoc=false;S.geo=[];S.geoMsg='';S.q='';S.outfits=null;S.msg=''}
+function setClo(id){
+ const c=cloById(id);if(!c)return;
+ S.view='clo';S.sel=null;
+ if(S.clo===id&&S.loc===c.loc)return;
+ S.clo=id;ls.set('clo',id);S.loc=c.loc;resetWx();
+ if(S.must&&!mustItem())S.must=null;
+ if(S.pack){S.pack.list=null;if(S.pack.to===id)S.pack.to=''}}
+function setLoc(l,id){const c=cloById(id||S.clo);if(!c)return;c.loc=l;saveClo();if(c.id===S.clo){S.loc=l;resetWx()}}
+async function moveItems(ids,to){
+ if(to!=='me'&&!cloById(to))return 0;
+ let n=0;
+ for(const id of ids){const it=S.items.find(i=>i.id===id);if(it&&cloOf(it)!==to){await dbPut({...it,clo:to});n++}}
+ if(n){await reload();S.outfits=null;if(S.must&&!mustItem())S.must=null}
+ return n}
+// Backup: closets that are not here are added; one that is here keeps its own name and city and only fills what is empty.
+function mergeClo(a){
+ if(!a.length)return;
+ if(!S.items.length&&CLO.length===1&&!CLO[0].name&&!CLO[0].loc)CLO=a;
+ else for(const c of a){const o=cloById(c.id);if(o){if(!o.name)o.name=c.name;if(!o.loc)o.loc=c.loc}else CLO.push(c)}
+ saveClo();const c=cloById(S.clo)||CLO[0];S.clo=c.id;S.loc=c.loc;resetWx()}
+// Where a saved outfit is: one closet, or a warning when its pieces are in different ones.
+function whereNote(list){
+ if(!multi())return '';
+ const n={};for(const i of list){const c=cloOf(i);if(c!=='me')n[c]=(n[c]||0)+1}
+ const k=Object.keys(n);if(!k.length)return '';
+ return k.length===1?`<div class="small" style="margin-bottom:6px">🏠 ${esc(cloName(k[0]))}</div>`
+  :`<div class="small" style="margin-bottom:6px;color:var(--acc)">⚠️ ${T.cloMixed} ${k.map(x=>esc(cloName(x))+' ('+n[x]+')').join(', ')}</div>`}
 const AGES=['u13','13-17','18-29','30-44','45-59','60+'];
 const S={tab:'closet',nav:'all',subF:'',fx:{col:'',ssn:'',occ:'',pat:'',sort:'new'},fOpen:false,items:[],outer:false,outfits:null,msg:'',menu:false,
  gender:['female','male','other'].includes(ls.get('gender'))?ls.get('gender'):null,
  age:AGES.includes(ls.get('age'))?ls.get('age'):null,ageOn:ls.get('ageOn')!=='0',
- occ:'casual',must:null,mood:'',ml:ls.get('ml')==='1',pal:ls.get('pal')==='1',bg:ls.get('bg')==='1',loc:loadLoc(),editLoc:false,q:'',geo:[],geoMsg:'',geoBusy:false,day:0,wxAll:null,wxErr:'',wxT:0};
+ occ:'casual',must:null,mood:'',ml:ls.get('ml')==='1',pal:ls.get('pal')==='1',bg:ls.get('bg')==='1',clo:(cloById(ls.get('clo'))||CLO[0]).id,view:'clo',sel:null,mv:null,ce:null,loc:(cloById(ls.get('clo'))||CLO[0]).loc,editLoc:false,q:'',geo:[],geoMsg:'',geoBusy:false,day:0,wxAll:null,wxErr:'',wxT:0};
 let draft=null,panel=null;
 let queue=[],qTotal=0,qIndex=0; // photos picked together are reviewed one after another
 const $=s=>document.querySelector(s);
@@ -573,6 +651,7 @@ function cleanItem(o){
  if(Array.isArray(o.w)){const w=[...new Set(o.w.filter(x=>typeof x==='string'&&DATE_RE.test(x)))].sort().slice(-400);if(w.length)it.w=w}
  if(Array.isArray(o.occ)){const occ=OCC.filter(x=>o.occ.includes(x));if(occ.length)it.occ=occ}
  if(subOk(it.cat,o.sub))it.sub=o.sub;
+ if(o.clo==='me'||(typeof o.clo==='string'&&CLO_RE.test(o.clo)))it.clo=o.clo;
  if(typeof o.em==='string'&&EM_RE.test(o.em)&&it.img)it.em=o.em;
  if(Array.isArray(o.ok)){const k=AUDIT_CODES.filter(x=>o.ok.includes(x));if(k.length)it.ok=k}
  return it}
@@ -597,21 +676,23 @@ function bkDue(){
  const days=Math.floor((now-base)/864e5);
  return days>=30?{last,days}:null}
 function exportData(){
- const set={};for(const k of SET_KEYS){const v=ls.get(k);if(v!=null)set[k]=v}
- const blob=new Blob([JSON.stringify({app:'closet-assistant',v:4,items:S.items,learn:learnOut(),fav:FAV,rate:RATE,plan:PLAN,settings:set})],{type:'application/json'});
+ const set={};for(const k of SET_KEYS){if(k==='loc')continue; // since v5 each closet carries its own location
+  const v=ls.get(k);if(v!=null)set[k]=v}
+ const blob=new Blob([JSON.stringify({app:'closet-assistant',v:5,closets:CLO,items:S.items.map(i=>({...i,clo:cloOf(i)})),learn:learnOut(),fav:FAV,rate:RATE,plan:PLAN,settings:set})],{type:'application/json'});
  ls.set('lastExport',String(Date.now()));ls.del('bkSnooze');
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='closet-backup-'+new Date().toISOString().slice(0,10)+'.json';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function importData(file){
- let items,jl=null,jf=[],jr=[],jpl=[],js={};
- try{const j=JSON.parse(await file.text());items=Array.isArray(j)?j:j.items;jl=Array.isArray(j)?null:j.learn;jf=Array.isArray(j)?[]:cleanFav(j.fav);jr=Array.isArray(j)?[]:cleanRate(j.rate);jpl=Array.isArray(j)?[]:cleanPlan(j.plan);js=Array.isArray(j)?{}:cleanSettings(j.settings);if(!Array.isArray(items))throw 0}
+ let items,jl=null,jf=[],jr=[],jpl=[],js={},jc=[];
+ try{const j=JSON.parse(await file.text());items=Array.isArray(j)?j:j.items;jl=Array.isArray(j)?null:j.learn;jf=Array.isArray(j)?[]:cleanFav(j.fav);jr=Array.isArray(j)?[]:cleanRate(j.rate);jpl=Array.isArray(j)?[]:cleanPlan(j.plan);js=Array.isArray(j)?{}:cleanSettings(j.settings);jc=Array.isArray(j)?[]:cleanClo(j.closets);if(!Array.isArray(items))throw 0}
  catch(_){alert(T.importErr);return}
  const ok=items.map(cleanItem).filter(Boolean);
  if(!ok.length){alert(T.importErr);return}
  // an item already on this device keeps its current version (an older backup must not undo later edits); only worn days are merged
  const cur=new Map((await dbAll()).map(i=>[i.id,i])),fresh=ok.filter(i=>!cur.has(i.id)),old=ok.filter(i=>cur.has(i.id));
  if(!confirm(T.confirmImport(fresh.length,old.length)))return;
+ mergeClo(jc);
  for(const it of fresh)await dbPut(it);
  for(const it of old){const o=cur.get(it.id),w=[...new Set([...(o.w||[]),...(it.w||[])])].sort().slice(-400);if(w.length>(o.w||[]).length)await dbPut({...o,w})}
  try{const lj=cleanLearn(jl);if(lj.cat.length||lj.col.length||lj.dup.neg.length||lj.dup.pairs.length||Object.keys(lj.dup.weak).length){// importing the same backup twice must not double the remembered examples
@@ -620,7 +701,11 @@ async function importData(file){
  try{FAV=cleanFav([...FAV,...jf]);saveFav()}catch(_){}
  try{RATE=cleanRate([...RATE,...jr]);saveRate();PLAN=cleanPlan([...PLAN,...jpl]).filter(p=>p.d>=today());savePlan()}catch(_){}
  await reload();S.outfits=null;render();alert(T.importOk(fresh.length,old.length));
- if(Object.keys(js).length&&confirm(T.confirmSettings)){for(const k in js)ls.set(k,js[k]);location.reload()}}
+ if(Object.keys(js).length&&confirm(T.confirmSettings)){
+  for(const k in js)ls.set(k,js[k]);
+  if(js.loc&&!jc.length){CLO[0].loc=loadLoc();saveClo()} // older backup: one location for everything
+  location.reload();return}
+ await ensureWx()}
 
 /* ---------- weather (Open-Meteo, no key) ---------- */
 async function geoSearch(q){
@@ -628,33 +713,34 @@ async function geoSearch(q){
  if(!r.ok)throw new Error('geo');
  const j=await r.json();
  return (Array.isArray(j.results)?j.results:[]).filter(g=>g&&typeof g.name==='string'&&Number.isFinite(g.latitude)&&Number.isFinite(g.longitude))}
+const geoLoc=g=>({name:g.name+(g.country?', '+g.country:''),lat:g.latitude,lon:g.longitude,mine:false});
+async function fetchWx(loc){
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+loc.lat+'&longitude='+loc.lon+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&hourly=temperature_2m&timezone=auto&forecast_days=2');
+ if(!r.ok)throw new Error('wx');
+ const jj=await r.json(),d=jj.daily,hr=(jj.hourly&&Array.isArray(jj.hourly.temperature_2m))?jj.hourly.temperature_2m:[];
+ const num=v=>typeof v==='number'&&Number.isFinite(v);
+ const pr=d.precipitation_probability_max||[];
+ // a missing temperature must fail, not silently become 0 °C; a missing rain probability just means 0
+ if(![0,1].every(k=>num(d.temperature_2m_max[k])&&num(d.temperature_2m_min[k])&&(pr[k]==null||num(pr[k]))))throw new Error('wx');
+ // within the day: coolest of 7-10 h vs warmest of 12-17 h; a big swing asks for a layer that comes off easily
+ const span=(k,a,b,f)=>{const v=hr.slice(k*24+a,k*24+b+1).filter(num);return v.length?Math.round(f(...v)):null};
+ return [0,1].map(k=>{const w={tmax:Math.round(d.temperature_2m_max[k]),tmin:Math.round(d.temperature_2m_min[k]),rain:pr[k]==null?0:Math.round(pr[k])};
+  const am=span(k,7,10,Math.min),pm=span(k,12,17,Math.max);if(am!=null&&pm!=null){w.am=am;w.pm=pm;w.swing=pm-am>=8&&am<20}return w})}
+// The answer is dropped when the active closet or its city changed meanwhile.
 async function loadWx(){
  S.wxAll=null;S.wxErr='';
- if(!S.loc)return;
- try{
-  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+S.loc.lat+'&longitude='+S.loc.lon+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&hourly=temperature_2m&timezone=auto&forecast_days=2');
-  if(!r.ok)throw new Error('wx');
-  const jj=await r.json(),d=jj.daily,hr=(jj.hourly&&Array.isArray(jj.hourly.temperature_2m))?jj.hourly.temperature_2m:[];
-  const num=v=>typeof v==='number'&&Number.isFinite(v);
-  const pr=d.precipitation_probability_max||[];
-  // a missing temperature must fail, not silently become 0 °C; a missing rain probability just means 0
-  if(![0,1].every(k=>num(d.temperature_2m_max[k])&&num(d.temperature_2m_min[k])&&(pr[k]==null||num(pr[k]))))throw new Error('wx');
-  // within the day: coolest of 7-10 h vs warmest of 12-17 h; a big swing asks for a layer that comes off easily
-  const span=(k,a,b,f)=>{const v=hr.slice(k*24+a,k*24+b+1).filter(num);return v.length?Math.round(f(...v)):null};
-  S.wxAll=[0,1].map(k=>{const w={tmax:Math.round(d.temperature_2m_max[k]),tmin:Math.round(d.temperature_2m_min[k]),rain:pr[k]==null?0:Math.round(pr[k])};
-   const am=span(k,7,10,Math.min),pm=span(k,12,17,Math.max);if(am!=null&&pm!=null){w.am=am;w.pm=pm;w.swing=pm-am>=8&&am<20}return w});
-  S.wxT=Date.now();
- }catch(e){S.wxAll=null;S.wxErr=T.wxFail}}
+ const l=S.loc;if(!l)return;
+ try{const w=await fetchWx(l);if(S.loc!==l)return;S.wxAll=w;S.wxT=Date.now()}
+ catch(e){if(S.loc!==l)return;S.wxAll=null;S.wxErr=T.wxFail}}
+async function ensureWx(){if(S.loc&&(!S.wxAll||Date.now()-S.wxT>36e5)){await loadWx();render()}}
 // Device location: the browser asks for permission. Coordinates are rounded to ~1 km, which is enough for a forecast.
 function useMyLoc(){
  if(!navigator.geolocation){S.geoMsg=T.geoUnavail;render();return}
- S.geoBusy=true;S.geoMsg='';render();
+ const id=S.clo;S.geoBusy=true;S.geoMsg='';render();
  navigator.geolocation.getCurrentPosition(async p=>{
   const r2=x=>Math.round(x*100)/100;
-  S.loc={name:T.myLoc,lat:r2(p.coords.latitude),lon:r2(p.coords.longitude),mine:true};
-  ls.set('loc',JSON.stringify(S.loc));
-  S.editLoc=false;S.geo=[];S.geoMsg='';S.q='';S.wxAll=null;S.wxErr='';S.outfits=null;S.geoBusy=false;
-  render();await loadWx();render()
+  S.geoBusy=false;setLoc({name:T.myLoc,lat:r2(p.coords.latitude),lon:r2(p.coords.longitude),mine:true},id);
+  render();await ensureWx()
  },err=>{
   S.geoBusy=false;S.geoMsg=err&&err.code===1?T.geoDenied:T.geoUnavail;render()
  },{timeout:10000,maximumAge:600000})}
@@ -1062,7 +1148,7 @@ function startGuess(){
   sheet()})}
 function showPrepared(p){
  qIndex++;
- const d=draft={id:null,img:p.img,h:p.h,color:null,cat:null,phase:'dupchk',det:p.det,auto:p.auto,lab:p.lab,lc:p.lc,detCols:p.detCols,guess:null};
+ const d=draft={id:null,clo:draftClo(),img:p.img,h:p.h,color:null,cat:null,phase:'dupchk',det:p.det,auto:p.auto,lab:p.lab,lc:p.lc,detCols:p.detCols,guess:null};
  if(S.bg)startCut(d);
  // the same photo already in the closet is detected right away, before any questions
  const go2=dup=>{if(draft!==d)return;if(dup&&dup.strong){d.dup=dup;d.dupEarly=true;d.phase='dup'}else{d.phase='confirm';startGuess()}sheet()};
@@ -1073,7 +1159,9 @@ function advance(){
  sheet()}
 // every step forward remembers where it came from, so Back can undo a mistaken tap
 const go=ph=>{(draft.hist||(draft.hist=[])).push(draft.phase);draft.phase=ph;if(ph==='form')autoFill(draft)};
-const newDraft=()=>({id:null,img:null,color:null,cat:null,phase:'photo',det:null});
+// the next photo goes to the same closet as the previous one, but 'with me' is never carried over
+const draftClo=()=>draft&&!draft.id&&cloById(draft.clo)?draft.clo:S.clo;
+const newDraft=()=>({id:null,clo:draftClo(),img:null,color:null,cat:null,phase:'photo',det:null});
 /* Fills in what can be guessed for a new item, without touching anything the user already set:
    pattern and fabric from the photo (when recognition is on), occasions and seasons from the usual use of the type (HINT),
    all of them overruled by remembered look-alikes. Filled fields are starred in the form. */
@@ -1265,7 +1353,7 @@ function plannedHtml(){
  const t=today();
  const pl=PLAN.filter(p=>p.d>=t).map(p=>({p,items:p.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean)})).filter(x=>x.items.length);
  if(!pl.length)return '';
- return `<div class="pad"><div class="lbl">${T.planTitle}</div></div>`+pl.map(x=>`<div class="outfit"><small>${esc(fmtDate(x.p.d))}${x.p.d===t?' · '+T.today:''}</small><div class="pieces">`+
+ return `<div class="pad"><div class="lbl">${T.planTitle}</div></div>`+pl.map(x=>`<div class="outfit"><small>${esc(fmtDate(x.p.d))}${x.p.d===t?' · '+T.today:''}</small>${whereNote(x.items)}<div class="pieces">`+
   x.items.map(i=>`<div class="piece">${tile(i)}${strip(kind(i))}<span>${cname(i.color)}</span></div>`).join('')+`</div><div class="row" style="margin-top:8px">`+
   (x.p.d===t?`<button class="btn sec" data-act="woreplan" data-v="${x.p.d}">${T.woreIt}</button>`:'')+
   `<button class="btn sec" data-act="plandel" data-v="${x.p.d}">${T.planDel}</button></div></div>`).join('')}
@@ -1302,30 +1390,44 @@ function statsHtml(){
  h+=`<div class="lbl">${T.stTop}</div>`+(st.top.length?mini(st.top,i=>T.stTimes(wearsOf(i))):`<div class="small">${T.stNone}</div>`);
  if(st.stale.length)h+=`<div class="lbl">${T.stStale}</div>`+mini(st.stale);
  h+=`<div class="lbl">${T.stCat}</div>`+barRows(sortCount(st.byCat),Math.max(...Object.values(st.byCat)),k=>T.cats[k]||k);
+ if(multi()){const c={};for(const i of S.items){const k=cloOf(i);c[k]=(c[k]||0)+1}h+=`<div class="lbl">${T.stClo}</div>`+barRows(sortCount(c),Math.max(...Object.values(c)),cloName)}
  h+=`<div class="lbl">${T.stCol}</div>`+barRows(sortCount(st.byCol).slice(0,8),Math.max(...Object.values(st.byCol)),k=>cname(k));
  return h+`<div class="row"><button class="btn sec" data-act="close">${T.close}</button></div>`}
 
 /* ---------- packing list ---------- */
-const newPack=()=>({days:3,occs:['casual'],wx:'auto',list:null,checked:{}});
+const newPack=()=>({to:'',days:3,occs:['casual'],wx:'auto',list:null,checked:{}});
 function packCond(wxSel){
  if(wxSel!=='auto')return wxSel;
- const w=curWx();if(!w)return 'mild';
- return w.tmax>=25?'warm':w.tmax<15?'cold':'mild'}
+ return condOf(curWx())}
+const condOf=w=>!w?'mild':w.tmax>=25?'warm':w.tmax<15?'cold':'mild';
+const packTo=()=>{const t=multi()&&S.pack?S.pack.to:'';return t&&t!==S.clo&&cloById(t)?t:''};
+async function packGo(){
+ const pk=S.pack,to=packTo(),from=S.clo;let cond=packCond(pk.wx),warn='';
+ if(to&&pk.wx==='auto'){ // the weather that matters is the one at the destination
+  const l=cloById(to).loc;cond='mild';
+  if(!l)warn=T.packToNo;
+  else{pk.busy=true;sheet();try{cond=condOf((await fetchWx(l))[S.day])}catch(_){warn=T.packToFail}pk.busy=false;if(S.pack!==pk||S.clo!==from||packTo()!==to)return}}
+ pk.list=packList(multi()?poolOf(from):S.items,{days:pk.days,occs:pk.occs,cond,have:to?S.items.filter(i=>cloOf(i)===to):[]});
+ pk.list.to=to;pk.list.warn=warn;pk.checked={};if(panel==='pack')sheet()}
+/* o.have: what is already at the destination; it covers the needs first and only the rest is packed. */
 function packList(items,o){
  const d=o.days,male=S.gender==='male';
  const fav=new Set(FAV.flatMap(f=>f.ids));
  const seasonFit=i=>seasonOk(i,{warm:['summer','spring'],mild:['spring','autumn'],cold:['winter','autumn']}[o.cond]);
- const pool=items.filter(i=>seasonFit(i)&&!(male&&MALE_HIDE.includes(i.cat))&&occOf(i).some(x=>o.occs.includes(x)));
+ const okI=i=>seasonFit(i)&&!(male&&MALE_HIDE.includes(i.cat))&&occOf(i).some(x=>o.occs.includes(x));
+ const pool=items.filter(okI),hp=(o.have||[]).filter(okI),there=[];
  const sc=i=>(P[fam(i.color)][2]?2:0)+Math.min(wearsOf(i),5)*.3+(fav.has(i.id)?1:0)+Math.random()*.3;
- const by=cat=>pool.filter(i=>Array.isArray(cat)?cat.includes(i.cat):i.cat===cat).sort((a,b)=>sc(b)-sc(a));
- const ones=by(['dress','jumpsuit']),nOne=Math.min(ones.length,Math.ceil(d/4));
- const cover=Math.max(0,d-nOne);
+ const from=(src,cat)=>src.filter(i=>Array.isArray(cat)?cat.includes(i.cat):i.cat===cat).sort((a,b)=>sc(b)-sc(a)),by=cat=>from(pool,cat),at=cat=>from(hp,cat);
+ const ones=by(['dress','jumpsuit']),hOnes=at(['dress','jumpsuit']),nAll=Math.min(ones.length+hOnes.length,Math.ceil(d/4)),nHave=Math.min(hOnes.length,nAll),nOne=nAll-nHave;
+ if(nHave)there.push({cat:'dress',n:nHave});
+ const cover=Math.max(0,d-nAll);
  const need={top:cover?Math.min(8,Math.max(2,Math.ceil(cover*.7))):0,bottom:cover?Math.min(4,Math.max(1,Math.ceil(cover/2.5))):0,
   outer:o.cond==='cold'?2:o.cond==='mild'?1:0,shoes:Math.min(3,Math.max(1,o.occs.length)+(d>=7?1:0))};
  const groups=[],missing=[];
- const take=(cat,n,label)=>{if(n<=0)return [];const got=by(cat).slice(0,n);
-  if(got.length<n)missing.push(T.packMissing(label||T.cats[cat],got.length,n));
-  if(got.length)groups.push({cat:label||cat,items:got});return got};
+ const take=(cat,n,label)=>{if(n<=0)return [];const h=at(cat).slice(0,n),got=by(cat).slice(0,n-h.length),all=[...h,...got];
+  if(h.length)there.push({cat:label||cat,n:h.length});
+  if(all.length<n)missing.push(T.packMissing(label||T.cats[cat],all.length,n));
+  if(got.length)groups.push({cat:label||cat,items:got});return all};
  const chosenOnes=nOne?ones.slice(0,nOne):[];
  if(chosenOnes.length)groups.push({cat:'dress',items:chosenOnes});
  const tops=take('top',need.top),bots=take('bottom',need.bottom);
@@ -1335,32 +1437,42 @@ function packList(items,o){
  if(o.cond!=='cold')accs.push('sunglasses');
  if(o.cond==='warm')accs.push('hat');
  if(o.cond!=='warm')accs.push('scarf');
- if(o.cond==='cold'){accs.push('winterscarf','gloves');if(chosenOnes.length)accs.push('tights')}
+ if(o.cond==='cold'){accs.push('winterscarf','gloves');if(nAll)accs.push('tights')}
  if(o.occs.includes('smart')||o.occs.includes('formal'))accs.push('necklace','earrings','bracelet','ring');
  const accItems=[];
- for(const c of accs){if(male&&MALE_HIDE.includes(c))continue;const g=by(c).filter(i=>!(c==='bag'&&(i.sub==='wallet'||i.sub==='suitcase'))).slice(0,1);if(g.length)accItems.push(...g)}
+ for(const c of accs){if(male&&MALE_HIDE.includes(c))continue;const bagOk=i=>!(c==='bag'&&(i.sub==='wallet'||i.sub==='suitcase'));if(at(c).some(bagOk)){there.push({cat:c,n:1});continue}const g=by(c).filter(bagOk).slice(0,1);if(g.length)accItems.push(...g)}
  if(accItems.length)groups.push({cat:'acc',items:accItems});
- let combos=chosenOnes.length;
+ let combos=nAll;
  for(const t of tops)for(const b of bots)if(fit([t,b])>=0)combos++;
- return {groups,combos,missing,total:groups.reduce((n,g)=>n+g.items.length,0),cond:o.cond,days:d}}
+ return {groups,combos,missing,there,total:groups.reduce((n,g)=>n+g.items.length,0),cond:o.cond,days:d}}
+// ticked pieces that really change closet ('with me' pieces travel anyway)
+const packIds=()=>{const pk=S.pack;return pk&&pk.list?pk.list.groups.flatMap(g=>g.items).filter(i=>pk.checked[i.id]).map(i=>S.items.find(x=>x.id===i.id)).filter(i=>i&&cloOf(i)!=='me'&&cloOf(i)!==pk.list.to).map(i=>i.id):[]};
 function packHtml(){
  const pk=S.pack||(S.pack=newPack());
  let h=`<h2>${T.packM}</h2>`;
  if(!pk.list){
+  if(multi()){
+   h+=`<div class="lbl">${T.packFrom}</div><div class="chips">`+CLO.map(c=>chip(S.clo===c.id,'setclo',c.id,'🏠 '+esc(cloName(c.id)))).join('')+`</div>`;
+   h+=`<div class="lbl">${T.packTo}</div><div class="chips">`+chip(!packTo(),'packto','',T.packElse)+CLO.filter(c=>c.id!==S.clo).map(c=>chip(packTo()===c.id,'packto',c.id,'🏠 '+esc(cloName(c.id)))).join('')+`</div>`}
   h+=`<div class="lbl">${T.packDays}</div><div class="chips">`+[1,2,3,4,5,7,10,14].map(n=>chip(pk.days===n,'packdays',n,n)).join('')+`</div>`;
   h+=`<div class="lbl">${T.packOcc}</div><div class="chips">`+OCC.map(x=>chip(pk.occs.includes(x),'packocc',x,T.occs[x])).join('')+`</div>`;
   h+=`<div class="lbl">${T.packWx}</div><div class="chips">`+['auto','warm','mild','cold'].map(k=>chip(pk.wx===k,'packwx',k,T.packWxs[k])).join('')+`</div>`;
-  if(pk.wx==='auto'&&!curWx())h+=`<div class="small">${T.packAutoNo}</div>`;
+  if(pk.wx==='auto'&&packTo()){if(!cloById(packTo()).loc)h+=`<div class="small">${T.packToNo}</div>`}
+  else if(pk.wx==='auto'&&!curWx())h+=`<div class="small">${T.packAutoNo}</div>`;
   if(!S.items.length)h+=`<div class="empty">${T.empty}</div>`;
-  return h+`<div class="row"><button class="btn" data-act="packgo" ${S.items.length?'':'disabled'}>${T.packGo}</button><button class="btn sec" data-act="close">${T.close}</button></div>`}
+  return h+`<div class="row"><button class="btn" data-act="packgo" ${S.items.length&&!pk.busy?'':'disabled'}>${pk.busy?'…':T.packGo}</button><button class="btn sec" data-act="close">${T.close}</button></div>`}
  const L=pk.list,done=L.groups.reduce((n,g)=>n+g.items.filter(i=>pk.checked[i.id]).length,0);
  h+=`<div style="margin-bottom:4px"><b>${T.packTitle(L.days,T.packWxs[L.cond])}</b> · ${T.packDone(done,L.total)}</div>`;
- if(!L.total)h+=`<div class="empty">${T.packEmpty}</div>`;
+ if(L.warn)h+=`<div class="small">${esc(L.warn)}</div>`;
+ const there=L.there&&L.there.length&&cloById(L.to)?`<div class="small" style="margin-top:6px">🏠 ${T.packThere(esc(cloName(L.to)))} ${L.there.map(x=>esc(strip(T.cats[x.cat]||x.cat))+(x.n>1?' ('+x.n+')':'')).join(', ')}</div>`:'';
+ h+=there;
+ if(!L.total)h+=`<div class="empty">${there&&!L.missing.length?T.packAllThere:T.packEmpty}</div>`;
  else{
   if(L.combos)h+=`<div class="small">${T.packCombos(L.combos)}</div>`;
   for(const m of L.missing)h+=`<div class="small" style="color:var(--acc)">${esc(m)}</div>`;
   h+=L.groups.map(g=>`<div class="lbl" style="margin:12px 0 4px"><b>${g.cat==='acc'?T.acc:(T.cats[g.cat]||esc(g.cat))}</b></div>`+g.items.map(i=>
    `<button class="packrow ${pk.checked[i.id]?'done':''}" data-act="packtick" data-v="${i.id}">${tile(i)}<span class="t" style="flex:1">${strip(kind(i))} · ${esc(cname(i.color))}${i.brand?' · '+esc(i.brand):''}</span><span>${pk.checked[i.id]?'☑':'☐'}</span></button>`).join('')).join('')}
+ if(L.total&&cloById(L.to)){const n=packIds().length,nm=esc(cloName(L.to));h+=`<div class="row" style="margin-top:12px"><button class="btn" data-act="packmove" ${n?'':'disabled'}>${T.packMove(n,nm)}</button></div><div class="small" style="margin-top:6px">${T.packMoveHint(nm)}</div>`}
  return h+`<div class="small" style="margin-top:10px">${T.packNote}</div><div class="row"><button class="btn sec" data-act="packagain">${T.packAgain}</button><button class="btn sec" data-act="close">${T.close}</button></div>`}
 
 /* ---------- closet check ----------
@@ -1444,7 +1556,7 @@ function auditHtml(){
    if(f.fix)b+=`<button class="btn" data-act="afix" data-v="${key}">${f.kind==='gap'?T.auditFill:T.auditFix}${f.fixLbl?': '+esc(f.fixLbl):''}</button>`;
    b+=f.kind==='err'?`<button class="btn sec" data-act="akeep" data-v="${key}">${T.auditKeep}</button>`:`<button class="btn sec" data-act="askip" data-v="${key}">${T.auditSkip}</button>`;
    b+=`<button class="btn sec" data-act="aopen" data-v="${key}">${T.auditOpen}</button>`}
-  return `<div class="aud">${tile(it)}${ot?tile(ot):''}<div class="b">${esc(f.msg)}<div class="row">${b}</div></div></div>`};
+  return `<div class="aud">${tile(it,'div','',true)}${ot?tile(ot,'div','',true):''}<div class="b">${esc(f.msg)}<div class="row">${b}</div></div></div>`};
  for(const [k,t] of [['err',T.auditErrs],['gap',T.auditGaps]]){const l=live.filter(f=>f.kind===k);if(l.length)h+=`<div class="lbl"><b>${t}</b> · ${l.length}</div>`+l.slice(0,60).map(row).join('')}
  return h+`<div class="row"><button class="btn sec" data-act="close">${T.close}</button></div>`}
 // After an item changed: its rule findings are rebuilt, photo findings that no longer apply are dropped.
@@ -1498,24 +1610,37 @@ const fxCount=()=>{const f=S.fx;return (f.col?1:0)+(f.ssn?1:0)+(f.occ?1:0)+(f.pa
 const passFx=i=>{const f=S.fx;return (!f.col||colsOf(i).some(c=>fam(c)===f.col))&&(!f.ssn||seasonOk(i,[f.ssn]))&&(!f.occ||occOf(i).includes(f.occ))&&(!f.pat||patOf(i)===f.pat)};
 // second row of the navigation: a sub-type, an accessory category, or '-' for items without a sub-type
 const passSub=i=>{const v=S.subF;return !v||(v==='-'?!i.sub:(i.sub===v||i.cat===v))};
-function closetList(){
+function closetList(src){
  const cats=NAV[S.nav],q=(S.cq||'').trim().toLowerCase();
- const l=S.items.filter(i=>(!cats||cats.includes(i.cat))&&passSub(i)&&passFx(i)&&(!q||hay(i).includes(q)));
+ const l=(src||vItems()).filter(i=>(!cats||cats.includes(i.cat))&&passSub(i)&&passFx(i)&&(!q||hay(i).includes(q)));
  const so=S.fx.sort;
- return so==='old'?l.reverse():so==='most'?l.sort((a,b)=>wearsOf(b)-wearsOf(a)):so==='least'?l.sort((a,b)=>wearsOf(a)-wearsOf(b)):l}
+ return so==='old'?[...l].reverse():so==='most'?l.sort((a,b)=>wearsOf(b)-wearsOf(a)):so==='least'?l.sort((a,b)=>wearsOf(a)-wearsOf(b)):l}
 function gridHtml(){
- const l=closetList(),q=(S.cq||'').trim();
- if(!l.length)return `<div class="empty">${S.items.length?T.noMatch:T.empty}</div>`;
- const g=list=>`<div class="grid">`+list.map(i=>tile(i,'button',`data-act="item" data-v="${i.id}"`)).join('')+`</div>`;
+ const l=closetList(),q=(S.cq||'').trim(),vi=vItems();
+ // a search or filter also says how many more are in the other closets
+ const more=multi()&&S.view!=='all'&&(q||fxCount())?closetList(S.items).length-l.length:0;
+ const els=more>0?`<div class="pad" style="text-align:center"><button class="chip" data-act="cloview" data-v="all" data-keep="1">${T.cloElse(more)} ›</button></div>`:'';
+ if(!l.length)return `<div class="empty">${vi.length?T.noMatch:multi()&&S.view==='me'?T.meEmpty:T.empty}</div>`+els;
+ const g=list=>`<div class="grid">`+list.map(i=>tile(i,'button',S.sel?`data-act="selitem" data-v="${i.id}" aria-pressed="${!!S.sel[i.id]}"`:`data-act="item" data-v="${i.id}"`,S.view!=='clo')).join('')+`</div>`;
  // the whole closet, untouched by search or filters: one section per group, tops and bottoms apart
  if(S.nav==='all'&&!q&&!fxCount())return Object.keys(NAV).filter(k=>k!=='all').map(k=>{const part=l.filter(i=>NAV[k].includes(i.cat));
   return part.length?`<button class="sech" data-act="nav" data-v="${k}"><b>${T.navs[k]}</b><span>${part.length} ›</span></button>`+g(part):''}).join('');
- return `<div class="pad small" style="padding-bottom:6px">${T.nItems(l.length)}</div>`+g(l)}
+ return `<div class="pad small" style="padding-bottom:6px">${T.nItems(l.length)}</div>`+g(l)+els}
+// closet row: in the closet tab also "all" and "with me"; in suggestions only real closets
+function cloBar(full){
+ if(!multi())return '';
+ const c=(on,act,v,t,n)=>`<button class="chip ${on?'on':''}" data-act="${act}" data-v="${v}">${t}${n===undefined?'':`<small>${n}</small>`}</button>`;
+ return `<div class="chips scroll clobar"${full?'':' style="padding:0"'}>`+(full?c(S.view==='all','cloview','all',T.cloAll,S.items.length):'')+
+  CLO.map(x=>c(S.clo===x.id&&(!full||S.view==='clo'),'setclo',x.id,'🏠 '+esc(cloName(x.id)),full?poolOf(x.id).length:undefined)).join('')+
+  (full?c(S.view==='me','cloview','me',T.cloMe,S.items.filter(i=>cloOf(i)==='me').length):'')+`</div>`}
+function selBar(){
+ const n=Object.keys(S.sel).length;
+ return `<div class="selbar"><b>${T.selN(n)}</b> <button class="lnk" data-act="selall">${T.selAll}</button><div class="row"><button class="btn" data-act="selmove" ${n?'':'disabled'}>${T.moveB}</button><button class="btn sec" data-act="selend">${T.cancel}</button></div></div>`}
 function navHtml(){
- const n=k=>S.items.filter(i=>!NAV[k]||NAV[k].includes(i.cat)).length;
+ const vi=vItems(),n=k=>vi.filter(i=>!NAV[k]||NAV[k].includes(i.cat)).length;
  let h=`<div class="chips scroll">`+Object.keys(NAV).map(k=>`<button class="chip ${S.nav===k?'on':''}" data-act="nav" data-v="${k}">${T.navs[k]}<small>${n(k)}</small></button>`).join('')+`</div>`;
  if(S.nav!=='all'){
-  const its=S.items.filter(i=>NAV[S.nav].includes(i.cat)),cnt={};let none=0;
+  const its=vi.filter(i=>NAV[S.nav].includes(i.cat)),cnt={};let none=0;
   for(const i of its){
    if(S.nav==='acc'||S.nav==='one'||S.nav==='home')cnt[i.cat]=(cnt[i.cat]||0)+1;
    if(S.nav!=='acc'){if(i.sub)cnt[i.sub]=(cnt[i.sub]||0)+1;else if(SUBT[i.cat])none++}}
@@ -1528,14 +1653,16 @@ function navHtml(){
    (none&&keys.length?chip(S.subF==='-','subfilter','-',`${T.noSub}<small>${none}</small>`):'')+`</div>`}
  return h}
 function fxHtml(){
- const f=S.fx,has=new Set(S.items.flatMap(i=>colsOf(i).filter(c=>own(P,c)).map(fam))),pats=PATS.filter(p=>S.items.some(i=>patOf(i)===p));
+ const f=S.fx,vi=vItems(),has=new Set(vi.flatMap(i=>colsOf(i).filter(c=>own(P,c)).map(fam))),pats=PATS.filter(p=>vi.some(i=>patOf(i)===p));
  const row=(lbl,k,keys,name)=>keys.length?`<div class="lbl">${lbl}</div><div class="chips scroll">`+keys.map(v=>`<button class="chip ${f[k]===v?'on':''}" data-act="fx" data-k="${k}" data-v="${v}">${name(v)}</button>`).join('')+`</div>`:'';
  return `<div class="fx"><div class="lbl">${T.fColor}</div><div class="chips scroll">`+BASE.filter(c=>has.has(c)).map(c=>`<button class="sw sm ${f.col===c?'on':''}" style="background:${P[c][0]}" data-act="fx" data-k="col" data-v="${c}" aria-label="${esc(cname(c))}" title="${esc(cname(c))}"></button>`).join('')+`</div>`+
   row(T.fSeason,'ssn',SSN,v=>T.ssns[v])+row(T.fOcc,'occ',OCC,v=>T.occs[v])+row(T.fPat,'pat',pats.length>1?pats:[],v=>T.pats[v])+row(T.fSort,'sort',['new','old','most','least'],v=>T.sorts[v])+
   (fxCount()?`<button class="lnk" data-act="fxclear">${T.fClear}</button>`:'')+`</div>`}
-function tile(i,tag='div',attrs=''){
+// where=true also writes the closet on the photo (only with more than one closet); 'with me' pieces always carry their mark
+function tile(i,tag='div',attrs='',where=false){
  const inner=i.img?`<img src="${i.img}" alt=""${i.cut?' class="cut"':''}>`:`<span style="text-shadow:0 1px 3px rgba(0,0,0,.35)">${EMOJI[i.cat]}</span>`;
- return `<${tag} class="tile" ${attrs} style="${i.img?'':'background:'+P[i.color][0]}">${inner}<i class="dot" style="background:${dotBg(i)}"></i></${tag}>`}
+ const c=multi()?cloOf(i):'',cb=c==='me'?`<span class="cb">🎒</span>`:c&&where?`<span class="cb">${esc(cloName(c))}</span>`:'';
+ return `<${tag} class="tile" ${attrs} style="${i.img?'':'background:'+P[i.color][0]}">${inner}<i class="dot" style="background:${dotBg(i)}"></i>${cb}</${tag}>`}
 // the little colour dot: split between the colours of a patterned piece
 function dotBg(i){const c=colsOf(i).filter(k=>own(P,k));if(c.length<2||!c.every(k=>P[k][0][0]==='#'))return P[i.color][0];
  const n=c.length;return 'conic-gradient('+c.map((k,j)=>`${P[k][0]} ${Math.round(j/n*360)}deg ${Math.round((j+1)/n*360)}deg`).join(',')+')'}
@@ -1543,6 +1670,7 @@ const curWx=()=>S.loc&&S.wxAll?S.wxAll[S.day]:null;
 function drawerHtml(){
  return `<div class="dw ${S.menu?'open':''}"><div class="drawer-bg" data-act="menu"></div><aside class="drawer">
  <div class="dh">${T.title}</div>
+ <button class="mi" data-act="closets">${T.cloM}</button>
  <button class="mi" data-act="stats">${T.statsM}</button>
  <button class="mi" data-act="pack">${T.packM}</button>
  <button class="mi" data-act="audit">${T.auditM}</button>
@@ -1554,9 +1682,10 @@ function drawerHtml(){
  </aside></div>`}
 function suggestView(){
  const w=curWx();let h='';
+ if(multi())h+=`<div class="pad"><div class="lbl">${T.cloL}</div>${cloBar(false)}</div>`;
  h+=`<div class="pad"><div class="lbl">${T.occasion}</div><div class="chips" style="padding:0">`+
   OCC.map(o=>`<button class="chip ${S.occ===o?'on':''}" data-act="setocc" data-v="${o}">${T.occs[o]}</button>`).join('')+`</div></div>`;
- const mi=S.must&&S.items.find(i=>i.id===S.must);
+ const mi=mustItem();
  h+=`<div class="pad"><div class="lbl">${T.mustQ}</div>`+(mi?
   `<div style="display:flex;gap:10px;align-items:center"><div style="width:64px;flex:none">${tile(mi)}</div><b style="flex:1">${strip(kind(mi))} · ${cname(mi.color)}${busy(mi)?' · '+T.pats[patOf(mi)]:''}</b></div><div class="chips" style="padding:8px 0 0">${chip(false,'openmust','',T.change)}${chip(false,'clearmust','',T.clearB)}</div>`
   :`<button class="btn sec" data-act="openmust">${T.pickItem}</button>`)+`</div>`;
@@ -1588,7 +1717,9 @@ function suggestView(){
   <div class="row" style="margin-top:8px"><button class="btn sec" data-act="wore" data-v="${k}">${T.woreIt}</button><button class="btn sec" data-act="favsave" data-v="${k}">${isFav([...o.main,...o.acc])?'♥':'♡'} ${T.favSave}</button></div><div class="row" style="margin-top:8px"><button class="btn sec" data-act="pic" data-v="${k}">${T.picB}</button></div>
   <div class="chips" style="padding:8px 0 0"><button class="chip ${rateOf([...o.main,...o.acc])===1?'on':''}" data-act="rate" data-v="${k}" data-r="1" aria-label="👍">👍</button><button class="chip ${rateOf([...o.main,...o.acc])===-1?'on':''}" data-act="rate" data-v="${k}" data-r="-1" aria-label="👎">👎</button><button class="chip" data-act="planopen" data-v="o${k}">${T.planBtn}</button></div></div>`).join('')+(S.outfits.length?`<div class="pad small">${T.rateHint}</div>`:'');
  const fl=FAV.map((f,idx)=>({idx,items:f.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean),n:f.ids.length})).filter(x=>x.items.length===x.n);
- if(fl.length)h+=`<div class="pad"><div class="lbl">${T.favTitle}</div></div>`+fl.map(x=>`<div class="outfit"><div class="pieces">`+
+ // favourites that can be worn in the active closet come first
+ if(multi()){const here=x=>x.items.every(i=>inClo(i,S.clo));fl.sort((a,b)=>here(b)-here(a))}
+ if(fl.length)h+=`<div class="pad"><div class="lbl">${T.favTitle}</div></div>`+fl.map(x=>`<div class="outfit">${whereNote(x.items)}<div class="pieces">`+
   x.items.map(i=>`<div class="piece">${tile(i)}${strip(kind(i))}<span>${cname(i.color)}</span></div>`).join('')+`</div>
   <div class="row" style="margin-top:8px"><button class="btn sec" data-act="wofav" data-v="${x.idx}">${T.woreIt}</button><button class="btn sec" data-act="favdel" data-v="${x.idx}">${T.favDel}</button><button class="btn sec" data-act="planopen" data-v="f${x.idx}">${T.planBtn}</button><button class="btn sec" data-act="pic" data-v="f${x.idx}">${T.picB}</button></div></div>`).join('');
  h+=`<div class="gobar"><button class="btn" data-act="go">${S.outfits?T.again:T.go}</button></div>`;
@@ -1597,12 +1728,12 @@ function render(){
  document.documentElement.lang=LANG;T=I18N[LANG];applyTheme();
  let h=`<header><button class="menu-btn" data-act="menu" aria-label="${T.menu}">☰</button><h1>${T.title}</h1><span class="sp"></span></header>`;
  if(S.tab==='closet'){
-  h+=navHtml();
+  h+=cloBar(true)+navHtml();
   {const b=bkDue();if(b)h+=`<div class="pad"><div class="small" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px">💾 ${b.last?T.bkOld(b.days):T.bkNever}<div class="row" style="margin-top:8px"><button class="btn" data-act="export">${T.bkNow}</button><button class="btn sec" data-act="bklater">${T.bkLater}</button></div></div></div>`}
-  {const n=fxCount();h+=`<div class="pad" style="padding-top:0;display:flex;gap:8px"><input id="cs" class="inp" style="flex:1" placeholder="${esc(T.searchPh)}" value="${esc(S.cq||'')}" autocomplete="off"><button class="chip ${S.fOpen||n?'on':''}" data-act="fxopen">⚙ ${T.filtersB}${n?' · '+n:''}</button></div>`}
+  {const n=fxCount();h+=`<div class="pad" style="padding-top:0;display:flex;gap:8px"><input id="cs" class="inp" style="flex:1" placeholder="${esc(T.searchPh)}" value="${esc(S.cq||'')}" autocomplete="off"><button class="chip ${S.fOpen||n?'on':''}" data-act="fxopen">⚙ ${T.filtersB}${n?' · '+n:''}</button>${multi()&&S.items.length?`<button class="chip ${S.sel?'on':''}" data-act="selstart">${T.selB}</button>`:''}</div>`}
   if(S.fOpen)h+=fxHtml();
   h+=`<div id="gridwrap">${gridHtml()}</div>`;
-  h+=`<div class="note">${T.note}</div><button class="fab" data-act="fab" aria-label="+">+</button>`;
+  h+=`<div class="note">${T.note}</div>`+(S.sel?`<div style="height:90px"></div>`+selBar():`<button class="fab" data-act="fab" aria-label="+">+</button>`);
  }else if(S.tab==='diary')h+=diaryView();
  else h+=suggestView();
  h+=`<nav><button class="${S.tab==='closet'?'on':''}" data-act="tab" data-v="closet">${T.closet}</button><button class="${S.tab==='suggest'?'on':''}" data-act="tab" data-v="suggest">${T.suggest}</button><button class="${S.tab==='diary'?'on':''}" data-act="tab" data-v="diary">${T.diary}</button></nav>`;
@@ -1610,11 +1741,71 @@ function render(){
  $('#app').innerHTML=h;sheet();
 }
 const chip=(on,act,v,txt)=>`<button class="chip ${on?'on':''}" data-act="${act}" data-v="${v}">${txt}</button>`;
+function closetsHtml(){
+ return `<h2>${T.cloM}</h2><div class="small" style="margin-bottom:10px">${T.cloIntro}</div>`+CLO.map(c=>{const n=S.items.filter(i=>cloOf(i)===c.id).length;
+  return `<div class="clorow"><div class="t"><b>${esc(cloName(c.id))}</b>${multi()&&c.id===S.clo?` <span class="small">(${T.cloOn})</span>`:''}<div class="small">${T.nItems(n)} · ${c.loc?'📍 '+esc(locName(c.loc)):T.cloNoCity}</div></div><button class="chip" data-act="cloedit" data-v="${c.id}" aria-label="${esc(T.cloEdit+': '+cloName(c.id))}">✎ ${T.change}</button></div>`}).join('')+
+  `<div class="row" style="margin-top:12px"><button class="btn" data-act="cloedit" data-v="">${T.cloAdd}</button></div>`+(multi()?`<div class="small" style="margin-top:12px">${T.cloMeNote}</div>`:'')+
+  `<div class="row"><button class="btn sec" data-act="close">${T.close}</button></div>`}
+function cloEditHtml(){
+ const e=S.ce,c=e.id&&cloById(e.id);
+ if(e.del){const n=S.items.filter(i=>cloOf(i)===e.id).length;
+  return `<h2>${T.cloDel}: ${esc(cloName(e.id))}</h2><div class="lbl">${T.cloDelTo(n)}</div><div class="chips">`+CLO.filter(x=>x.id!==e.id).map(x=>chip(false,'clodelto',x.id,'🏠 '+esc(cloName(x.id)))).join('')+`</div><div class="row"><button class="btn sec" data-act="cloback">${T.cancel}</button></div>`}
+ let h=`<h2>${e.id?T.cloEdit:T.cloNew}</h2><div class="lbl">${T.cloName}</div><input id="cen" class="inp" style="width:100%" maxlength="30" placeholder="${esc(c?cloName(c.id):T.cloNamePh)}" value="${esc(e.name)}" autocomplete="off">`;
+ if(e.err)h+=`<div class="small" style="color:var(--acc);margin-top:6px">${e.err}</div>`;
+ h+=`<div class="lbl">${T.cloCity}</div>`;
+ if(e.loc)h+=`<div class="det" style="margin-top:0"><span>📍</span><b style="flex:1">${esc(locName(e.loc))}</b>${chip(false,'cenoloc','',T.clearB)}</div>`;
+ else{
+  h+=`<div class="row" style="margin-top:0"><input id="ceq" class="inp" style="flex:3" placeholder="${T.cityPh}" value="${esc(e.q)}" autocomplete="off"><button class="btn" data-act="cesearch" style="flex:1">${e.busy?'…':T.searchB}</button></div><button class="btn sec" style="width:100%;margin-top:8px" data-act="cegeo">${T.geoB}</button>`;
+  if(e.msg)h+=`<div class="small" style="margin-top:8px">${e.msg}</div>`;
+  h+=e.geo.map((g,k)=>`<button class="mi" style="padding:10px 0" data-act="cepick" data-v="${k}">📍 ${esc(g.name)}${g.admin1?', '+esc(g.admin1):''}${g.country?', '+esc(g.country):''}</button>`).join('')}
+ h+=`<div class="row" style="margin-top:16px"><button class="btn" data-act="cesave">${T.save}</button><button class="btn sec" data-act="cloback">${T.cancel}</button></div>`;
+ if(e.id&&multi())h+=`<div class="row"><button class="btn danger" data-act="clodel">${T.cloDel}</button></div>`;
+ return h}
+async function cloSearch(){
+ const e=S.ce,q=(e.q||'').trim();if(q.length<2)return;
+ e.busy=true;e.msg='';sheet();
+ try{e.geo=await geoSearch(q);e.msg=e.geo.length?'':T.noCity}catch(_){e.geo=[];e.msg=T.wxFail}
+ e.busy=false;if(S.ce===e&&panel==='cloedit')sheet()}
+async function cloAct(a,v){
+ const e=S.ce;
+ if(a==='closets'){S.menu=false;draft=null;panel='closets';render()}
+ else if(a==='cloedit'){const c=v&&cloById(v);if(!c&&CLO.length>=CLO_MAX){alert(T.cloMax);return}
+  S.ce={id:c?c.id:null,name:c?c.name:'',loc:c?c.loc:null,q:'',geo:[],msg:'',busy:false,err:'',del:false};panel='cloedit';sheet();const el=$('#cen');if(el&&!c)el.focus()}
+ else if(a==='cloback'){if(e.del){e.del=false;sheet()}else{panel='closets';S.ce=null;sheet()}}
+ else if(a==='cesearch')await cloSearch();
+ else if(a==='cepick'){const g=e.geo[+v];if(g){e.loc=geoLoc(g);e.geo=[];e.q='';e.msg='';sheet()}}
+ else if(a==='cenoloc'){e.loc=null;sheet()}
+ else if(a==='cegeo'){
+  if(!navigator.geolocation){e.msg=T.geoUnavail;sheet();return}
+  e.busy=true;e.msg='';sheet();const back=()=>{e.busy=false;if(S.ce===e&&panel==='cloedit')sheet()};
+  navigator.geolocation.getCurrentPosition(p=>{const r2=x=>Math.round(x*100)/100;e.loc={name:T.myLoc,lat:r2(p.coords.latitude),lon:r2(p.coords.longitude),mine:true};back()},
+   err=>{e.msg=err&&err.code===1?T.geoDenied:T.geoUnavail;back()},{timeout:10000,maximumAge:600000})}
+ else if(a==='cesave'){
+  const name=cleanCloName(e.name),c=e.id&&cloById(e.id),low=x=>x.toLowerCase();
+  e.err=!name&&!(c&&!c.name)?T.cloNeed:CLO.some(x=>x!==c&&low(cloName(x.id))===low(name||T.cloDef))?T.cloSame:'';
+  if(e.err){sheet();return}
+  if(c){const moved=JSON.stringify(c.loc)!==JSON.stringify(e.loc);c.name=name;if(moved)setLoc(e.loc,c.id)}
+  else CLO.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,loc:e.loc});
+  saveClo();S.ce=null;panel='closets';render();if(S.tab==='suggest')await ensureWx()}
+ else if(a==='clodel'){
+  if(!multi())return;
+  if(S.items.some(i=>cloOf(i)===e.id)){e.del=true;sheet()}
+  else if(confirm(T.cloDelQ(cloName(e.id))))await cloDelete(e.id,CLO.find(x=>x.id!==e.id).id)}
+ else if(a==='clodelto'){if(cloById(v)&&v!==e.id&&confirm(T.cloDelToQ(cloName(e.id),cloName(v))))await cloDelete(e.id,v)}}
+// The items move first and the closet goes last: if anything stops in between, nothing is left without a closet.
+async function cloDelete(id,to){
+ await moveItems(S.items.filter(i=>cloOf(i)===id).map(i=>i.id),to);
+ CLO=CLO.filter(c=>c.id!==id);saveClo();S.pack=null;S.ce=null;S.view='clo';
+ if(S.clo===id)setClo(to);
+ panel='closets';render();if(S.tab==='suggest')await ensureWx()}
 function panelHtml(){
- if(panel==='pickitem')return `<h2>${T.mustQ}</h2>`+(S.items.length?`<div class="grid" style="padding:0 0 12px">`+
-  S.items.map(i=>tile(i,'button',`data-act="pickmust" data-v="${i.id}"`)).join('')+`</div>`:`<div class="empty">${T.empty}</div>`)+
+ if(panel==='pickitem')return `<h2>${T.mustQ}</h2>`+(poolOf(S.clo).length?`<div class="grid" style="padding:0 0 12px">`+
+  poolOf(S.clo).map(i=>tile(i,'button',`data-act="pickmust" data-v="${i.id}"`)).join('')+`</div>`:`<div class="empty">${T.empty}</div>`)+
   `<div class="row"><button class="btn sec" data-act="close">${T.cancel}</button></div>`;
  if(panel==='plan')return `<h2>📌 ${T.planTitle}</h2><div class="lbl">${T.planWhen}</div><input type="date" class="inp" data-pd min="${today()}" value="${esc(S.planD||today())}" style="width:100%"><div class="row"><button class="btn" data-act="plansave">${T.save}</button><button class="btn sec" data-act="close">${T.cancel}</button></div><div class="small" style="margin-top:10px">${T.planNote}</div>`;
+ if(panel==='move')return `<h2>${T.moveQ(S.mv.length)}</h2><div class="chips">`+[...CLO.map(c=>c.id),'me'].map(k=>{const all=S.mv.every(id=>{const i=S.items.find(x=>x.id===id);return !i||cloOf(i)===k});return `<button class="chip ${all?'on':''}" data-act="moveto" data-v="${k}" ${all?'disabled':''}>${k==='me'?'':'🏠 '}${esc(cloName(k))}</button>`}).join('')+`</div><div class="small">${T.cloMeNote}</div><div class="row"><button class="btn sec" data-act="close">${T.cancel}</button></div>`;
+ if(panel==='closets')return closetsHtml();
+ if(panel==='cloedit')return cloEditHtml();
  if(panel==='stats')return statsHtml();
  if(panel==='audit')return auditHtml();
  if(panel==='pack')return packHtml();
@@ -1642,6 +1833,7 @@ function fold(d,k,lbl,picked,need,body){
  const fo=d.fo||{},open=fo[k]!==undefined?fo[k]:need;
  if(open)return `<div class="lbl">${lbl}</div><div class="chips">${body}</div>`+(picked.length?`<div class="chips" style="margin-top:-4px">${chip(false,'fold',k,T.foldLess)}</div>`:'');
  return `<div class="lbl">${lbl}</div><div class="chips">`+(picked.length?picked.map(p=>chip(true,'fold',k,p)).join('')+chip(false,'fold',k,'✎ '+T.change):chip(false,'fold',k,T.foldAdd))+`</div>`}
+const dupCanMove=d=>multi()&&d.dup&&cloById(d.clo)&&!inClo(d.dup.it,d.clo);
 function draftHtml(){
  const d=draft;
  let h=`<h2>${d.id?T.edit:T.addTitle}</h2>`;
@@ -1679,7 +1871,8 @@ function draftHtml(){
  }else if(d.phase==='dup'&&d.dup){
   const o=d.dup.it;
   h+=`<div class="lbl">${d.dup.strong?T.dupStrong:T.dupWeak}</div><div class="row" style="align-items:flex-start"><div style="flex:1;text-align:center"><div class="small">${T.dupOld}</div>${o.img?`<img class="prev" src="${o.img}" alt="">`:`<div style="font-size:48px">${EMOJI[o.cat]}</div>`}</div><div style="flex:1;text-align:center"><div class="small">${T.dupNew}</div>${d.img?`<img class="prev" src="${d.img}" alt="">`:`<div style="font-size:48px">${EMOJI[d.cat]}</div>`}</div></div>
-  <div class="row"><button class="btn sec" data-act="dupadd">${T.dupAdd}</button><button class="btn sec" data-act="dupno">${T.dupNo}</button><button class="btn" data-act="dupskip">${T.dupSkip}</button></div>`;
+  ${multi()?`<div class="small" style="margin-bottom:8px">🏠 ${T.dupIn(esc(cloName(cloOf(o))))}</div>`:''}${dupCanMove(d)?`<div class="row" style="margin-bottom:8px"><button class="btn" data-act="dupmove">${T.dupMove(esc(cloName(d.clo)))}</button></div>`:''}
+  <div class="row"><button class="btn sec" data-act="dupadd">${T.dupAdd}</button><button class="btn sec" data-act="dupno">${T.dupNo}</button><button class="btn${dupCanMove(d)?' sec':''}" data-act="dupskip">${T.dupSkip}</button></div>`;
  }else if(d.phase==='confirmcat'){
   const g=d.guess;
   if(g==='loading'){
@@ -1727,6 +1920,7 @@ function draftHtml(){
   const occ=occOf(d),sn=ssnOf(d);
   h+=fold(d,'occ',T.occQ+st('occ'),occ.map(o=>T.occs[o]),false,OCC.map(o=>chip(occ.includes(o),'occ',o,T.occs[o])).join(''));
   h+=fold(d,'ssn',T.seasonQ+st('ssn'),!sn.length||sn.length===4?[T.ssns.all]:sn.map(k=>T.ssns[k]),false,chip(!sn.length||sn.length===4,'ssn','all',T.ssns.all)+SSN.map(k=>chip(sn.length<4&&sn.includes(k),'ssn',k,T.ssns[k])).join(''));
+  if(multi()){const c=cloOf(d);h+=fold(d,'clo',T.cloQ,[(c==='me'?'':'🏠 ')+esc(cloName(c))],false,CLO.map(x=>chip(c===x.id,'draftclo',x.id,'🏠 '+esc(cloName(x.id)))).join('')+chip(c==='me','draftclo','me',T.cloMe))}
   // 4. optional details open on demand
   h+=`<div class="lbl">${T.optQ}</div>`;
   {const ob=d.openBrand||d.brand;
@@ -1749,10 +1943,10 @@ function viewHtml(d){
  h+=`<div class="sel" style="margin:8px 0 6px">`+cl.map(c=>`<span class="selc"><i style="background:${P[c][0]}"></i>${esc(cname(c))}</span>`).join('')+`</div>`;
  const kv=(k,v)=>v?`<div class="kv"><b>${k}</b><span>${v}</span></div>`:'';
  h+=kv(T.fPat,busy(d)?T.pats[patOf(d)]:'')+kv(strip(T.matQ.replace(/\s*\(.*\)/,'')),d.mat?T.mats[d.mat]:'')+kv(T.fOcc,occ.map(o=>T.occs[o]).join(', '))+kv(T.fSeason,sn.length&&sn.length<4?sn.map(x=>strip(T.ssns[x])).join(', '):T.ssns.all)+
-  kv(T.brandL,d.brand?esc(d.brand):'');
+  kv(T.brandL,d.brand?esc(d.brand):'')+(multi()?kv(T.cloL,esc(cloName(cloOf(d)))):'');
  h+=`<div class="small" style="margin:10px 0 2px">${n?T.wornN(n,esc(fmtDate(lastWorn(d)))):T.wornNever}</div>`;
  h+=`<div class="row"><button class="btn" data-act="wantwear">${T.wantWear}</button></div>
- <div class="row"><button class="btn sec" data-act="wearitem">${T.woreIt}</button><button class="btn sec" data-act="editview">${T.editB}</button></div>
+ <div class="row"><button class="btn sec" data-act="wearitem">${T.woreIt}</button><button class="btn sec" data-act="editview">${T.editB}</button></div>${multi()?`<div class="row"><button class="btn sec" data-act="moveone">${T.moveB}</button></div>`:''}
  <div class="row"><button class="btn sec" data-act="close">${T.close}</button></div>`;
  return h}
 function sheet(){
@@ -1808,6 +2002,7 @@ async function doSave(a){
   {const b=String(d.brand||'').replace(/[<>"&]/g,'').trim().slice(0,40);if(b)it.brand=b}
   if(Array.isArray(d.w)&&d.w.length)it.w=d.w;
   if(subOk(it.cat,d.sub))it.sub=d.sub;
+  if(d.clo==='me'||cloById(d.clo))it.clo=d.clo;
   if(Array.isArray(d.ok)&&d.ok.length)it.ok=d.ok;
   if(it.img){if(d.emb)it.em=i8b64(q8(d.emb));else if(typeof d.em==='string'&&!d.newImg)it.em=d.em}
   // every save teaches: a new item, and also a correction of an existing one
@@ -1839,13 +2034,30 @@ document.addEventListener('click',async e=>{
  const a=b.dataset.act,v=b.dataset.v;
  if(a==='menu'){S.menu=!S.menu;const d=$('.dw');if(d)d.classList.toggle('open',S.menu)}
  else if(a==='profile'||a==='settings'){S.menu=false;panel=a;render();if(a==='settings')checkStore(false).then(()=>{if(panel==='settings')render()})}
+ else if(['closets','cloedit','cloback','cesearch','cepick','cenoloc','cegeo','cesave','clodel','clodelto'].includes(a)){await cloAct(a,v)}
+ else if(a==='setclo'){setClo(v);render();if(S.tab==='suggest'||panel==='pack')await ensureWx()}
+ else if(a==='cloview'){if(v==='all'||v==='me'){S.view=v;S.sel=null;if(!b.dataset.keep){S.nav='all';S.subF=''}render()}}
+ else if(a==='selstart'){S.sel=S.sel?null:{};render()}
+ else if(a==='selend'){S.sel=null;render()}
+ else if(a==='selitem'){if(S.sel){if(S.sel[v])delete S.sel[v];else S.sel[v]=1;render()}}
+ else if(a==='selall'){if(S.sel){for(const i of closetList())S.sel[i.id]=1;render()}}
+ else if(a==='selmove'){const ids=S.sel?S.items.filter(i=>S.sel[i.id]).map(i=>i.id):[];if(ids.length){S.mv=ids;S.mvBack=null;panel='move';sheet()}}
+ else if(a==='moveone'){if(draft&&draft.id){S.mv=[draft.id];S.mvBack=draft.id;panel='move';sheet()}}
+ else if(a==='moveto'){
+  const n=await moveItems(S.mv||[],v),bk=S.mvBack&&S.items.find(i=>i.id===S.mvBack);
+  panel=null;S.sel=null;S.mv=null;S.mvBack=null;draft=bk?{...bk,phase:'view'}:null;render();
+  if(n&&!bk)alert(T.moved(n,cloName(v)))}
+ else if(a==='draftclo'){if(draft&&(v==='me'||cloById(v))){draft.clo=v;(draft.fo||(draft.fo={})).clo=false;sheet()}}
+ else if(a==='dupmove'){const d=draft;if(d&&dupCanMove(d)){const c=d.clo;await moveItems([d.dup.it.id],c);if(draft!==d)return;if(queue.length)advance();else{draft=null;queue=[];qTotal=0;qIndex=0}render()}}
  else if(a==='stats'||a==='pack'){S.menu=false;panel=a;if(a==='pack'&&!S.pack)S.pack=newPack();render()}
  else if(a==='audit'){S.menu=false;panel='audit';draft=null;render();runAudit()}
  else if(a==='afix'||a==='akeep'||a==='askip'||a==='adel'||a==='aopen'||a==='aall'){await auditAct(a,v)}
  else if(a==='packdays'){const n=+v;if([1,2,3,4,5,7,10,14].includes(n)){S.pack.days=n;sheet()}}
  else if(a==='packocc'){if(OCC.includes(v)){const c=S.pack.occs,n=c.includes(v)?c.filter(x=>x!==v):[...c,v];if(n.length){S.pack.occs=OCC.filter(x=>n.includes(x));sheet()}}}
  else if(a==='packwx'){if(['auto','warm','mild','cold'].includes(v)){S.pack.wx=v;sheet()}}
- else if(a==='packgo'){const pk=S.pack;pk.list=packList(S.items,{days:pk.days,occs:pk.occs,cond:packCond(pk.wx)});pk.checked={};sheet()}
+ else if(a==='packgo'){if(!S.pack.busy)await packGo()}
+ else if(a==='packto'){S.pack.to=v&&cloById(v)?v:'';sheet()}
+ else if(a==='packmove'){const pk=S.pack,to=pk.list&&pk.list.to,n=await moveItems(packIds(),to);pk.list=null;pk.checked={};panel=null;render();if(n)alert(T.moved(n,cloName(to)))}
  else if(a==='packtick'){const pk=S.pack;if(pk&&pk.list&&pk.list.groups.some(g=>g.items.some(i=>i.id===v))){pk.checked[v]=!pk.checked[v];sheet()}}
  else if(a==='packagain'){S.pack.list=null;sheet()}
  else if(a==='export'){S.menu=false;exportData();render()}
@@ -1857,8 +2069,8 @@ document.addEventListener('click',async e=>{
  else if(a==='setgender'){S.gender=v;ls.set('gender',v);render()}
  else if(a==='setage'){S.age=S.age===v?null:v;if(S.age)ls.set('age',v);else ls.del('age');render()}
  else if(a==='toggleage'){S.ageOn=!S.ageOn;ls.set('ageOn',S.ageOn?'1':'0');render()}
- else if(a==='tab'){S.tab=v;render();
-  if(v==='suggest'&&S.loc&&(!S.wxAll||Date.now()-S.wxT>36e5)){await loadWx();render()}}
+ else if(a==='tab'){S.tab=v;S.sel=null;render();
+  if(v==='suggest')await ensureWx()}
  else if(a==='nav'){if(own(NAV,v)){S.nav=v;S.subF='';render();window.scrollTo(0,0)}}
  else if(a==='fxopen'){S.fOpen=!S.fOpen;render()}
  else if(a==='fx'){const k=b.dataset.k;if(own(S.fx,k)){S.fx[k]=k==='sort'?v:(S.fx[k]===v?'':v);render()}}
@@ -1873,17 +2085,17 @@ document.addEventListener('click',async e=>{
  else if(a==='mylocate'){useMyLoc()}
  else if(a==='pickloc'){
   const g=S.geo[+v];if(!g)return;
-  S.loc={name:g.name+(g.country?', '+g.country:''),lat:g.latitude,lon:g.longitude};
-  ls.set('loc',JSON.stringify(S.loc));S.editLoc=false;S.geo=[];S.geoMsg='';S.q='';S.wxAll=null;S.wxErr='';S.outfits=null;
-  render();await loadWx();render()}
+  setLoc(geoLoc(g));render();await ensureWx()}
  else if(a==='chloc'){S.editLoc=true;S.geo=[];S.geoMsg='';S.q='';render()}
  else if(a==='chcancel'){S.editLoc=false;S.geo=[];S.geoMsg='';render()}
- else if(a==='noloc'){S.loc=null;S.wxAll=null;S.wxErr='';S.editLoc=false;ls.del('loc');S.outfits=null;render()}
+ else if(a==='noloc'){setLoc(null);render()}
  else if(a==='retry'){S.wxErr='';render();await loadWx();render()}
  else if(a==='fab'){queue=[];qTotal=0;qIndex=0;draft=newDraft();sheet()}
  else if(a==='item'){const i=S.items.find(x=>x.id===v);if(i){draft={...i,phase:'view'};sheet()}}
  else if(a==='editview'){if(draft){draft.phase='form';sheet();const el=$('.sheet');if(el)el.scrollTop=0}}
- else if(a==='wantwear'){if(draft&&draft.id){S.must=draft.id;S.outfits=null;draft=null;S.tab='suggest';sheet();render();window.scrollTo(0,0)}}
+ else if(a==='wantwear'){if(draft&&draft.id){const it=S.items.find(i=>i.id===draft.id);
+  if(it&&!inClo(it,S.clo))setClo(cloOf(it)); // the piece is in another closet: suggestions move there
+  S.must=draft.id;S.outfits=null;S.sel=null;draft=null;S.tab='suggest';sheet();render();window.scrollTo(0,0);await ensureWx()}}
  else if(a==='nophoto'){go('form');sheet()}
  else if(a==='yes'||a==='yes1'){const dc=draft.detCols&&draft.detCols.length?draft.detCols:[draft.det];draft.color=dc[0];draft.cols=a==='yes'?dc.slice(1,5):[];afterColor();sheet()}
  else if(a==='no'){afterColor();sheet()}
@@ -1978,8 +2190,8 @@ document.addEventListener('click',async e=>{
   await doSave(a)}
  else if(a==='del'){if(confirm(T.confirmDel)){hcache.delete(draft.id);await dbDel(draft.id);await reload();draft=null;S.outfits=null;if(panel==='audit')runAudit();render()}}
  else if(a==='go'){
-  const must=S.must&&S.items.find(i=>i.id===S.must)||null;
-  const r=plan(S.items,S.occ,curWx(),S.outer,S.mood,must,S.day);
+  const must=mustItem();
+  const r=plan(multi()?poolOf(S.clo):S.items,S.occ,curWx(),S.outer,S.mood,must,S.day);
   S.outfits=r.outfits;S.msg=r.msgs.map(k=>T[k]).join(' ');
   render();const res=$('#res');if(res&&res.scrollIntoView)res.scrollIntoView({behavior:'smooth',block:'start'});
  }
@@ -1987,10 +2199,13 @@ document.addEventListener('click',async e=>{
 document.addEventListener('input',e=>{
  const t=e.target;if(!t)return;
  if(t.id==='q')S.q=t.value;
+ else if(t.id==='cen'&&S.ce){S.ce.name=String(t.value).slice(0,30);S.ce.err=''}
+ else if(t.id==='ceq'&&S.ce)S.ce.q=t.value;
  else if(t.id==='price'&&draft){const v=parseFloat(String(t.value).replace(',','.'));draft.price=Number.isFinite(v)&&v>0&&v<=1e6?Math.round(v*100)/100:undefined}
  else if(t.id==='brand'&&draft)draft.brand=String(t.value).slice(0,40);
  else if(t.id==='cs'){S.cq=t.value;const g=$('#gridwrap');if(g)g.innerHTML=gridHtml()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='q'){e.preventDefault();doSearch()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='q'){e.preventDefault();doSearch()}
+ else if(e.key==='Enter'&&e.target&&e.target.id==='ceq'&&S.ce){e.preventDefault();cloSearch()}});
 document.addEventListener('change',async e=>{
  const t=e.target;
  if(t.matches&&t.matches('[data-in]')&&t.files&&t.files[0]){
