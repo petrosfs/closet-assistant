@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7b4b94">
+<title>Closet Assistant · Ταξίδι</title>
+<style>
+:root{--bg:#faf7fb;--card:#fff;--ink:#241b2b;--mut:#7a6d84;--acc:#7b4b94;--line:#e8e0ed;--r:16px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171219;--card:#241d28;--ink:#f3edf6;--mut:#a99bb3;--acc:#c79be0;--line:#3a3042;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171219;--card:#241d28;--ink:#f3edf6;--mut:#a99bb3;--acc:#c79be0;--line:#3a3042;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:19px;margin:0;flex:1}
+.back{border:0;background:none;font-size:15px;color:var(--acc);padding:10px 8px;text-decoration:none}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:600;display:inline-block;text-align:center}
+.btn[disabled]{opacity:.4}
+.btn.sec{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.danger{background:transparent;color:#d33;border:1.5px solid #d33}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pad{padding:0 16px 12px}
+.small{color:var(--mut);font-size:13px}
+.lbl{font-size:14px;color:var(--mut);margin:12px 16px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:0 16px 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.row>*{flex:1}
+.tile{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;width:100%}
+.tile img{width:100%;height:100%;object-fit:cover}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.strip>*{flex:none;width:64px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:6px 0;font:inherit}
+.pk .tile{width:48px;flex:none;font-size:20px}.pk.done{opacity:.5}.pk.done .t{text-decoration:line-through}
+.pk .x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:20px;padding:6px 10px}
+.ck{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.done .ck{background:var(--acc);border-color:var(--acc)}
+.wx{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px}.wx>div{flex:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px;min-width:66px}
+.warn{border-color:var(--acc)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:20}
+.sheet{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheetwrap"></div>
+<script>
+'use strict';
+/* Closet Assistant · Trip mode. A separate page: it reads the closet (IndexedDB "closet") and the settings of the main app, and keeps its own
+   data under the localStorage keys "trips" and "tripExtras". It writes to the closet only when the person asks to mark the packed pieces as
+   "with me" and again when they are put back. The colour tables below are copied from index.html (see docs/DEVELOPMENT.md). */
+const COL={"black":["#1b1b1b",0,1,"black","Μαύρο","Black"],"white":["#f6f6f4",0,1,"white","Λευκό","White"],"grey":["#9b9b9b",0,1,"grey","Γκρι","Grey"],"beige":["#d9c6a5",40,1,"beige","Μπεζ","Beige"],"brown":["#7b4f2e",25,1,"brown","Καφέ","Brown"],"navy":["#1f2b5c",230,1,"navy","Σκούρο μπλε","Navy"],"blue":["#4b86d6",212,0,"blue","Μπλε","Blue"],"teal":["#1a9aa5",185,0,"teal","Τιρκουάζ","Teal"],"green":["#4c8c3b",115,0,"green","Πράσινο","Green"],"yellow":["#f2cf3a",50,0,"yellow","Κίτρινο","Yellow"],"orange":["#ee8a24",28,0,"orange","Πορτοκαλί","Orange"],"red":["#d02a2a",0,0,"red","Κόκκινο","Red"],"burgundy":["#7a1f3d",345,0,"burgundy","Μπορντό","Burgundy"],"pink":["#f08fb4",337,0,"pink","Ροζ","Pink"],"purple":["#7f55c4",270,0,"purple","Μωβ","Purple"],"charcoal":["#3a3a3c",0,1,"black","Ανθρακί","Charcoal"],"offwhite":["#efe9dd",40,1,"white","Εκρού","Off-white"],"cream":["#f7eccd",45,1,"white","Κρεμ","Cream"],"lightgrey":["#cfcfcf",0,1,"grey","Ανοιχτό γκρι","Light grey"],"darkgrey":["#5c5c5c",0,1,"grey","Σκούρο γκρι","Dark grey"],"silver":["#c9ccd1",210,1,"grey","Ασημί","Silver"],"taupe":["#9a8878",25,1,"beige","Τόπε","Taupe"],"camel":["#c19a6b",33,1,"beige","Κάμελ","Camel"],"chocolate":["#4a2e1e",20,1,"brown","Σοκολατί","Chocolate"],"lightblue":["#a8cdf0",208,0,"blue","Γαλάζιο","Light blue"],"royal":["#2a4fc4",227,0,"blue","Έντονο μπλε","Royal blue"],"denim":["#3f5d8a",215,0,"blue","Τζιν","Denim"],"mint":["#9fe0c4",155,0,"teal","Μέντα","Mint"],"petrol":["#10646e",188,0,"teal","Πετρόλ","Petrol"],"olive":["#6b6b35",60,0,"green","Λαδί","Olive"],"khaki":["#8a8b5c",62,0,"green","Χακί","Khaki"],"darkgreen":["#1f4d2e",145,0,"green","Κυπαρισσί","Dark green"],"lightgreen":["#a8d08d",95,0,"green","Ανοιχτό πράσινο","Light green"],"mustard":["#c9a227",45,0,"yellow","Μουσταρδί","Mustard"],"gold":["#bfa14a",45,0,"yellow","Χρυσό","Gold"],"peach":["#f7c19b",25,0,"orange","Ροδακινί","Peach"],"rust":["#9c4a21",20,0,"orange","Κανελί","Rust"],"coral":["#f2705f",8,0,"orange","Κοραλί","Coral"],"brick":["#a53a2a",10,0,"red","Κεραμιδί","Brick"],"maroon":["#5c1a28",345,0,"burgundy","Βυσσινί","Maroon"],"lightpink":["#f8cfe0",335,0,"pink","Ανοιχτό ροζ","Light pink"],"fuchsia":["#d6248f",322,0,"pink","Φούξια","Fuchsia"],"dustyrose":["#c08a90",352,0,"pink","Παλ ροζ","Dusty rose"],"lilac":["#c3a8e8",268,0,"purple","Λιλά","Lilac"],"plum":["#6b3b6e",295,0,"purple","Δαμασκηνί","Plum"],"indigo":["#4b3a8c",252,0,"purple","Ινδικό","Indigo"],"graphite":["#6e7378",210,1,"grey","Γραφίτης","Graphite"],"steelgrey":["#8793a0",211,1,"grey","Γκρι ατσάλι","Steel grey"],"slate":["#586a7a",208,1,"grey","Σχιστόλιθος","Slate"],"greige":["#b7ada0",34,1,"beige","Γκρεζ","Greige"],"sand":["#c8ad7f",38,1,"beige","Άμμος","Sand"],"tan":["#a9794a",30,1,"brown","Ταμπά","Tan"],"mocha":["#7d5a44",23,1,"brown","Μόκα","Mocha"],"chestnut":["#6a3a26",18,1,"brown","Καστανό","Chestnut"],"bronze":["#8c6a2f",38,1,"brown","Μπρούντζος","Bronze"],"sky":["#87c4eb",203,0,"blue","Ουρανί","Sky blue"],"cobalt":["#0b4f9e",212,0,"blue","Κοβαλτί","Cobalt"],"steelblue":["#4f7aa8",211,0,"blue","Μπλε ατσαλιού","Steel blue"],"periwinkle":["#8d94d8",234,0,"blue","Περιβίνκλ","Periwinkle"],"aqua":["#7fd2d8",184,0,"teal","Aqua","Aqua"],"brightturq":["#20c3c9",182,0,"teal","Έντονο τιρκουάζ","Bright turquoise"],"emerald":["#1c8f68",160,0,"green","Σμαραγδί","Emerald"],"lime":["#a8c93a",74,0,"green","Lime","Lime"],"sage":["#9caf8a",91,0,"green","Φασκόμηλο","Sage"],"seagreen":["#2f7d6b",166,0,"green","Πράσινο θαλάσσης","Sea green"],"lemon":["#f6e45c",53,0,"yellow","Λεμονί","Lemon"],"butter":["#f7e8a4",49,0,"yellow","Βουτυρί","Butter"],"saffron":["#f2a900",42,0,"yellow","Κρόκος","Saffron"],"amber":["#e0902a",34,0,"yellow","Κεχριμπαρί","Amber"],"apricot":["#f8a860",28,0,"orange","Βερίκοκο","Apricot"],"terracotta":["#c0623f",16,0,"orange","Τερακότα","Terracotta"],"cherry":["#b3182e",351,0,"red","Κερασί","Cherry"],"tomato":["#e5432c",7,0,"red","Ντομάτα","Tomato red"],"oxblood":["#45101c",346,0,"burgundy","Σκούρο μπορντό","Oxblood"],"hotpink":["#ff5fa2",335,0,"pink","Έντονο ροζ","Hot pink"],"blush":["#f2b8b0",7,0,"pink","Ροζ της πούδρας","Blush"],"raspberry":["#b3235a",337,0,"pink","Βατόμουρο","Raspberry"],"lavender":["#ddd3f2",259,0,"purple","Λεβάντα","Lavender"],"amethyst":["#a56cc1",280,0,"purple","Αμέθυστος","Amethyst"],"eggplant":["#3d1f40",295,0,"purple","Μελιτζανί","Eggplant"],"orchid":["#c576b8",310,0,"purple","Ορχιδέα","Orchid"],"mauve":["#9d7a99",307,0,"purple","Μοβ-ροζ","Mauve"],"leopard":["#7b4f2e",30,1,"brown","Λεοπάρ","Leopard"],"tiger":["#ee8a24",28,0,"orange","Τίγρη","Tiger"],"zebra":["#1b1b1b",0,1,"black","Ζέβρα","Zebra"],"snake":["#d9c6a5",40,1,"beige","Φίδι","Snake"],"cow":["#1b1b1b",0,1,"black","Αγελάδα","Cow"],"giraffe":["#7b4f2e",35,1,"brown","Καμηλοπάρδαλη","Giraffe"],"camo":["#4c8c3b",70,0,"green","Παραλλαγή","Camouflage"]}; // id: [hex, hue, neutral, family, el, en]
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LANG=ls.get('lang')==='en'?'en':'el';
+const I18N={el:{
+ title:'Ταξίδι',back:'← Closet',none:'Δεν έχεις ταξίδια ακόμα.',add:'+ Νέο ταξίδι',newT:'Νέο ταξίδι',dest:'Προορισμός',destPh:'Πόλη',search:'Αναζήτηση',noRes:'Δεν βρέθηκε η πόλη.',
+ from:'Από ποια ντουλάπα',a:'Αναχώρηση',b:'Επιστροφή',occ:'Τι θα κάνεις',go:'Ετοίμασε τη βαλίτσα',dates:'Βάλε προορισμό και ημερομηνίες (η επιστροφή μετά την αναχώρηση, έως 21 ημέρες).',
+ wx:'Καιρός',wxNone:'Δεν υπάρχει ακόμα πρόγνωση για αυτές τις μέρες (διαθέσιμη περίπου 16 ημέρες νωρίτερα). Η βαλίτσα φτιάχνεται με μέτριο καιρό.',wxFail:'Δεν φορτώθηκε η πρόγνωση. Η βαλίτσα φτιάχνεται με μέτριο καιρό.',
+ tabBag:'Βαλίτσα',tabDays:'Ημέρες',tabMore:'Λοιπά',rain:'βροχή',pieces:'κομμάτια',nights:n=>n+(n===1?' νύχτα':' νύχτες'),
+ remove:'Βγάλε από τη βαλίτσα',addPiece:'+ Προσθήκη κομματιού',noMore:'Δεν υπάρχουν άλλα κομμάτια.',regen:'Ξανά από την αρχή',regenDay:'Άλλαγή',
+ missing:(c,h,n)=>`${c}: έχεις ${h}, χρειάζονται ${n}`,none2:'Δεν βρέθηκε κανένα κομμάτι που να ταιριάζει.',
+ mark:'Βάλ’ τα στο «Μαζί μου»',marked:'Τα κομμάτια είναι στο «Μαζί μου». Μόλις τελειώσει το ταξίδι θα σου θυμίσω να τα γυρίσεις.',markHint:'Έτσι στην κύρια εφαρμογή δεν θα προτείνονται όσο λείπεις.',
+ ret:'Γύρνα τα στη ντουλάπα',retDone:'Τα κομμάτια γύρισαν στη ντουλάπα τους.',ended:'Το ταξίδι τελείωσε.',retAsk:'Να γυρίσουν τα κομμάτια στη ντουλάπα τους;',
+ extras:'Λοιπά πράγματα',extraAdd:'Πρόσθεσε κάτι',extraAddB:'Προσθήκη',extraNote:'Η λίστα είναι δική σου: πρόσθεσε ή βγάλε ό,τι θες.',
+ del:'Διαγραφή ταξιδιού',delAsk:'Να διαγραφεί το ταξίδι; Τα ρούχα σου δεν αλλάζουν.',cancel:'Άκυρο',yes:'Ναι',close:'Κλείσιμο',
+ cats:{top:'Μπλούζες',bottom:'Κάτω',dress:'Φορέματα και ολόσωμα',outer:'Πανωφόρια',shoes:'Παπούτσια',swim:'Μαγιό',acc:'Αξεσουάρ'},
+ occs:{casual:'Καθημερινά',home:'Σπίτι',smart:'Έξοδος',night:'Βράδυ',formal:'Επίσημο',sport:'Αθλητικά',outdoor:'Εξοχή',beach:'Παραλία'},
+ ex:['Ταυτότητα / διαβατήριο','Εισιτήρια και κρατήσεις','Πορτοφόλι και κάρτες','Φορτιστές','Powerbank','Είδη υγιεινής','Φάρμακα'],
+ meName:'Η ντουλάπα μου',me:'Μαζί μου',noDb:'Δεν διαβάστηκε η ντουλάπα. Άνοιξε πρώτα την κύρια εφαρμογή σε αυτόν τον browser.',empty:'Η ντουλάπα είναι άδεια. Πρόσθεσε πρώτα ρούχα στην κύρια εφαρμογή.',busy:'Ένα λεπτό…'},
+en:{
+ title:'Trip',back:'← Closet',none:'No trips yet.',add:'+ New trip',newT:'New trip',dest:'Destination',destPh:'City',search:'Search',noRes:'City not found.',
+ from:'From which closet',a:'Departure',b:'Return',occ:'What you will do',go:'Prepare the suitcase',dates:'Enter a destination and dates (return after departure, up to 21 days).',
+ wx:'Weather',wxNone:'No forecast yet for these days (available about 16 days ahead). The suitcase is planned for mild weather.',wxFail:'The forecast did not load. The suitcase is planned for mild weather.',
+ tabBag:'Suitcase',tabDays:'Days',tabMore:'Other',rain:'rain',pieces:'pieces',nights:n=>n+(n===1?' night':' nights'),
+ remove:'Take out of the suitcase',addPiece:'+ Add a piece',noMore:'No more pieces.',regen:'Start again',regenDay:'Change',
+ missing:(c,h,n)=>`${c}: you have ${h}, ${n} needed`,none2:'No matching piece found.',
+ mark:'Put them in “With me”',marked:'The pieces are in “With me”. When the trip is over I will remind you to put them back.',markHint:'So the main app will not suggest them while you are away.',
+ ret:'Put them back',retDone:'The pieces are back in their closet.',ended:'The trip is over.',retAsk:'Put the pieces back in their closet?',
+ extras:'Other things',extraAdd:'Add something',extraAddB:'Add',extraNote:'The list is yours: add or remove anything.',
+ del:'Delete trip',delAsk:'Delete this trip? Your clothes are not changed.',cancel:'Cancel',yes:'Yes',close:'Close',
+ cats:{top:'Tops',bottom:'Bottoms',dress:'Dresses and jumpsuits',outer:'Outerwear',shoes:'Shoes',swim:'Swimwear',acc:'Accessories'},
+ occs:{casual:'Everyday',home:'Home',smart:'Going out',night:'Evening',formal:'Formal',sport:'Sport',outdoor:'Outdoors',beach:'Beach'},
+ ex:['ID / passport','Tickets and bookings','Wallet and cards','Chargers','Power bank','Toiletries','Medicines'],
+ meName:'My closet',me:'With me',noDb:'The closet could not be read. Open the main app in this browser first.',empty:'The closet is empty. Add clothes in the main app first.',busy:'One moment…'}};
+const T=I18N[LANG];
+document.documentElement.lang=LANG;
+{const th=ls.get('theme');if(th==='dark'||th==='light')document.documentElement.dataset.theme=th}
+
+/* ---------- data ---------- */
+let db=null;
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('closet',1);r.onupgradeneeded=()=>r.result.createObjectStore('items',{keyPath:'id'});r.onsuccess=()=>{db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})}
+const dbAll=()=>new Promise(res=>{try{const q=db.transaction('items').objectStore('items').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}});
+const dbPut=i=>new Promise(res=>{try{const t=db.transaction('items','readwrite');t.objectStore('items').put(i);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}});
+let CLO=(()=>{let a=[];try{a=JSON.parse(ls.get('closets'))}catch(e){}a=Array.isArray(a)?a.filter(c=>c&&typeof c.id==='string'):[];
+ if(a.length)return a;let l=null;try{l=JSON.parse(ls.get('loc'))}catch(e){}return [{id:'c1',name:'',loc:l}]})();
+const cloById=id=>CLO.find(c=>c.id===id);
+const cloName=id=>id==='me'?T.me:((cloById(id)||{}).name||T.meName);
+const cloOf=i=>i.clo==='me'||cloById(i.clo)?i.clo:CLO[0].id;
+let TRIPS=[];try{TRIPS=JSON.parse(ls.get('trips'))}catch(e){}if(!Array.isArray(TRIPS))TRIPS=[];
+const saveTrips=()=>ls.set('trips',JSON.stringify(TRIPS));
+let XTRA=null;try{XTRA=JSON.parse(ls.get('tripExtras'))}catch(e){}if(!Array.isArray(XTRA))XTRA=null;
+const S={items:[],view:'list',id:null,tab:'bag',f:null,sheet:null,gender:ls.get('gender')};
+
+/* ---------- dates ---------- */
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const today=()=>ymd(new Date());
+const toD=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const addD=(s,n)=>{const d=toD(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diffD=(a,b)=>Math.round((toD(b)-toD(a))/864e5);
+const rangeD=(a,b)=>{const o=[];for(let d=a;d<=b&&o.length<22;d=addD(d,1))o.push(d);return o};
+const fmt=s=>toD(s).toLocaleDateString(LANG==='el'?'el-GR':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+const validRange=(a,b)=>/^\d{4}-\d{2}-\d{2}$/.test(a||'')&&/^\d{4}-\d{2}-\d{2}$/.test(b||'')&&a<=b&&diffD(a,b)<=20;
+
+/* ---------- weather ---------- */
+async function geo(q){
+ const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language='+LANG+'&name='+encodeURIComponent(q));
+ const j=await r.json();return (j.results||[]).map(g=>({name:[g.name,g.admin1,g.country].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '),lat:g.latitude,lon:g.longitude}))}
+async function forecast(l){
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat}&longitude=${l.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16`);
+ const j=await r.json(),d=j.daily||{},o={};
+ (d.time||[]).forEach((t,i)=>{o[t]={tmax:Math.round(d.temperature_2m_max[i]),tmin:Math.round(d.temperature_2m_min[i]),rain:Math.round(d.precipitation_probability_max[i]||0)}});
+ return o}
+const cond=w=>!w?'mild':w.tmax>=25?'warm':w.tmax<15?'cold':'mild';
+const needOuter=w=>w&&(w.tmin<12||w.tmax<19||w.rain>=60);
+function daySeasons(w,date){
+ if(w){const t=w.tmax;return t>=26?['summer']:t>=20?['spring','summer','autumn']:t>=14?['spring','autumn']:t>=8?['autumn','winter']:['winter']}
+ const m=toD(date).getMonth(),order=['winter','spring','summer','autumn'],k=Math.floor(((m+1)%12)/3),pos=(m+1)%3,out=[order[k]];
+ if(pos===0)out.push(order[(k+3)%4]);else if(pos===2)out.push(order[(k+1)%4]);return out}
+
+/* ---------- outfit logic (a compact copy of the main app's colour rules) ---------- */
+const OCC=['casual','home','smart','night','formal','sport','outdoor','beach'];
+const ACC=['bag','belt','hat','sunglasses','scarf','winterscarf','gloves','watch','necklace','earrings','bracelet','ring','tights','socks','hairacc','umbrella','jewelry'];
+const MALE_HIDE=['dress','jumpsuit','tights','hairacc'];
+const EMOJI={top:'👚',bottom:'👖',dress:'👗',jumpsuit:'🥻',outer:'🧥',shoes:'👟',bag:'👜',belt:'➰',hat:'👒',sunglasses:'🕶️',scarf:'🎀',winterscarf:'🧣',gloves:'🧤',watch:'⌚',swim:'👙',homewear:'🩳'};
+const fam=id=>own(COL,id)?COL[id][3]:'grey';
+const hex=id=>own(COL,id)?COL[id][0]:'#9b9b9b';
+const occOf=i=>Array.isArray(i.occ)&&i.occ.length?i.occ:(ACC.includes(i.cat)?OCC:['casual']);
+const ssnOf=i=>Array.isArray(i.ssn)?i.ssn:i.season==='warm'?['spring','summer']:i.season==='cold'?['autumn','winter']:[];
+const seasonOk=(i,ss)=>{const s=ssnOf(i);return !s.length||s.some(x=>ss.includes(x))};
+const colsOf=i=>[i.color,...(Array.isArray(i.cols)?i.cols:[])];
+const famsOf=i=>colsOf(i).slice(0,2).map(fam);
+const busy=i=>!!i.pat&&i.pat!=='solid';
+const hueDiff=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d};
+const neutral=f=>COL[f]?COL[f][2]:1,hue=f=>COL[f]?COL[f][1]:0;
+function cs(list){
+ const ids=[...new Set(list.flatMap(famsOf).filter(c=>!neutral(c)))],all=new Set(list.flatMap(famsOf));let s=0;
+ if(ids.length>2)s-=3*(ids.length-2);
+ for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){const d=hueDiff(hue(ids[a]),hue(ids[b]));if(d<=30||d>=150)s+=1.5;else if(d>=100&&d<=140)s+=.3;else s-=2.5}
+ if(all.has('black')&&all.has('navy'))s-=1.5;
+ if(all.has('black')&&all.has('brown'))s-=1;
+ if(ids.length===0)s+=.5;if(ids.length===1)s+=1.2;return s}
+function patScore(list){const b=list.filter(busy),n=b.length;if(n===0)return 0;if(n===1)return .8;if(n===2)return b.filter(i=>!ACC.includes(i.cat)).length>=2?-3:-1.2;return -5}
+const fit=l=>cs(l)+patScore(l);
+
+function poolFor(trip,ids){
+ const male=S.gender==='male',src=trip.from,occs=trip.occs;
+ return S.items.filter(i=>(ids?ids.includes(i.id):(cloOf(i)===src||cloOf(i)==='me'||(trip.moved&&own(trip.moved,i.id))))&&!(male&&MALE_HIDE.includes(i.cat))&&occOf(i).some(x=>occs.includes(x)))}
+function wears(i){return Array.isArray(i.w)?i.w.length:0}
+/* Day by day: the pieces already in the suitcase are preferred (so it stays small), a top is not repeated while another is free,
+   and the same combination never comes twice. Returns {days, ids, missing}. */
+function plan(trip,ids,only){
+ const pool=poolFor(trip,ids),days=only?{...trip.days}:{},used=new Map(),combos=new Set(),missing=new Set();
+ const dates=rangeD(trip.a,trip.b);
+ const pack=new Set(only?Object.entries(trip.days).filter(([d])=>d!==only).flatMap(([,v])=>v):[]);
+ if(only)for(const id of trip.days[only]||[])used.set(id,0);
+ let prev=[];
+ for(const d of dates){
+  if(only&&d!==only){prev=trip.days[d]||[];continue}
+  const w=trip.wx&&trip.wx[d]||null,ss=daySeasons(w,d),ok=i=>seasonOk(i,ss),by=c=>pool.filter(i=>ok(i)&&(Array.isArray(c)?c.includes(i.cat):i.cat===c));
+  const bonus=i=>(pack.has(i.id)?.8:0)+(used.get(i.id)||0)*-.9+(prev.includes(i.id)?-1.5:0)+Math.min(wears(i),5)*.1+Math.random()*.4;
+  let best=null,bs=-1e9;
+  const tops=by('top'),bots=by('bottom'),ones=by(['dress','jumpsuit']);
+  const consider=(l)=>{const key=l.map(i=>i.id).sort().join();if(combos.has(key))return;const s=fit(l)+l.reduce((n,i)=>n+bonus(i),0);if(s>bs){bs=s;best=l}};
+  for(const o of ones)consider([o]);
+  for(const t of tops)for(const b of bots)consider([t,b]);
+  if(!best){missing.add(T.cats.top);continue}
+  const out=[...best];
+  const pick=(cat,need)=>{if(!need)return;const c=by(cat);if(!c.length){missing.add(T.cats[cat]);return}let b=null,s0=-1e9;for(const i of c){const s=fit([...out,i])+bonus(i);if(s>s0){s0=s;b=i}}if(b)out.push(b)};
+  pick('shoes',true);pick('outer',needOuter(w)||(!w&&ss.includes('winter')));
+  days[d]=out.map(i=>i.id);combos.add(best.map(i=>i.id).sort().join());
+  for(const id of days[d]){used.set(id,(used.get(id)||0)+1);pack.add(id)}
+  prev=days[d]}
+ return {days,missing:[...missing]}}
+function accessories(trip,ids){
+ const pool=poolFor(trip,ids),ws=Object.values(trip.wx||{}),c=cond(ws.length?{tmax:Math.max(...ws.map(x=>x.tmax))}:null);
+ const rainy=ws.some(x=>x.rain>=60),cold=ws.length&&Math.min(...ws.map(x=>x.tmax))<15,warm=ws.some(x=>x.tmax>=25);
+ const cats=['bag','watch'];if(!rainy)cats.push('sunglasses');if(warm)cats.push('hat');if(cold)cats.push('winterscarf','gloves');
+ if(trip.occs.includes('smart')||trip.occs.includes('formal'))cats.push('necklace','earrings');
+ const male=S.gender==='male',out=[];
+ for(const k of cats){if(male&&MALE_HIDE.includes(k))continue;const c=pool.filter(i=>i.cat===k&&!(k==='bag'&&(i.sub==='wallet'||i.sub==='suitcase'))).sort((a,b)=>wears(b)-wears(a));if(c.length)out.push(c[0].id)}
+ if(trip.occs.includes('beach')){const sw=pool.filter(i=>i.cat==='swim').slice(0,Math.min(3,Math.max(1,Math.ceil((rangeD(trip.a,trip.b).length)/3))));out.push(...sw.map(i=>i.id))}
+ return out}
+function build(trip){
+ const p=plan(trip);trip.days=p.days;
+ const set=new Set(Object.values(p.days).flat());
+ for(const id of accessories(trip))set.add(id);
+ trip.ids=[...set];trip.missing=p.missing}
+
+/* ---------- views ---------- */
+const itemById=id=>S.items.find(i=>i.id===id);
+const tile=i=>`<div class="tile" style="${i.img?'':'background:'+hex(i.color)}">${i.img?`<img src="${i.img}" alt="">`:`<span style="text-shadow:0 1px 3px rgba(0,0,0,.35)">${EMOJI[i.cat]||'👕'}</span>`}</div>`;
+const nm=i=>(i.name&&String(i.name).trim())||(COL[i.color]?COL[i.color][LANG==='el'?4:5]:'');
+const tripOf=id=>TRIPS.find(t=>t.id===id);
+const ended=t=>t.b<today();
+const grp=c=>['top','bottom'].includes(c)?c:c==='dress'||c==='jumpsuit'?'dress':c==='outer'?'outer':c==='shoes'?'shoes':c==='swim'?'swim':'acc';
+function listView(){
+ let h=`<header><a class="back" href="index.html">${T.back}</a><h1>🧳 ${T.title}</h1></header>`;
+ if(S.err)h+=`<div class="pad small">${S.err}</div>`;
+ if(!TRIPS.length)h+=`<div class="pad small">${T.none}</div>`;
+ for(const t of [...TRIPS].sort((a,b)=>b.a<a.a?1:-1)){
+  const flag=ended(t)&&t.moved&&!t.back;
+  h+=`<button class="card ${flag?'warn':''}" style="display:block;width:calc(100% - 32px);text-align:left" data-act="open" data-v="${esc(t.id)}"><b>${esc(t.name)}</b><div class="small">${fmt(t.a)} – ${fmt(t.b)} · ${T.nights(diffD(t.a,t.b))} · ${t.ids.length} ${T.pieces}</div>${flag?`<div class="small" style="margin-top:4px">↩ ${T.retAsk}</div>`:''}</button>`}
+ h+=`<div class="pad"><button class="btn" style="width:100%" data-act="new">${T.add}</button></div>`;return h}
+function formView(){
+ const f=S.f;
+ let h=`<header><button class="back" data-act="list">${T.back.replace('Closet','')||'←'}</button><h1>${T.newT}</h1></header>`;
+ h+=`<div class="lbl">${T.dest}</div><div class="pad"><div class="row" style="margin:0"><input id="q" placeholder="${T.destPh}" value="${esc(f.q||'')}"><button class="btn sec" style="flex:none" data-act="find">${T.search}</button></div>`;
+ if(f.dest)h+=`<div class="small" style="margin-top:8px">📍 ${esc(f.dest.name)}</div>`;
+ if(f.res&&!f.res.length)h+=`<div class="small" style="margin-top:8px">${T.noRes}</div>`;
+ if(f.res&&f.res.length)h+=`<div class="chips" style="padding:8px 0 0">${f.res.map((r,k)=>`<button class="chip" data-act="pickdest" data-v="${k}">${esc(r.name)}</button>`).join('')}</div>`;
+ h+=`</div><div class="lbl">${T.a} / ${T.b}</div><div class="pad"><div class="row" style="margin:0"><input type="date" id="da" min="${today()}" value="${f.a||''}"><input type="date" id="db" min="${today()}" value="${f.b||''}"></div></div>`;
+ h+=`<div class="lbl">${T.occ}</div><div class="chips">${OCC.map(o=>`<button class="chip ${f.occs.includes(o)?'on':''}" data-act="occ" data-v="${o}">${T.occs[o]}</button>`).join('')}</div>`;
+ if(CLO.length>1)h+=`<div class="lbl">${T.from}</div><div class="chips">${CLO.map(c=>`<button class="chip ${f.from===c.id?'on':''}" data-act="from" data-v="${esc(c.id)}">${esc(c.name||T.meName)}</button>`).join('')}</div>`;
+ const okF=f.dest&&validRange(f.a,f.b)&&f.occs.length;
+ h+=`<div class="pad">${okF?'':`<div class="small" style="margin-bottom:8px">${T.dates}</div>`}<button class="btn" style="width:100%" data-act="create" ${okF&&!f.busy?'':'disabled'}>${f.busy?T.busy:T.go}</button></div>`;return h}
+function wxStrip(t){
+ const ds=rangeD(t.a,t.b);
+ return `<div class="wx">${ds.map(d=>{const w=t.wx&&t.wx[d];return `<div><b>${fmt(d)}</b><br>${w?`${w.tmin}–${w.tmax}°<br>💧${w.rain}%`:'—'}</div>`}).join('')}</div>`+(t.wxState?`<div class="pad small">${t.wxState==='fail'?T.wxFail:T.wxNone}</div>`:'')}
+function tripView(t){
+ const items=t.ids.map(itemById).filter(Boolean);
+ let h=`<header><button class="back" data-act="list">←</button><h1>${esc(t.name)}</h1></header>`;
+ h+=`<div class="pad small">${fmt(t.a)} – ${fmt(t.b)} · ${T.nights(diffD(t.a,t.b))} · 📍 ${esc(t.dest.name)}</div>`;
+ if(ended(t)&&t.moved&&!t.back)h+=`<div class="card warn"><b>${T.ended}</b> ${T.retAsk}<div class="row"><button class="btn" data-act="giveback">${T.ret}</button></div></div>`;
+ h+=wxStrip(t);
+ h+=`<div class="chips">${[['bag',T.tabBag],['days',T.tabDays],['more',T.tabMore]].map(([k,l])=>`<button class="chip ${S.tab===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</div>`;
+ if(S.tab==='bag'){
+  if(t.missing&&t.missing.length)h+=`<div class="pad small">⚠ ${t.missing.map(esc).join(', ')}: ${T.none2}</div>`;
+  for(const g of ['top','bottom','dress','outer','shoes','swim','acc']){
+   const gi=items.filter(i=>grp(i.cat)===g);if(!gi.length)continue;
+   h+=`<div class="lbl">${T.cats[g]} · ${gi.length}</div><div class="card">${gi.map(i=>`<div class="pk ${t.chk&&t.chk[i.id]?'done':''}"><button class="pk" style="flex:1;padding:0" data-act="chk" data-v="${esc(i.id)}"><span class="ck">${t.chk&&t.chk[i.id]?'✓':''}</span>${tile(i)}<span class="t">${esc(nm(i))}</span></button><button class="x" aria-label="${T.remove}" data-act="out" data-v="${esc(i.id)}">✕</button></div>`).join('')}</div>`}
+  h+=`<div class="pad"><div class="row"><button class="btn sec" data-act="addp">${T.addPiece}</button><button class="btn sec" data-act="regen">${T.regen}</button></div></div>`;
+  if(!ended(t)||!t.back){
+   h+=`<div class="pad">`+(t.moved?`<div class="small">✓ ${T.marked}</div>`:`<button class="btn" style="width:100%" data-act="mark">${T.mark}</button><div class="small" style="margin-top:6px">${T.markHint}</div>`)+`</div>`}
+  if(t.back)h+=`<div class="pad small">✓ ${T.retDone}</div>`}
+ else if(S.tab==='days'){
+  for(const d of rangeD(t.a,t.b)){
+   const w=t.wx&&t.wx[d],l=(t.days[d]||[]).map(itemById).filter(Boolean);
+   h+=`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${fmt(d)}</b><span class="small">${w?`${w.tmin}–${w.tmax}° · ${T.rain} ${w.rain}%`:''}</span></div>`+
+    (l.length?`<div class="strip" style="margin-top:8px">${l.map(tile).join('')}</div>`:`<div class="small" style="margin-top:6px">${T.none2}</div>`)+
+    `<div class="row"><button class="btn sec" data-act="regenday" data-v="${d}">${T.regenDay}</button></div></div>`}}
+ else{
+  h+=`<div class="lbl">${T.extras}</div><div class="card">${t.extras.map(x=>`<div class="pk ${x.d?'done':''}"><button class="pk" style="flex:1;padding:0" data-act="xchk" data-v="${esc(x.id)}"><span class="ck">${x.d?'✓':''}</span><span class="t">${esc(x.t)}</span></button><button class="x" data-act="xdel" data-v="${esc(x.id)}" aria-label="✕">✕</button></div>`).join('')}
+   <div class="row"><input id="xn" placeholder="${T.extraAdd}"><button class="btn sec" style="flex:none" data-act="xadd">${T.extraAddB}</button></div></div><div class="pad small">${T.extraNote}</div>`;
+  h+=`<div class="pad"><button class="btn danger" style="width:100%" data-act="delask">${T.del}</button></div>`}
+ return h}
+function sheetHtml(){
+ const s=S.sheet;if(!s)return '';
+ let b='';
+ if(s.k==='add'){const t=tripOf(S.id),c=poolFor(t).filter(i=>!t.ids.includes(i.id));
+  b=c.length?`<div class="grid">${c.map(i=>`<button style="border:0;background:none;padding:0" data-act="addone" data-v="${esc(i.id)}">${tile(i)}</button>`).join('')}</div>`:`<div class="small">${T.noMore}</div>`}
+ if(s.k==='del')b=`<p>${T.delAsk}</p><div class="row"><button class="btn sec" data-act="sclose">${T.cancel}</button><button class="btn danger" data-act="delyes">${T.yes}</button></div>`;
+ return `<div class="sheet-bg" data-act="sclose"><div class="sheet">${b}<div class="row" style="margin-top:12px"><button class="btn sec" data-act="sclose">${T.close}</button></div></div></div>`}
+function render(){
+ const keep=document.activeElement&&document.activeElement.id,val=keep?document.activeElement.value:null;
+ const t=S.view==='trip'?tripOf(S.id):null;
+ document.getElementById('app').innerHTML=S.view==='form'?formView():t?tripView(t):listView();
+ document.getElementById('sheetwrap').innerHTML=sheetHtml();
+ if(keep&&document.getElementById(keep)){const e=document.getElementById(keep);if(e.type!=='date'){e.value=val;e.focus()}}}
+
+/* ---------- actions ---------- */
+const newF=()=>({q:'',dest:null,res:null,a:'',b:'',occs:['casual'],from:CLO[0].id,busy:false});
+const uid=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function moveTrip(t,toMe){
+ if(toMe){t.moved={};for(const id of t.ids){const i=itemById(id);if(!i||cloOf(i)==='me')continue;t.moved[id]=i.clo===undefined?null:i.clo;i.clo='me';await dbPut(i)}}
+ else{for(const id of Object.keys(t.moved||{})){const i=itemById(id);if(!i)continue;const o=t.moved[id];if(o===null)delete i.clo;else i.clo=cloById(o)?o:t.from;await dbPut(i)}t.back=true}}
+document.addEventListener('input',e=>{if(S.f&&e.target.id==='q')S.f.q=e.target.value});
+document.addEventListener('change',e=>{if(!S.f)return;if(e.target.id==='da'){S.f.a=e.target.value;if(S.f.b&&S.f.b<S.f.a)S.f.b=S.f.a;render()}if(e.target.id==='db'){S.f.b=e.target.value;render()}});
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;if(el.classList.contains('sheet-bg')&&e.target!==el)return;
+ const a=el.dataset.act,v=el.dataset.v,t=tripOf(S.id),f=S.f;
+ if(a==='list'){S.view='list';S.f=null}
+ else if(a==='new'){if(!S.items.length){S.err=T.empty;render();return}S.err='';S.f=newF();S.view='form'}
+ else if(a==='find'){const q=(document.getElementById('q').value||'').trim();if(!q)return;f.q=q;f.res=null;try{f.res=await geo(q)}catch(_){f.res=[]}}
+ else if(a==='pickdest'){f.dest=f.res[+v];f.res=null}
+ else if(a==='occ'){f.occs=f.occs.includes(v)?f.occs.filter(x=>x!==v):[...f.occs,v]}
+ else if(a==='from'){f.from=v}
+ else if(a==='create'){
+  if(!(f.dest&&validRange(f.a,f.b)&&f.occs.length))return;f.busy=true;render();
+  const tr={id:uid(),name:f.dest.name.split(',')[0],dest:f.dest,a:f.a,b:f.b,occs:f.occs,from:f.from,ids:[],days:{},wx:{},wxState:'',extras:(XTRA||T.ex).map((x,k)=>({id:'x'+k+Date.now().toString(36),t:x,d:false})),chk:{},moved:null,back:false};
+  try{const all=await forecast(f.dest);for(const d of rangeD(f.a,f.b))if(all[d])tr.wx[d]=all[d];if(!Object.keys(tr.wx).length)tr.wxState='none'}catch(_){tr.wxState='fail'}
+  build(tr);TRIPS.push(tr);saveTrips();S.id=tr.id;S.view='trip';S.tab='bag';S.f=null}
+ else if(a==='open'){S.id=v;S.view='trip';S.tab='bag'}
+ else if(a==='tab'){S.tab=v}
+ else if(a==='chk'){t.chk=t.chk||{};t.chk[v]=!t.chk[v];saveTrips()}
+ else if(a==='out'){t.ids=t.ids.filter(x=>x!==v);for(const d in t.days)t.days[d]=t.days[d].filter(x=>x!==v);
+  const p=plan(t,t.ids);const gaps=Object.keys(t.days).filter(d=>!t.days[d].length);
+  for(const d of gaps)if(p.days[d])t.days[d]=p.days[d];saveTrips()}
+ else if(a==='addp'){S.sheet={k:'add'}}
+ else if(a==='addone'){if(!t.ids.includes(v))t.ids.push(v);saveTrips()}
+ else if(a==='regen'){build(t);t.chk={};saveTrips()}
+ else if(a==='regenday'){const p=plan(t,[...new Set([...t.ids,...poolFor(t).map(i=>i.id)])],v);t.days=p.days;for(const id of t.days[v]||[])if(!t.ids.includes(id))t.ids.push(id);saveTrips()}
+ else if(a==='mark'){await moveTrip(t,true);saveTrips()}
+ else if(a==='giveback'){await moveTrip(t,false);saveTrips()}
+ else if(a==='xchk'){const x=t.extras.find(q=>q.id===v);if(x)x.d=!x.d;saveTrips()}
+ else if(a==='xdel'){t.extras=t.extras.filter(q=>q.id!==v);XTRA=t.extras.map(q=>q.t);ls.set('tripExtras',JSON.stringify(XTRA));saveTrips()}
+ else if(a==='xadd'){const i=document.getElementById('xn'),s=(i.value||'').trim().slice(0,60);if(s){t.extras.push({id:'x'+Date.now().toString(36),t:s,d:false});XTRA=t.extras.map(q=>q.t);ls.set('tripExtras',JSON.stringify(XTRA));saveTrips()}}
+ else if(a==='delask'){S.sheet={k:'del'}}
+ else if(a==='delyes'){TRIPS=TRIPS.filter(x=>x.id!==S.id);saveTrips();S.sheet=null;S.view='list'}
+ else if(a==='sclose'){S.sheet=null}
+ render()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='xn'){document.querySelector('[data-act=xadd]').click()}if(e.key==='Enter'&&e.target.id==='q'){document.querySelector('[data-act=find]').click()}});
+(async()=>{
+ const ok=await openDB();
+ if(!ok){document.getElementById('app').innerHTML=`<div class="pad" style="padding-top:30px">${T.noDb}</div>`;return}
+ S.items=await dbAll();
+ const h=location.hash.match(/trip=([\w-]+)/);if(h&&tripOf(h[1])){S.id=h[1];S.view='trip'}
+ render();window.__ready=true})();
+</script>
+</body>
+</html>
