@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#7b4b94">
 <title>Closet Assistant · Ταξίδι</title>
 <style>
-:root{--bg:#faf7fb;--card:#fff;--ink:#241b2b;--mut:#7a6d84;--acc:#7b4b94;--line:#e8e0ed;--r:16px;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171219;--card:#241d28;--ink:#f3edf6;--mut:#a99bb3;--acc:#c79be0;--line:#3a3042;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#171219;--card:#241d28;--ink:#f3edf6;--mut:#a99bb3;--acc:#c79be0;--line:#3a3042;color-scheme:dark}
+:root{--bg:#faf7fb;--card:#fff;--ink:#241b2b;--mut:#6f6279;--acc:#7b4b94;--onacc:#fff;--bad:#c62828;--line:#e8e0ed;--r:16px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171219;--card:#241d28;--ink:#f3edf6;--mut:#a99bb3;--acc:#c79be0;--onacc:#1d1224;--bad:#ff8f86;--line:#3a3042;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171219;--card:#241d28;--ink:#f3edf6;--mut:#a99bb3;--acc:#c79be0;--onacc:#1d1224;--bad:#ff8f86;--line:#3a3042;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -16,13 +16,13 @@ input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid va
 header{display:flex;align-items:center;gap:8px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
 header h1{font-size:19px;margin:0;flex:1}
 .back{border:0;background:none;font-size:15px;color:var(--acc);padding:10px 8px;text-decoration:none}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:600;display:inline-block;text-align:center}
+.btn{background:var(--acc);color:var(--onacc);border:0;border-radius:999px;padding:12px 20px;font-weight:600;display:inline-block;text-align:center}
 .btn[disabled]{opacity:.4}
 .btn.sec{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-.btn.danger{background:transparent;color:#d33;border:1.5px solid #d33}
+.btn.danger{background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .pad{padding:0 16px 12px}
 .small{color:var(--mut);font-size:13px}
 .lbl{font-size:14px;color:var(--mut);margin:12px 16px 8px}
@@ -35,7 +35,7 @@ header h1{font-size:19px;margin:0;flex:1}
 .pk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:6px 0;font:inherit}
 .pk .tile{width:48px;flex:none;font-size:20px}.pk.done{opacity:.5}.pk.done .t{text-decoration:line-through}
 .pk .x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:20px;padding:6px 10px}
-.ck{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.ck{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--onacc)}
 .done .ck{background:var(--acc);border-color:var(--acc)}
 .wx{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px}.wx>div{flex:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px;min-width:66px}
 .warn{border-color:var(--acc)}
