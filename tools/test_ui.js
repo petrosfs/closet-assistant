@@ -15,7 +15,7 @@ const COLORS = ['white', 'blue', 'red', 'black', 'navy', 'grey'];
     p.on('dialog', d => { asked++; accept ? d.accept() : d.dismiss() });
     await p.goto(URL); await p.waitForSelector('nav');
     if (o.empty) return p;
-    await p.evaluate(async ([cats, cols, lang]) => { localStorage.setItem('lang', lang); localStorage.setItem('loc', JSON.stringify({ name: 'Αθήνα', lat: 38, lon: 23.7, mine: false })); for (let i = 0; i < 39; i++) await dbPut({ id: 'u' + i, img: null, cat: cats[i % 13], color: cols[i % 6], occ: ['casual', 'smart'], t: 1e12 + i }) }, [CATS, COLORS, o.lang || 'el']);
+    await p.evaluate(async ([cats, cols, lang, skin]) => { localStorage.setItem('skin', skin); localStorage.setItem('lang', lang); localStorage.setItem('loc', JSON.stringify({ name: 'Αθήνα', lat: 38, lon: 23.7, mine: false })); for (let i = 0; i < 39; i++) await dbPut({ id: 'u' + i, img: null, cat: cats[i % 13], color: cols[i % 6], occ: ['casual', 'smart'], t: 1e12 + i }) }, [CATS, COLORS, o.lang || 'el', o.skin || 'auto']);
     await p.reload(); await p.waitForSelector('#gridwrap .tile'); return p;
   };
   const t1 = async () => {
@@ -56,15 +56,31 @@ const COLORS = ['white', 'blue', 'red', 'black', 'navy', 'grey'];
     const p = await mk({ empty: true }); ok(await p.locator('.emp [data-act=fab]').isVisible() && await p.locator('#cs').count() === 0, 'empty closet: one clear step'); await p.click('.emp [data-act=fab]'); ok(await p.locator('.pick2 .big').count() === 2, 'camera and gallery');
     await p.click('[data-x]'); await p.click('nav [data-v=diary]'); await p.click('.emp [data-act=tab]'); ok(await p.evaluate(() => S.tab === 'suggest'), 'empty diary leads to the suggestions');
   };
-  const wide = async (w, h, lang) => {
-    const p = await mk({ w, h, lang }), over = () => p.evaluate(() => { const s = document.querySelector('.sheet'); return [document.documentElement.scrollWidth - innerWidth, s ? s.scrollWidth - s.clientWidth : 0] }), res = {};
+  const t4 = async () => {
+    const p = await mk(), css = v => p.evaluate(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), v), seen = new Set();
+    await p.click('header [data-act=menu]'); await p.waitForTimeout(260); await p.click('.drawer [data-act=settings]');
+    ok(await p.locator('.skp [data-act=setskin]').count() === 6, 'six styles to choose from');
+    for (const k of ['a', 'b', 'c', 'd', 'e', 'f']) for (const th of ['light', 'dark']) {
+      await p.click(`[data-act=setskin][data-v=${k}]`); await p.click(`[data-act=settheme][data-v=${th}]`); seen.add(await css('--bg') + await css('--acc'));
+      if (await p.locator(`[data-act=setskin][data-v=${k}][aria-pressed=true]`).count() !== 1) ok(false, 'style ' + k + ' is marked') }
+    ok(seen.size === 12, 'every style has its own light and dark colours', [...seen]);
+    await p.click('[data-act=setskin][data-v=f]'); await p.click('[data-x]'); await p.reload(); await p.waitForSelector('#gridwrap .rail'); ok(await p.evaluate(() => document.documentElement.dataset.skin === 'f'), 'the choice is kept');
+    ok(await p.evaluate(() => { const o = cleanSettings({ skin: 'e' }), x = cleanSettings({ skin: 'zz' }); return o.skin === 'e' && !x.skin }), 'and is accepted from a backup');
+    const at = () => p.evaluate(() => document.querySelector('.rail').scrollLeft);
+    await p.evaluate(() => { document.querySelector('.rail').scrollLeft = 300; render() }); ok(await at() === 300, 'a rail keeps its place'); 
+    await p.click('[data-act=nav][data-v=top]'); ok(await p.locator('.rail').count() === 0, 'a single category is a plain grid');
+    ok(await p.evaluate(async () => { await document.fonts.load('16px "CA Commissioner"', 'Ντουλάπα'); return document.fonts.check('16px "CA Commissioner"', 'Ντουλάπα') }), 'Greek font loads');
+    await p.goto(URL.replace('index.html', 'travel.html')); ok(await p.evaluate(() => document.documentElement.dataset.skin === 'f') && await css('--acc') === '#7fd0b6', 'the trip page follows the style');
+  };
+  const wide = async (w, h, lang, skin = 'a') => {
+    const p = await mk({ w, h, lang, skin }), over = () => p.evaluate(() => { const s = document.querySelector('.sheet'); return [document.documentElement.scrollWidth - innerWidth, s ? s.scrollWidth - s.clientWidth : 0] }), res = {};
     const chk = async n => { const o = await over(); if (o.some(x => x > 0)) res[n] = o };
     await chk('closet'); await p.click('[data-act=fxopen]'); await chk('filters'); await p.locator('#gridwrap [data-act=item]').first().click(); await chk('item'); await p.click('[data-act=editview]'); await chk('edit'); await p.click('[data-x]');
     await p.click('.fab'); await chk('add'); await p.click('[data-x]'); await p.click('nav [data-v=suggest]'); await p.click('[data-act=go]'); await chk('suggest'); await p.click('nav [data-v=diary]'); await chk('diary');
     for (const a of ['closets', 'pack', 'stats', 'audit', 'profile', 'settings']) { await p.click('header [data-act=menu]'); await p.waitForTimeout(230); await p.click(`.drawer [data-act=${a}]`); await chk(a); await p.click('[data-x]'); await p.waitForTimeout(40) }
-    ok(!Object.keys(res).length, `nothing is cut off at ${w}px (${lang})`, res);
+    ok(!Object.keys(res).length, `nothing is cut off at ${w}px (${lang}, ${skin})`, res);
   };
-  await Promise.all([t1(), t2(), t3(), wide(320, 640, 'el'), wide(360, 740, 'en'), wide(1280, 800, 'el')].map((x, i) => x.catch(e => { ok(false, 'part ' + (i + 1) + ' stopped: ' + e.message.split('\n').slice(0, 3).join(' ')) })));
+  await Promise.all([t1(), t2(), t3(), t4(), wide(320, 640, 'el'), wide(360, 740, 'en'), wide(1280, 800, 'el'), wide(320, 640, 'el', 'd'), wide(320, 640, 'el', 'e'), wide(320, 640, 'el', 'f')].map((x, i) => x.catch(e => { ok(false, 'part ' + (i + 1) + ' stopped: ' + e.message.split('\n').slice(0, 3).join(' ')) })));
   ok(!errs.length, 'no script errors', errs);
   console.log(bad ? `\n${bad} FAILED` : '\nall passed'); await br.close(); process.exit(bad ? 1 : 0);
 })();

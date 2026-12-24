@@ -15,22 +15,7 @@
 :root{--bg:#faf7fb;--card:#fff;--ink:#241b2b;--mut:#6f6279;--acc:#7b4b94;--onacc:#fff;--bad:#c62828;--line:#e8e0ed;--r:16px;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171219;--card:#241d28;--ink:#f3edf6;--mut:#a99bb3;--acc:#c79be0;--onacc:#1d1224;--bad:#ff8f86;--line:#3a3042;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#171219;--card:#241d28;--ink:#f3edf6;--mut:#a99bb3;--acc:#c79be0;--onacc:#1d1224;--bad:#ff8f86;--line:#3a3042;color-scheme:dark}
-/* skins: a (default, purple), b (warm, serif), c (minimal black & white); each with its own dark variant */
-:root[data-skin=b]{--bg:#f6f3ee;--card:#fffdf9;--ink:#2b2622;--mut:#72675d;--acc:#a6583e;--line:#e9e1d6;--r:20px}
-@media(prefers-color-scheme:dark){:root[data-skin=b]:not([data-theme=light]){--bg:#1b1714;--card:#27211c;--ink:#f2ebe3;--mut:#a89a8c;--acc:#dc8d6e;--line:#3b322b;--r:20px;color-scheme:dark}}
-:root[data-skin=b][data-theme=dark]{--bg:#1b1714;--card:#27211c;--ink:#f2ebe3;--mut:#a89a8c;--acc:#dc8d6e;--line:#3b322b;--r:20px;color-scheme:dark}
-:root[data-skin=c]{--bg:#ffffff;--card:#f4f4f6;--ink:#111114;--mut:#6e6e78;--acc:#111114;--onacc:#fff;--line:#e4e4ea;--r:12px}
-@media(prefers-color-scheme:dark){:root[data-skin=c]:not([data-theme=light]){--bg:#0e0e10;--card:#1c1c20;--ink:#f4f4f6;--mut:#9a9aa4;--acc:#ececf0;--onacc:#111114;--line:#2e2e34;--r:12px;color-scheme:dark}}
-:root[data-skin=c][data-theme=dark]{--bg:#0e0e10;--card:#1c1c20;--ink:#f4f4f6;--mut:#9a9aa4;--acc:#ececf0;--onacc:#111114;--line:#2e2e34;--r:12px;color-scheme:dark}
-:root[data-skin=b] body{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
-:root[data-skin=b] .chip,:root[data-skin=b] .btn,:root[data-skin=b] input,:root[data-skin=b] nav button{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-:root[data-skin=b] h1{letter-spacing:.5px;font-weight:600}
-:root[data-skin=b] .tile{border:0;box-shadow:0 2px 10px rgba(60,40,20,.10)}
-:root[data-skin=b] nav{border-top:0;box-shadow:0 -4px 18px rgba(60,40,20,.10)}
-:root[data-skin=b] .sheet{border-radius:28px 28px 0 0}
-:root[data-skin=c] body{font-family:"Helvetica Neue",Arial,sans-serif}
-:root[data-skin=c] h1{text-transform:uppercase;letter-spacing:3px;font-size:16px}
-:root[data-skin=c] .chip{border-radius:8px}:root[data-skin=c] .btn{border-radius:10px}:root[data-skin=c] .tile{border:0}
+/* the other styles (b to f) are in themes.css, shared with travel.html */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
@@ -92,7 +77,7 @@ nav button.on{color:var(--acc);font-weight:700}
 .prevw{position:relative}
 .gobar{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:4;padding:18px 16px 12px;background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
 .gobar .btn{width:100%;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.vimg{width:100%;max-height:42vh;object-fit:contain;border-radius:14px;display:block;margin-bottom:12px}
+.vimg{max-width:100%;max-height:42vh;border-radius:14px;margin-left:auto;margin-right:auto;display:block;margin-bottom:12px}
 .vt{font-size:20px;font-weight:700;margin:0 0 4px}
 .kv{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .kv b{width:96px;flex:none;color:var(--mut);font-weight:500}
@@ -171,6 +156,12 @@ nav button.on{color:var(--acc);font-weight:700}
 
 .chips.tight{gap:7px}.tight .chip{padding:8px 12px;font-size:15px}
 #res{scroll-margin-top:64px}
+
+.skp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.skp button{border:1.5px solid var(--line);border-radius:12px;background:none;padding:6px 6px 8px;font-size:13px;line-height:1.25;display:flex;flex-direction:column;gap:6px;min-width:0}
+.skp button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc);font-weight:700}
+.skv{display:flex;flex-direction:column;gap:5px;width:100%;height:62px;border-radius:7px;padding:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.skv i{display:block;border-radius:3px;height:5px;width:55%}.skv i:nth-child(2){flex:1;width:100%}.skv i:nth-child(3){height:10px;width:100%}
 body.lock{overflow:hidden}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}.sheet:focus{outline:none}
 label:focus-within{outline:3px solid var(--acc);outline-offset:2px}label:focus-within:not(:has(:focus-visible)){outline:none}
@@ -180,12 +171,13 @@ label:focus-within{outline:3px solid var(--acc);outline-offset:2px}label:focus-w
  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
  .sheet .grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
  .sheet-bg{align-items:center;justify-content:center;padding:24px}
- .sheet,:root[data-skin=b] .sheet{max-width:560px;max-height:88vh;border-radius:22px}
+ .sheet{max-width:560px;max-height:88vh;border-radius:22px}
  .outfit .pieces{max-width:460px;margin-left:auto;margin-right:auto}
  .gobar .btn{max-width:360px;margin:0 auto;display:block}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="themes.css">
 </head>
 <body>
 <div id="app"></div>
@@ -243,7 +235,7 @@ confirmSettings:'Το αντίγραφο περιέχει και ρυθμίσε�
 bkNever:'Δεν έχεις κρατήσει ακόμα αντίγραφο ασφαλείας της ντουλάπας σου.',bkOld:d=>`Το τελευταίο αντίγραφο ασφαλείας είναι πριν από ${d} μέρες.`,bkNow:'Εξαγωγή τώρα',bkLater:'Αργότερα',
 storeL:'Αποθήκευση στη συσκευή',storeOk:'Μόνιμη: ο browser δεν θα σβήσει τα δεδομένα μόνος του.',storeNo:'Όχι μόνιμη: ο browser μπορεί να σβήσει τα δεδομένα αν χρειαστεί χώρο. Η προσθήκη της εφαρμογής στην αρχική οθόνη βοηθά. Κράτα αντίγραφα ασφαλείας.',storeUse:(u,q)=>`Χρήση: ${u} από περίπου ${q} διαθέσιμα.`,lastBk:d=>`Τελευταίο αντίγραφο: ${d}.`,
 menu:'Μενού',profile:'Προφίλ',settings:'Ρυθμίσεις',lang:'Γλώσσα',theme:'Εμφάνιση',
-themes:{auto:'Αυτόματο',light:'Φωτεινό',dark:'Σκοτεινό'},skinQ:'Στυλ',skins:{auto:'Αυτόματο (από το φύλο)',a:'Μωβ',b:'Ζεστό / κομψό',c:'Μινιμαλ ασπρόμαυρο'},
+themes:{auto:'Αυτόματο',light:'Φωτεινό',dark:'Σκοτεινό'},skinQ:'Στυλ',skins:{auto:'Αυτόματο (από το φύλο)',a:'Μωβ',b:'Ζεστό / κομψό',c:'Μινιμαλ ασπρόμαυρο',d:'Ατελιέ',e:'Παστέλ ράφια',f:'Κρεμάστρα'},
 gender:'Φύλο',genders:{female:'Γυναίκα',male:'Άνδρας',other:'Άλλο / δεν θέλω να πω'},
 genderNote:'Χρησιμοποιείται μόνο για να προσαρμόζεται η λίστα κατηγοριών. Μένει στη συσκευή σου.',
 genderHint:'Διάλεξε φύλο στο Προφίλ για πιο στοχευμένες κατηγορίες.',
@@ -348,7 +340,7 @@ confirmSettings:'The backup also contains settings (language, appearance, profil
 bkNever:'You have not kept a backup of your closet yet.',bkOld:d=>`Your last backup is ${d} days old.`,bkNow:'Export now',bkLater:'Later',
 storeL:'Storage on this device',storeOk:'Persistent: the browser will not delete the data on its own.',storeNo:'Not persistent: the browser may delete the data if it needs space. Adding the app to the home screen helps. Keep backups.',storeUse:(u,q)=>`Using ${u} of about ${q} available.`,lastBk:d=>`Last backup: ${d}.`,
 menu:'Menu',profile:'Profile',settings:'Settings',lang:'Language',theme:'Appearance',
-themes:{auto:'Automatic',light:'Light',dark:'Dark'},skinQ:'Style',skins:{auto:'Automatic (from gender)',a:'Purple',b:'Warm / elegant',c:'Minimal black & white'},
+themes:{auto:'Automatic',light:'Light',dark:'Dark'},skinQ:'Style',skins:{auto:'Automatic (from gender)',a:'Purple',b:'Warm / elegant',c:'Minimal black & white',d:'Atelier',e:'Pastel shelves',f:'Clothes rail'},
 gender:'Gender',genders:{female:'Woman',male:'Man',other:'Other / prefer not to say'},
 genderNote:'Only used to adapt the list of categories. It stays on your device.',
 genderHint:'Pick a gender in Profile for more fitting categories.',
@@ -567,7 +559,8 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let LANG=ls.get('lang');if(!own(I18N,LANG))LANG='el';
-let SKIN=ls.get('skin')||'auto';if(!['auto','a','b','c'].includes(SKIN))SKIN='auto';
+let SKIN=ls.get('skin')||'auto';const SKINS={a:['#faf7fb','#7b4b94','#fff','#241b2b'],b:['#f6f3ee','#a6583e','#fffdf9','#2b2622'],c:['#fff','#111114','#e9e9ee','#111114'],d:['#f3f1f4','#7a1236','#fff','#2a0f1c'],e:['#e9e2fb','#5a35c8','#ffe08a','#2b1a5e'],f:['#dfe7e3','#17594b','#c9973f','#12302a']}; // background, accent, second colour, text: the little preview in Settings
+if(SKIN!=='auto'&&!own(SKINS,SKIN))SKIN='auto';
 let THEME=ls.get('theme');if(!['auto','light','dark'].includes(THEME))THEME='auto';
 let T=I18N[LANG];
 function cleanFav(a){const seen=new Set(),out=[];
@@ -706,7 +699,7 @@ const cname=id=>P[id][LANG==='el'?3:4];
 function applyTheme(){const r=document.documentElement;if(!r||!r.dataset)return;
  // automatic skin: purple for women and unset, warm for men
  const sk=SKIN==='auto'?(S.gender==='male'?'b':'a'):SKIN;if(sk==='a')delete r.dataset.skin;else r.dataset.skin=sk;
- const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=({a:'#7b4b94',b:'#a6583e',c:'#111114'})[sk];if(THEME==='auto')delete r.dataset.theme;else r.dataset.theme=THEME}
+ const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=SKINS[sk][1];if(THEME==='auto')delete r.dataset.theme;else r.dataset.theme=THEME}
 
 /* ---------- storage ----------
    Data lives in IndexedDB (name 'closet', store 'items') on this site's address.
@@ -749,7 +742,7 @@ function cleanItem(o){
  return it}
 // Settings that travel with a backup; each value is checked before it is restored.
 const SET_KEYS=['lang','theme','skin','gender','age','ageOn','ml','pal','bg','loc','cloGeo','trips','tripExtras'];
-const SET_OK={lang:v=>own(I18N,v),theme:v=>['auto','light','dark'].includes(v),skin:v=>['auto','a','b','c'].includes(v),gender:v=>['female','male','other'].includes(v),
+const SET_OK={lang:v=>own(I18N,v),theme:v=>['auto','light','dark'].includes(v),skin:v=>v==='auto'||own(SKINS,v),gender:v=>['female','male','other'].includes(v),
  age:v=>AGES.includes(v),ageOn:v=>v==='0'||v==='1',ml:v=>v==='0'||v==='1',pal:v=>v==='0'||v==='1',bg:v=>v==='0'||v==='1',
  loc:v=>{try{const o=JSON.parse(v);return !!o&&typeof o.name==='string'&&o.name.length<200&&Number.isFinite(o.lat)&&Number.isFinite(o.lon)}catch(_){return false}},
  cloGeo:v=>v==='0'||v==='1',
@@ -1740,10 +1733,10 @@ addEventListener('popstate',()=>{
 // Redrawing replaces the buttons: keyboard focus and the position of the sideways lists are put back.
 function keep(root){
  const a=document.activeElement,k=a&&a.tagName==='BUTTON'&&a.dataset.act&&root.contains(a)?['act','v','k','r'].filter(x=>a.dataset[x]!==undefined).map(x=>`[data-${x}="${CSS.escape(a.dataset[x])}"]`).join(''):'';
- const id=e=>{const b=e.querySelector('[data-act]');return b?b.dataset.act+(b.dataset.k||''):''},pos={};
- root.querySelectorAll('.chips.scroll').forEach(e=>{pos[id(e)]=e.scrollLeft});
+ const id=e=>{const b=e.querySelector('[data-act]');return (e.dataset.k||'')+(b?b.dataset.act+(b.dataset.k||''):'')},pos={};
+ root.querySelectorAll('.chips.scroll,.rail').forEach(e=>{pos[id(e)]=e.scrollLeft});
  return ()=>{
-  root.querySelectorAll('.chips.scroll').forEach(e=>{
+  root.querySelectorAll('.chips.scroll,.rail').forEach(e=>{
    const p=pos[id(e)];if(p)e.scrollLeft=p;
    const on=e.querySelector('.on');if(!on)return;const r=on.getBoundingClientRect(),q=e.getBoundingClientRect();
    if(r.left<q.left||r.right>q.right)e.scrollLeft+=r.left-q.left-(q.width-r.width)/2});
@@ -1770,11 +1763,11 @@ function gridHtml(){
  const els=more>0?`<div class="pad" style="text-align:center"><button class="chip" data-act="cloview" data-v="all" data-keep="1">${T.cloElse(more)} ›</button></div>`:'';
  if(!S.items.length)return `<div class="emp">${ic('closet')}<b>${T.uxEmptyT}</b><p>${T.uxEmptyP}</p><button class="btn" data-act="fab">${T.uxFirst}</button><p style="margin:14px 0 0"><label class="lnk" style="font-size:15px;cursor:pointer">${T.uxHave}<input type="file" accept=".json,application/json" data-imp class="vh"></label></p></div>`;
  if(!l.length)return `<div class="empty">${vi.length?T.noMatch:multi()&&S.view==='me'?T.meEmpty:T.empty}${vi.length&&fxCount()?`<br><button class="btn sec" style="margin-top:14px" data-act="fxclear">${T.uxClear}</button>`:''}</div>`+els;
- const g=list=>`<div class="grid">`+list.map(i=>tile(i,'button',S.sel?`data-act="selitem" data-v="${i.id}" aria-pressed="${!!S.sel[i.id]}"`:`data-act="item" data-v="${i.id}"`,S.view!=='clo')).join('')+`</div>`;
+ const g=(list,k,rail)=>`<div class="grid${rail?' rail':''}" data-k="${k}">`+list.map(i=>tile(i,'button',S.sel?`data-act="selitem" data-v="${i.id}" aria-pressed="${!!S.sel[i.id]}"`:`data-act="item" data-v="${i.id}"`,S.view!=='clo')).join('')+`</div>`;
  // the whole closet, untouched by search or filters: one section per group, tops and bottoms apart
  if(S.nav==='all'&&!q&&!fxCount())return Object.keys(NAV).filter(k=>k!=='all').map(k=>{const part=l.filter(i=>NAV[k].includes(i.cat));
-  return part.length?`<button class="sech" data-act="nav" data-v="${k}"><b>${T.navs[k]}</b><span>${part.length} ›</span></button>`+g(part):''}).join('');
- return `<div class="pad small" style="padding-bottom:6px">${T.nItems(l.length)}</div>`+g(l)+els}
+  return part.length?`<button class="sech" data-act="nav" data-v="${k}"><b>${T.navs[k]}</b><span>${part.length} ›</span></button>`+g(part,k,true):''}).join('');
+ return `<div class="pad small" style="padding-bottom:6px">${T.nItems(l.length)}</div>`+g(l,S.nav)+els}
 // closet row: in the closet tab also "all" and "with me"; in suggestions only real closets
 function cloBar(full){
  if(!multi())return '';
@@ -1965,9 +1958,9 @@ function panelHtml(){
  return `<h2>${T.settings}</h2><div class="lbl">${T.lang}</div><div class="chips">`+
   [['el','Ελληνικά'],['en','English']].map(([k,n])=>chip(LANG===k,'setlang',k,n)).join('')+
   `</div><div class="lbl">${T.theme}</div><div class="chips">`+
-  ['auto','light','dark'].map(k=>chip(THEME===k,'settheme',k,T.themes[k])).join('')+`</div><div class="lbl">${T.skinQ}</div><div class="chips">`+
-  ['auto','a','b','c'].map(k=>chip(SKIN===k,'setskin',k,T.skins[k])).join('')+
-  `</div>${swRow(S.pal,'togglepal',T.palName,T.palNote)}
+  ['auto','light','dark'].map(k=>chip(THEME===k,'settheme',k,T.themes[k])).join('')+`</div><div class="lbl">${T.skinQ}</div><div class="skp">`+
+  Object.keys(SKINS).map(k=>{const c=SKINS[k];return `<button data-act="setskin" data-v="${k}" aria-pressed="${SKIN===k}"><span class="skv" style="background:${c[0]}"><i style="background:${c[3]}"></i><i style="background:${c[2]}"></i><i style="background:${c[1]}"></i></span>${T.skins[k]}</button>`}).join('')+
+  `</div><div class="chips" style="padding-top:10px">${chip(SKIN==='auto','setskin','auto',T.skins.auto)}</div>${swRow(S.pal,'togglepal',T.palName,T.palNote)}
   ${swRow(S.bg,'togglebg',strip(T.bgName),T.bgNote)}${S.bg&&BG.p&&!BG.ready?`<div class="small">${T.mlDownloading(BG.pct)}</div>`:''}
   ${swRow(S.ml,'toggleml',T.mlName,T.mlNote)}${multi()?swRow(S.sug,'togglesug',T.sugL,T.sugNote):''}
   <div class="lbl">${T.learnTitle}</div><div class="small">${T.learnNote}</div><div class="small" style="margin-top:6px">${T.learnStats(LEARN.cat.length,LEARN.col.length,LEARN.st.n,LEARN.st.ok)}</div>

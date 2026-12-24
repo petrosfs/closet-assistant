@@ -42,6 +42,7 @@ header h1{font-size:19px;margin:0;flex:1}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:20}
 .sheet{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 </style>
+<link rel="stylesheet" href="themes.css">
 </head>
 <body>
 <div id="app"></div>
@@ -88,7 +89,8 @@ en:{
  meName:'My closet',me:'With me',noDb:'The closet could not be read. Open the main app in this browser first.',empty:'The closet is empty. Add clothes in the main app first.',busy:'One moment…'}};
 const T=I18N[LANG];
 document.documentElement.lang=LANG;
-{const th=ls.get('theme');if(th==='dark'||th==='light')document.documentElement.dataset.theme=th}
+{const th=ls.get('theme');if(th==='dark'||th==='light')document.documentElement.dataset.theme=th;
+ const sk=ls.get('skin'),k=['a','b','c','d','e','f'].includes(sk)?sk:ls.get('gender')==='male'?'b':'a';if(k!=='a')document.documentElement.dataset.skin=k}
 
 /* ---------- data ---------- */
 let db=null;
