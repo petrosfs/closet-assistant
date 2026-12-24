@@ -1,0 +1,91 @@
+/* Styles of Closet Assistant, shared by index.html and travel.html. The default (a, purple) lives in the pages themselves.
+   b warm, c minimal, d atelier, e pastel shelves, f clothes rail. Each has a light and a dark set of colours.
+   Fonts are files of this site (fonts/, SIL Open Font License), downloaded only when a style uses them. Photos are never tinted by a colour. */
+@font-face{font-family:'CA Didot';font-weight:400;font-display:swap;src:url(fonts/gfs-didot-greek.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'CA Didot';font-weight:400;font-display:swap;src:url(fonts/gfs-didot-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'CA Commissioner';font-weight:100 900;font-display:swap;src:url(fonts/commissioner-greek.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'CA Commissioner';font-weight:100 900;font-display:swap;src:url(fonts/commissioner-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'CA Comfortaa';font-weight:300 700;font-display:swap;src:url(fonts/comfortaa-greek.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'CA Comfortaa';font-weight:300 700;font-display:swap;src:url(fonts/comfortaa-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root[data-skin=b]{--bg:#f6f3ee;--card:#fffdf9;--ink:#2b2622;--mut:#72675d;--acc:#a6583e;--line:#e9e1d6;--r:20px}
+@media(prefers-color-scheme:dark){:root[data-skin=b]:not([data-theme=light]){--bg:#1b1714;--card:#27211c;--ink:#f2ebe3;--mut:#a89a8c;--acc:#dc8d6e;--line:#3b322b;--r:20px;color-scheme:dark}}
+:root[data-skin=b][data-theme=dark]{--bg:#1b1714;--card:#27211c;--ink:#f2ebe3;--mut:#a89a8c;--acc:#dc8d6e;--line:#3b322b;--r:20px;color-scheme:dark}
+:root[data-skin=c]{--bg:#ffffff;--card:#f4f4f6;--ink:#111114;--mut:#6e6e78;--acc:#111114;--onacc:#fff;--line:#e4e4ea;--r:12px}
+@media(prefers-color-scheme:dark){:root[data-skin=c]:not([data-theme=light]){--bg:#0e0e10;--card:#1c1c20;--ink:#f4f4f6;--mut:#9a9aa4;--acc:#ececf0;--onacc:#111114;--line:#2e2e34;--r:12px;color-scheme:dark}}
+:root[data-skin=c][data-theme=dark]{--bg:#0e0e10;--card:#1c1c20;--ink:#f4f4f6;--mut:#9a9aa4;--acc:#ececf0;--onacc:#111114;--line:#2e2e34;--r:12px;color-scheme:dark}
+:root[data-skin=b] body{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+:root[data-skin=b] .chip,:root[data-skin=b] .btn,:root[data-skin=b] input,:root[data-skin=b] nav button{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-skin=b] h1{letter-spacing:.5px;font-weight:600}
+:root[data-skin=b] .tile{border:0;box-shadow:0 2px 10px rgba(60,40,20,.10)}
+:root[data-skin=b] nav{border-top:0;box-shadow:0 -4px 18px rgba(60,40,20,.10)}
+@media(max-width:759px){:root[data-skin=b] .sheet{border-radius:28px 28px 0 0}}
+:root[data-skin=c] body{font-family:"Helvetica Neue",Arial,sans-serif}
+:root[data-skin=c] h1{text-transform:uppercase;letter-spacing:3px;font-size:16px}
+:root[data-skin=c] .chip{border-radius:8px}:root[data-skin=c] .btn{border-radius:10px}:root[data-skin=c] .tile{border:0}
+:root[data-skin=d]{--bg:#f3f1f4;--card:#ffffff;--ink:#2a0f1c;--mut:#70596a;--acc:#7a1236;--onacc:#ffffff;--line:#ddd3d9;--bad:#b3261e;--r:0px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root[data-skin=d]:not([data-theme=light]){--bg:#170c12;--card:#24141d;--ink:#f6eaf0;--mut:#b99fac;--acc:#f09ab5;--onacc:#2d0716;--line:#432a36;--bad:#ff8f86;--r:0px;color-scheme:dark}}
+:root[data-skin=d][data-theme=dark]{--bg:#170c12;--card:#24141d;--ink:#f6eaf0;--mut:#b99fac;--acc:#f09ab5;--onacc:#2d0716;--line:#432a36;--bad:#ff8f86;--r:0px;color-scheme:dark}
+:root[data-skin=e]{--bg:#e9e2fb;--card:#ffffff;--ink:#2b1a5e;--mut:#5f5387;--acc:#5a35c8;--onacc:#ffffff;--line:#d6cbf3;--bad:#b3261e;--r:20px;--s1:#ffe08a;--s2:#a9e6c8;--s3:#ffb9cb;--s4:#a9d6ff;--s5:#ffcba6;--s6:#a6e4ea;--s7:#d3bdfb;--pop:#ffcf3f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root[data-skin=e]:not([data-theme=light]){--bg:#171130;--card:#251c47;--ink:#f1ecff;--mut:#b3a7dc;--acc:#b9a0ff;--onacc:#1c1040;--line:#3b2f66;--bad:#ff9a92;--r:20px;--s1:#6b5513;--s2:#1f5c41;--s3:#75304a;--s4:#24507c;--s5:#74441f;--s6:#1d5a62;--s7:#4d3591;--pop:#ffcf3f;color-scheme:dark}}
+:root[data-skin=e][data-theme=dark]{--bg:#171130;--card:#251c47;--ink:#f1ecff;--mut:#b3a7dc;--acc:#b9a0ff;--onacc:#1c1040;--line:#3b2f66;--bad:#ff9a92;--r:20px;--s1:#6b5513;--s2:#1f5c41;--s3:#75304a;--s4:#24507c;--s5:#74441f;--s6:#1d5a62;--s7:#4d3591;--pop:#ffcf3f;color-scheme:dark}
+:root[data-skin=f]{--bg:#dfe7e3;--card:#f4f8f6;--ink:#12302a;--mut:#48615b;--acc:#17594b;--onacc:#ffffff;--line:#c0cec8;--bad:#b3261e;--r:10px;--soft:#cfdad5;--hook:#5d6b66;color-scheme:light}
+@media(prefers-color-scheme:dark){:root[data-skin=f]:not([data-theme=light]){--bg:#0d1f1a;--card:#17302a;--ink:#e8f3ee;--mut:#9dbab0;--acc:#7fd0b6;--onacc:#06241c;--line:#2a4a41;--bad:#ff9a92;--r:10px;--soft:#21413a;--hook:#a9bcb5;color-scheme:dark}}
+:root[data-skin=f][data-theme=dark]{--bg:#0d1f1a;--card:#17302a;--ink:#e8f3ee;--mut:#9dbab0;--acc:#7fd0b6;--onacc:#06241c;--line:#2a4a41;--bad:#ff9a92;--r:10px;--soft:#21413a;--hook:#a9bcb5;color-scheme:dark}
+
+:root[data-skin=d] body,:root[data-skin=e] body,:root[data-skin=f] body{font-family:'CA Commissioner',system-ui,sans-serif}
+
+/* d: atelier. Large photos side by side, didone titles, square corners, underlined choices */
+:root[data-skin=d] h1{font:400 26px/1.2 'CA Didot',Georgia,serif}
+:root[data-skin=d] .sech{padding-top:26px}
+:root[data-skin=d] .sech b{font:400 28px/1.1 'CA Didot',Georgia,serif}
+:root[data-skin=d] .sheet h2,:root[data-skin=d] .emp b{font:400 25px/1.2 'CA Didot',Georgia,serif}
+:root[data-skin=d] main>.pad>.lbl,:root[data-skin=d] .outfit>small{font:400 19px/1.3 'CA Didot',Georgia,serif;color:var(--ink)}
+:root[data-skin=d] #gridwrap .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:3px;padding:0}
+:root[data-skin=d] .tile{border:0}
+:root[data-skin=d] .dot{width:15px;height:15px;left:9px;bottom:9px;border-width:1px}
+:root[data-skin=d] .chip{border-color:transparent;background:none;border-radius:0;padding-left:5px;padding-right:5px;margin-right:6px}
+:root[data-skin=d] .chip.on{color:var(--acc);font-weight:600;box-shadow:inset 0 -2px var(--acc)}
+:root[data-skin=d] .btn,:root[data-skin=d] .fab,:root[data-skin=d] .sheet,:root[data-skin=d] .seg,:root[data-skin=d] .seg button,:root[data-skin=d] .ntc,:root[data-skin=d] .fx,:root[data-skin=d] .big,:root[data-skin=d] #toast div{border-radius:0}
+:root[data-skin=d] .inp{border-width:0 0 1.5px;border-radius:0;background:none;padding-left:2px}
+:root[data-skin=d] .outfit,:root[data-skin=d] nav{border:0}
+
+/* e: pastel shelves. Every category sits on a shelf of its own colour */
+:root[data-skin=e] h1,:root[data-skin=e] .sech b,:root[data-skin=e] .sheet h2,:root[data-skin=e] .emp b{font-family:'CA Comfortaa',system-ui,sans-serif;font-weight:700}
+:root[data-skin=e] main>.pad>.lbl,:root[data-skin=e] .outfit>small{font-family:'CA Comfortaa',system-ui,sans-serif;font-weight:700;color:var(--ink);font-size:15px}
+:root[data-skin=e] .sech b{font-size:18px}
+:root[data-skin=e] #gridwrap .grid{margin:0 12px;padding:12px;border-radius:28px;background:var(--s7)}
+:root[data-skin=e] #gridwrap .grid[data-k=top]{background:var(--s1)}
+:root[data-skin=e] #gridwrap .grid[data-k=bottom]{background:var(--s2)}
+:root[data-skin=e] #gridwrap .grid[data-k=one]{background:var(--s3)}
+:root[data-skin=e] #gridwrap .grid[data-k=outer]{background:var(--s4)}
+:root[data-skin=e] #gridwrap .grid[data-k=shoes]{background:var(--s5)}
+:root[data-skin=e] #gridwrap .grid[data-k=home]{background:var(--s6)}
+:root[data-skin=e] .tile,:root[data-skin=e] .wx,:root[data-skin=e] .outfit,:root[data-skin=e] .card,:root[data-skin=e] nav{border:0}
+:root[data-skin=e] .pieces{background:var(--s1);padding:12px;border-radius:26px}
+:root[data-skin=e] .pieces+.pieces{background:var(--s2)}
+:root[data-skin=e] .piece,:root[data-skin=e] .piece span{color:var(--ink)}
+:root[data-skin=e] main .chip:not(.on){border-color:var(--card)}
+:root[data-skin=e] .inp{border-radius:999px;padding-left:18px}
+:root[data-skin=e] .seg{border-color:var(--bg);background:var(--bg)}
+:root[data-skin=e] nav{border-radius:24px 24px 0 0}
+:root[data-skin=e] .fab{border-radius:20px;background:var(--pop);color:#2b1a5e}
+
+/* f: clothes rail. The whole closet hangs on rails that slide sideways */
+:root[data-skin=f] main>.pad>.lbl,:root[data-skin=f] .outfit>small{color:var(--ink);font-weight:600}
+:root[data-skin=f] .outfit>small{font-size:15px}
+:root[data-skin=f] #gridwrap .rail{display:flex;overflow-x:auto;gap:12px;padding:26px 16px 12px;scrollbar-width:none;background:linear-gradient(#a8782c,#d9ab58 50%,#8c6220) 0 6px/100% 6px no-repeat}
+:root[data-skin=f] #gridwrap .rail .tile{flex:none;width:136px;overflow:visible;border-radius:6px 6px 10px 10px}
+:root[data-skin=f] #gridwrap .rail .tile img{border-radius:inherit}
+:root[data-skin=f] #gridwrap .rail .tile::before{content:'';position:absolute;top:-22px;left:50%;width:12px;height:22px;margin-left:-10px;border:2.5px solid var(--hook);border-bottom:0;border-left-color:transparent;border-radius:9px 9px 0 0}
+:root[data-skin=f] .tile,:root[data-skin=f] .wx,:root[data-skin=f] .outfit,:root[data-skin=f] .card,:root[data-skin=f] nav{border:0}
+:root[data-skin=f] .piece .tile{background:var(--bg)}
+:root[data-skin=f] .chip{border-radius:8px}
+:root[data-skin=f] .chip:not(.on){border-color:var(--soft);background:var(--soft)}
+:root[data-skin=f] .btn{border-radius:10px}
+:root[data-skin=f] .fab{border-radius:16px}
+:root[data-skin=f] .seg,:root[data-skin=f] .seg button{border-radius:8px}
+@media(min-width:760px){
+ :root[data-skin=f] #gridwrap .rail{scrollbar-width:thin}
+ :root[data-skin=f] #gridwrap .rail .tile{width:160px}
+ :root[data-skin=d] #gridwrap .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+}
