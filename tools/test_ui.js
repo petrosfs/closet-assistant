@@ -26,7 +26,7 @@ const COLORS = ['white', 'blue', 'red', 'black', 'navy', 'grey'];
     ok(await p.evaluate(() => document.activeElement.dataset.act === 'item' && scrollY > 200), 'focus and scroll return to the item');
     await p.keyboard.press('Enter'); await wait(); ok(await sheet() === 1, 'opens again with the keyboard'); await p.keyboard.press('Escape'); await wait(); ok(await sheet() === 0, 'Esc closes it');
     ok(await p.evaluate(() => !hOn && !hWait), 'no history entry left behind');
-    await p.click('header [data-act=menu]'); await p.waitForTimeout(260); await p.goBack(); await p.waitForTimeout(260); ok(await p.evaluate(() => !S.menu) && !await p.locator('.drawer [data-act=stats]').isVisible(), 'Back closes the side menu');
+    await p.click('header [data-act=menu]'); await p.waitForTimeout(260); ok(/^Έκδοση \d+\.\d+\.\d+$/.test(await p.innerText('.drawer .ver')) && await p.evaluate(() => { const r = $('.drawer .ver').getBoundingClientRect(); return r.bottom <= innerHeight && r.bottom > innerHeight - 40 }), 'version at the bottom of the menu'); await p.goBack(); await p.waitForTimeout(260); ok(await p.evaluate(() => !S.menu) && !await p.locator('.drawer [data-act=stats]').isVisible(), 'Back closes the side menu');
     await p.click('header [data-act=menu]'); await p.waitForTimeout(260); await p.click('.drawer [data-act=stats]'); await wait(); ok(await sheet() === 1, 'menu to panel'); await p.goBack(); await wait(); ok(await sheet() === 0, 'one Back is enough');
     for (let i = 0; i < 4; i++) { await p.locator('#gridwrap [data-act=item]').first().click(); await p.click('[data-x]') } await wait(); ok(await p.evaluate(() => !isOver() && !hOn && !hWait), 'quick open and close stays in step');
     // form
