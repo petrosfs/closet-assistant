@@ -586,7 +586,7 @@ let SKIN=ls.get('skin')||'auto';const SKINS={a:['#faf7fb','#7b4b94','#fff','#241
 if(SKIN!=='auto'&&!own(SKINS,SKIN))SKIN='auto';
 let THEME=ls.get('theme');if(!['auto','light','dark'].includes(THEME))THEME='auto';
 let T=I18N[LANG];
-const VERSION='1.1.0'; // shown in the side menu; when to raise it: docs/DEVELOPMENT.md, "Έκδοση"
+const VERSION='1.1.1'; // shown in the side menu; when to raise it: docs/DEVELOPMENT.md, "Έκδοση"
 function cleanFav(a){const seen=new Set(),out=[];
  for(const f of Array.isArray(a)?a:[]){
   const ids=f&&Array.isArray(f.ids)?f.ids.filter(x=>typeof x==='string'&&/^[\w.-]{1,64}$/.test(x)).slice(0,12):[];
