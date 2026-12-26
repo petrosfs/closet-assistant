@@ -1057,11 +1057,16 @@ function oriOf(c,cat,sub){
 async function urlCanvas(u){const i=await imgFromUrl(u),c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);return c}
 // Runs once per photo and type; the answer shows up as a suggestion above the form.
 function checkOri(d){
- if(!d.img||!d.cat||d.cutting||d.phase!=='form'||(d.ok||[]).includes('ori'))return;
+ if(!d.img||!d.cat||d.cutting||!['form','view'].includes(d.phase)||(d.ok||[]).includes('ori'))return;
  const key=d.cat+'|'+(d.sub||''),img=d.img;if(d.oriKey===key&&d.oriImg===img)return;
  d.oriKey=key;d.oriImg=img;
  urlCanvas(img).then(c=>oriOf(c,d.cat,d.sub)).catch(()=>0).then(v=>{
   if(d.oriKey!==key||d.oriImg!==img||(d.ori||0)===v)return;d.ori=v;if(draft===d)sheet()})}
+// On the item's own page (not the edit form) a turn or "it is right" is stored at once.
+async function keepView(d){
+ const it=d&&d.id&&d.phase==='view'&&S.items.find(i=>i.id===d.id);if(!it)return;
+ const n={...it,img:d.img};if(it.img!==d.img)delete n.em;if(Array.isArray(d.ok)&&d.ok.length)n.ok=d.ok;
+ hcache.delete(it.id);await dbPut(n);await reload();S.outfits=null;render()}
 async function rotUrl(src,deg,cut){
  const i=await imgFromUrl(src),q=deg%180!==0,c=document.createElement('canvas');c.width=q?i.naturalHeight:i.naturalWidth;c.height=q?i.naturalWidth:i.naturalHeight;
  const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(i,-i.naturalWidth/2,-i.naturalHeight/2);
@@ -2112,6 +2117,7 @@ function fold(d,k,lbl,picked,need,body){
  if(open)return `<div class="lbl">${lbl}</div><div class="chips">${body}</div>`+(picked.length?`<div class="chips" style="margin-top:-4px">${chip(false,'fold',k,T.foldLess)}</div>`:'');
  return `<div class="lbl">${lbl}</div><div class="chips">`+(picked.length?picked.map(p=>chip(true,'fold',k,p)).join('')+chip(false,'fold',k,'✎ '+T.change):chip(false,'fold',k,T.foldAdd))+`</div>`}
 const dupCanMove=d=>multi()&&d.dup&&cloById(d.clo)&&!inClo(d.dup.it,d.clo);
+const oriHtml=d=>d.ori?`<div class="small ntc" style="margin-bottom:10px">${d.ori===180?T.oriUp:T.oriSide}<div class="row"><button class="btn" data-act="turn" data-v="${d.ori}">${T.oriFix}</button><button class="btn sec" data-act="oriok">${T.oriOk}</button></div></div>`:'';
 function draftHtml(){
  const d=draft;
  let h=`<h2>${d.id?T.edit:T.addTitle}</h2>`;
@@ -2121,7 +2127,7 @@ function draftHtml(){
  if(d.img&&!['photo','dupchk','dup'].includes(d.phase)){
   if(d.cutting)h+=`<div class="small" style="margin:-6px 0 10px">${T.bgWorking}${BG.p&&!BG.ready?' '+T.mlDownloading(BG.pct):''}</div>`;
   else h+=`<div class="chips" style="padding:0 0 10px">`+(d.cut&&d.orig?chip(false,'uncut','',T.bgUndo):d.cut?'':chip(false,'cut','',T.bgDo))+chip(false,'turn','90',T.turn)+`</div>`+(d.cutErr?`<div class="small" style="margin:-4px 0 10px">${d.cutErr==='load'?T.bgLoadErr:T.bgFail}</div>`:'');
-  if(d.ori&&d.phase==='form'&&!d.cutting)h+=`<div class="small ntc" style="margin-bottom:10px">${d.ori===180?T.oriUp:T.oriSide}<div class="row"><button class="btn" data-act="turn" data-v="${d.ori}">${T.oriFix}</button><button class="btn sec" data-act="oriok">${T.oriOk}</button></div></div>`;
+  if(d.phase==='form'&&!d.cutting)h+=oriHtml(d);
  }
  const skip=qTotal>1&&!d.id?`<button class="btn sec" data-act="skip">${T.skipB}</button>`:'';
  if(d.phase==='view')return viewHtml(d);
@@ -2218,6 +2224,7 @@ function viewHtml(d){
  const cl=colsOf(d).filter(c=>own(P,c)),occ=occOf(d),sn=ssnOf(d),n=wearsOf(d);
  let h=`<h2>${esc(strip(kind(d)))}</h2>`+(d.img?`<img class="vimg${d.cut?' cut':''}" src="${d.img}" alt="">`:`<div style="font-size:72px;text-align:center;padding:20px;background:${P[d.color][0]};border-radius:14px;margin-bottom:12px">${EMOJI[d.cat]}</div>`);
  h+=`<p class="vdesc" style="margin:10px 0 4px;line-height:1.45">${esc(descOf(d))}</p>`;
+ if(d.img)h+=`<div class="chips" style="padding:0 0 10px;justify-content:center">${chip(false,'turn','90',T.turn)}</div>`+oriHtml(d);
  h+=`<div class="sel" style="margin:8px 0 6px">`+cl.map(c=>`<span class="selc"><i style="background:${P[c][0]}"></i>${esc(cname(c))}</span>`).join('')+`</div>`;
  const kv=(k,v)=>v?`<div class="kv"><b>${k}</b><span>${v}</span></div>`:'';
  h+=kv(T.fPat,busy(d)?T.pats[patOf(d)]:'')+kv(strip(T.matQ.replace(/\s*\(.*\)/,'')),d.mat?T.mats[d.mat]:'')+kv(T.fOcc,occ.map(o=>T.occs[o]).join(', '))+kv(T.fSeason,sn.length&&sn.length<4?sn.map(x=>strip(T.ssns[x])).join(', '):T.ssns.all)+
@@ -2412,8 +2419,8 @@ document.addEventListener('click',async e=>{
   if(a==='cut'&&draft)startCut(draft);
   bgLoad().then(()=>{if(draft||panel)sheet()},()=>{if(a==='togglebg')toast(T.bgLoadErr);if(draft||panel)sheet()});
   sheet()}
- else if(a==='turn'){if(['90','180','270'].includes(v))await turnPhoto(draft,+v)}
- else if(a==='oriok'){if(draft){draft.ori=0;draft.ok=[...new Set([...(draft.ok||[]),'ori'])];sheet()}}
+ else if(a==='turn'){if(['90','180','270'].includes(v)){const d=draft,was=d&&d.img;await turnPhoto(d,+v);if(d&&d.img!==was)await keepView(d)}}
+ else if(a==='oriok'){if(draft){draft.ori=0;draft.ok=[...new Set([...(draft.ok||[]),'ori'])];sheet();await keepView(draft)}}
  else if(a==='uncut'){if(draft&&draft.orig){draft.img=draft.orig;draft.h=draft.hOrig;draft.cut=false;sheet()}}
  else if(a==='togglepal'){S.pal=!S.pal;ls.set('pal',S.pal?'1':'0');if(draft||panel)sheet();else render()}
  else if(a==='toggleml'){

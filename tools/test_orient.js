@@ -48,6 +48,16 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   const turn = async () => { const o = await p.evaluate(() => draft.turns || 0); await p.click('#sheet .chips [data-act=turn]'); await p.waitForFunction(o => draft.turns > o && !draft.turning, o) };
   await turn(); ok(await size(await p.evaluate(() => draft.img)) === (await size(hat)).split('x').reverse().join('x'), 'quarter turn'); await turn(); await turn(); await turn();
   ok(await p.evaluate(() => draft.img) === hat, 'four turns: the same photo, no loss'); await p.click('#sheet [data-x]');
+  // the item's own page: turn without opening the edit form, stored at once
+  const turnV = async () => { const o = await p.evaluate(() => S.items[0].img); await p.click('#sheet .chips [data-act=turn]'); await p.waitForFunction(o => S.items[0].img !== o && !draft.turning, o) };
+  await put(hat); await p.click('[data-act=item][data-v=h1]'); await sug.waitFor({ timeout: 3000 }); ok(true, 'item page: suggestion');
+  if (OUT) await p.screenshot({ path: OUT + '/3-view.png' });
+  await sug.locator('[data-act=turn]').click(); await p.waitForFunction(o => S.items[0].img !== o, hat); await p.reload(); await p.waitForFunction(() => S.items.length);
+  it = await item(); ok(await ori(it.img, 'hat', 'beanie') === 0 && it.cut && it.cat === 'hat' && it.sub === 'beanie' && !it.em, 'item page: one tap, still turned after a reload, the rest unchanged');
+  await p.click('[data-act=item][data-v=h1]'); await turnV(); ok(await size((await item()).img) === (await size(hat)).split('x').reverse().join('x'), 'item page: quarter turn by hand is stored');
+  ok(await p.evaluate(() => [...document.querySelectorAll('#app img')].some(i => i.src === S.items[0].img)), 'the closet shows the turned photo'); await p.click('#sheet [data-x]');
+  await put(hat); await p.click('[data-act=item][data-v=h1]'); await sug.locator('[data-act=oriok]').click(); await p.waitForFunction(() => (S.items[0].ok || []).includes('ori'));
+  ok((await item()).img === hat && !!(await item()).em, 'item page: "it is right" is stored, photo untouched'); await p.click('#sheet [data-x]');
   // new photo
   const file = Buffer.from((await draw('hat', 180, '#f4f1ec')).split(',')[1], 'base64');
   await p.click('[data-act=fab]'); await p.locator('input[data-in][multiple]').setInputFiles({ name: 'a.jpg', mimeType: 'image/jpeg', buffer: file });
