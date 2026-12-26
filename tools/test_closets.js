@@ -23,6 +23,7 @@ const ITEMS = [old('i1', 'top', 'white', { sub: 'tshirt' }), old('i2', 'top', 'b
     });
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.stack)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()) });
+    await p.addInitScript(() => { if (localStorage.getItem('ml') === null) localStorage.setItem('ml', '0') }); // no recognition question here
     p.on('dialog', d => { dialogs.push(d.message()); d.accept() });
     await p.goto(URL); await p.waitForSelector('nav');
     if (seed) { await p.evaluate(async items => { localStorage.setItem('loc', JSON.stringify({ name: 'Αθήνα, Ελλάδα', lat: 37.98, lon: 23.72, mine: false })); for (const i of items) await dbPut(i) }, seed); await p.reload(); await p.waitForSelector('nav') }

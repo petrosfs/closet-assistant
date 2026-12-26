@@ -32,17 +32,17 @@ ex={'top':['blouse'],'bottom':None}
 for s in ['tunic','wraptop']:calib(s,['blouse'],['shirt'],95)
 for s in ['cargo','palazzo']:calib(s,['jeans','trousers','sweatpants','leggings'],['pants'],95)
 calib('bermuda',['shorts'],['shorts'],95);calib('skort',['skirtmini','skirtmidi','skirtlong'],['skirt'],95)
-for s in SUBT_NEW['outer']:calib(s,['jacket','coat','trench','puffer','puffercoat','vest','raincoat'],['outwear'],97)
+for s in SUBT_NEW['outer']:calib(s,['jacket','bomber','denimjacket','leatherjacket','coat','trench','puffer','puffercoat','vest','raincoat'],['outwear'],97)
 for s in SUBT_NEW['shoes']:calib(s,['athletic','sneakers','boots','ankle','heels','platform','flats','sandals','loafers'],['shoes'],95)
 for s in SUBT_NEW['hat']:calib(s,['cap','beanie','sunhat','fedora'],['hat'],95)
 # the group each new type is judged in (a trained probe picks the group; the prompts pick inside it)
 G=M['groups'];G['top']['blouse']+=['tunic','wraptop'];G['bottom']['pants']+=['cargo','palazzo'];G['bottom']['shorts']+=['bermuda'];G['bottom']['skirt']+=['skort']
-G['outer']['jacket']=['jacket','coat','trench','puffer','puffercoat','vest','raincoat']+SUBT_NEW['outer']
+G['outer']['jacket']=['jacket','bomber','denimjacket','leatherjacket','coat','trench','puffer','puffercoat','vest','raincoat']+SUBT_NEW['outer']
 # category level: softmax over the prompts of every category, as the app does; a bias per new category keeps it from winning photos of ordinary clothes
 SUBT={'top':['tshirt','longsleeve','tank','crop','bustier','bodysuit','blouse','shirt','polo','sweater','turtleneck','sweatshirt','hoodie','sportstop','tunic','wraptop'],
  'bottom':['jeans','trousers','sweatpants','shorts','skirtmini','skirtmidi','skirtlong','leggings','cargo','palazzo','bermuda','skort'],
  'dress':['dressmini','dressmidi','dressmaxi'],'jumpsuit':['jumplong','romper','overalls'],
- 'outer':['jacket','coat','trench','puffer','puffercoat','blazer','cardigan','vest','raincoat']+SUBT_NEW['outer'],
+ 'outer':['jacket','bomber','denimjacket','leatherjacket','coat','trench','puffer','puffercoat','blazer','cardigan','vest','raincoat']+SUBT_NEW['outer'],
  'shoes':['athletic','sneakers','boots','ankle','heels','platform','flats','sandals','loafers']+SUBT_NEW['shoes'],
  'bag':['handbag','tote','crossbody','backpack','clutch','beltbag']+SUBT_NEW['bag'],'hat':['cap','beanie','sunhat','fedora']+SUBT_NEW['hat'],
  'swim':SUBT_NEW['swim'],'homewear':SUBT_NEW['homewear']}
