@@ -175,6 +175,9 @@ label:focus-within{outline:3px solid var(--acc);outline-offset:2px}label:focus-w
  .outfit .pieces{max-width:460px;margin-left:auto;margin-right:auto}
  .gobar .btn{max-width:360px;margin:0 auto;display:block}
 }
+#fix{position:fixed;inset:0;z-index:40;background:var(--card);display:flex;flex-direction:column;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.fixp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.fixp canvas{max-width:100%;max-height:100%;border-radius:12px;touch-action:none;cursor:crosshair}
+.fixb{max-width:560px;width:100%;margin:0 auto;padding-top:10px}.fixb .small{min-height:36px}.fixb .chips{padding:0 0 10px}.fixb .chip[disabled]{opacity:.4}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="themes.css">
@@ -261,10 +264,10 @@ photoN:(k,n)=>`Φωτογραφία ${k} από ${n}`,palName:'Προχωρημ�
 mlName:'Αυτόματη αναγνώριση είδους',on:'Ενεργή',off:'Ανενεργή',
 mlNote:'Αναγνωρίζει είδος, σχέδιο, ύφασμα, περιστάσεις και εποχή από τη φωτογραφία. Τρέχει στη συσκευή σου και είναι δωρεάν. Την πρώτη φορά κατεβάζει ένα μοντέλο (περίπου 90 MB) και μετά το κρατά. Οι φωτογραφίες δεν ανεβαίνουν πουθενά. Μπορεί να κάνει λάθη, οπότε ρωτά ή σου αφήνει να διορθώσεις.',
 allTypes:'＋ Όλα τα είδη',descL:'Περιγραφή',descHint:'Γράφεται αυτόματα από τα στοιχεία του κομματιού. Αν την αλλάξεις, κρατώ τη δική σου.',descAuto:'↺ Αυτόματη περιγραφή',mlFirst:'Να αναγνωρίζω αυτόματα τι είναι κάθε κομμάτι από τη φωτογραφία; Κατεβαίνει μία φορά ένα μοντέλο (περίπου 90 MB, καλύτερα με Wi-Fi). Οι φωτογραφίες μένουν στη συσκευή σου. Αλλάζει από τις Ρυθμίσεις.',mlConfirm:'Θα κατεβάσει περίπου 90 MB (μία φορά). Καλύτερα με Wi-Fi. Συνέχεια;',
-bgName:'✂️ Αφαίρεση φόντου',bgNote:'Κόβει το φόντο από τις φωτογραφίες, στη συσκευή σου (τίποτα δεν ανεβαίνει). Την πρώτη φορά κατεβάζει ένα μοντέλο ~45 MB. Σε κινητό μπορεί να θέλει μερικά δευτερόλεπτα ανά φωτογραφία.',
-bgConfirm:'Η αφαίρεση φόντου χρειάζεται μία λήψη ~45 MB (μόνο την πρώτη φορά, καλύτερα με Wi-Fi). Να συνεχίσω;',
+bgName:'✂️ Αφαίρεση φόντου',bgNote:'Κόβει το φόντο από τις φωτογραφίες, στη συσκευή σου (τίποτα δεν ανεβαίνει). Την πρώτη φορά κατεβάζει ένα μοντέλο ~25 MB. Σε κινητό μπορεί να θέλει μερικά δευτερόλεπτα ανά φωτογραφία. Αν πιάσει λάθος κομμάτι, το διορθώνεις με ένα πλαίσιο.',
+bgConfirm:'Η αφαίρεση φόντου χρειάζεται μία λήψη ~25 MB (μόνο την πρώτη φορά, καλύτερα με Wi-Fi). Να συνεχίσω;',
 turn:'↻ Στροφή',oriUp:'🙃 Η φωτογραφία μοιάζει ανάποδη.',oriSide:'🙃 Η φωτογραφία μοιάζει γυρισμένη στο πλάι.',oriFix:'↻ Γύρισέ την',oriOk:'Είναι σωστή',bgDo:'✂️ Αφαίρεση φόντου',bgUndo:'↩️ Επαναφορά αρχικής φωτογραφίας',bgWorking:'✂️ Αφαιρώ το φόντο…',
-bgFail:'Δεν μπόρεσα να ξεχωρίσω το ρούχο από το φόντο. Κράτησα την αρχική φωτογραφία.',bgLoadErr:'Η λήψη του μοντέλου απέτυχε. Έλεγξε τη σύνδεση και ξαναδοκίμασε.',
+bgFail:'Δεν μπόρεσα να ξεχωρίσω το κομμάτι από το φόντο. Κράτησα την αρχική φωτογραφία. Δείξε μου πού είναι με το «Διόρθωση κοψίματος».',fixB:'Διόρθωση κοψίματος',fixBox:'Πλαίσιο',fixAdd:'Πρόσθεσε',fixDel:'Αφαίρεσε',fixAuto:'Αυτόματα',fixOk:'Έτοιμο',fixNo:'Άκυρο',fixTip:{box:'Σύρε ένα πλαίσιο γύρω από το κομμάτι.',add:'Πάτα πάνω σε ό,τι λείπει από το κομμάτι.',del:'Πάτα πάνω σε ό,τι περισσεύει.'},fixNone:'Δεν βρήκα κομμάτι εκεί. Δοκίμασε άλλο πλαίσιο.',bgLoadErr:'Η λήψη του μοντέλου απέτυχε. Έλεγξε τη σύνδεση και ξαναδοκίμασε.',
 mlWait:'Αναγνώριση είδους…',mlDownloading:p=>`Κατεβαίνει το μοντέλο (${p}%). Γίνεται μόνο την πρώτη φορά.`,
 mlGuess:'Ανίχνευσα:',mlMaybe:'Ή μήπως:',
 mlFail:'Η αυτόματη αναγνώριση δεν δούλεψε (χρειάζεται σύνδεση την πρώτη φορά). Διάλεξε το είδος χειροκίνητα.',
@@ -366,10 +369,10 @@ photoN:(k,n)=>`Photo ${k} of ${n}`,palName:'Advanced palette',palMore:'More shad
 mlName:'Automatic item recognition',on:'On',off:'Off',
 mlNote:'Recognises type, pattern, fabric, occasions and season from the photo. Runs on your device and is free. The first time it downloads a model (about 90 MB) and then keeps it. Photos are never uploaded. It can make mistakes, so it asks or lets you correct.',
 allTypes:'＋ All types',descL:'Description',descHint:'Written automatically from the details of the item. If you change it, I keep yours.',descAuto:'↺ Automatic description',mlFirst:'Recognise what each item is from its photo? A model is downloaded once (about 90 MB, better on Wi-Fi). Photos stay on your device. You can change this in Settings.',mlConfirm:'This will download about 90 MB (once). Better on Wi-Fi. Continue?',
-bgName:'✂️ Background removal',bgNote:'Cuts the background out of your photos, on your device (nothing is uploaded). The first time it downloads a ~45 MB model. On a phone it may take a few seconds per photo.',
-bgConfirm:'Background removal needs a one-time ~45 MB download (better on Wi-Fi). Continue?',
+bgName:'✂️ Background removal',bgNote:'Cuts the background out of your photos, on your device (nothing is uploaded). The first time it downloads a ~25 MB model. On a phone it may take a few seconds per photo. If it picks the wrong thing, you fix it by drawing a frame.',
+bgConfirm:'Background removal needs a one-time ~25 MB download (better on Wi-Fi). Continue?',
 turn:'↻ Rotate',oriUp:'🙃 The photo looks upside down.',oriSide:'🙃 The photo looks turned on its side.',oriFix:'↻ Turn it',oriOk:'It is right',bgDo:'✂️ Remove background',bgUndo:'↩️ Restore original photo',bgWorking:'✂️ Removing the background…',
-bgFail:'I could not separate the item from the background. I kept the original photo.',bgLoadErr:'The model download failed. Check your connection and try again.',
+bgFail:'I could not separate the item from the background. I kept the original photo. Show me where it is with “Fix the cut-out”.',fixB:'Fix the cut-out',fixBox:'Frame',fixAdd:'Add',fixDel:'Remove',fixAuto:'Automatic',fixOk:'Done',fixNo:'Cancel',fixTip:{box:'Drag a frame around the item.',add:'Tap whatever is missing from the item.',del:'Tap whatever should not be there.'},fixNone:'I found no item there. Try another frame.',bgLoadErr:'The model download failed. Check your connection and try again.',
 mlWait:'Recognising the item…',mlDownloading:p=>`Downloading the model (${p}%). This only happens the first time.`,
 mlGuess:'I think it is:',mlMaybe:'Or maybe:',
 mlFail:'Automatic recognition did not work (it needs a connection the first time). Pick the type manually.',
@@ -965,58 +968,68 @@ const ML_MODEL='Xenova/clip-vit-base-patch32';
 let ML_IMPORT=u=>import(u);
 const ML={p:null,ready:false,files:{},pct:0};
 /* ---------- background removal (optional, opt-in) ----------
-   BRIA RMBG-1.4 (quantized, ~45 MB) through the same Transformers.js library, run in the browser.
-   Its licence allows personal, non-commercial use. Input is a fixed 1024x1024 image. */
-const BG_MODEL='briaai/RMBG-1.4';
-const BG={p:null,ready:false,pct:0,files:{}};
-function bgProgress(e){
- if(!e||!e.file)return;
- const f=BG.files[e.file]||(BG.files[e.file]={l:0,t:0});
- if(e.status==='progress'){if(Number.isFinite(e.loaded)&&Number.isFinite(e.total)&&e.total>0){f.l=e.loaded;f.t=e.total}else if(Number.isFinite(e.progress)){f.l=e.progress;f.t=100}}
- else if(e.status==='done'&&f.t)f.l=f.t;
- let a=0,b=0;for(const k in BG.files){a+=BG.files[k].l;b+=BG.files[k].t}
- const pct=b?Math.min(100,Math.floor(a/b*100)):0;
- if(pct!==BG.pct){BG.pct=pct;if(draft||panel)sheet()}}
+   cutout.js (a worker) finds the item in the photo with MobileSAM (Apache-2.0, ~19 MB in models/, plus its runtime from jsDelivr).
+   It finds the item by itself; when it picks the wrong thing, the user shows it with a frame or taps (openFix). */
+const BG={w:null,p:null,ready:false,pct:0,n:0,wait:new Map(),key:null};
+function bgCall(op,o={},tr=[]){
+ if(!BG.w){
+  const w=BG.w=new Worker('cutout.js',{type:'module'});
+  w.onmessage=({data:m})=>{
+   if(m.pct!==undefined){if(m.pct!==BG.pct){BG.pct=m.pct;if(FIX)fixDraw();else if(draft||panel)sheet()}return}
+   const q=BG.wait.get(m.id);BG.wait.delete(m.id);if(q)m.ok?q[0](m.cut):q[1](new Error(m.err))};
+  w.onerror=()=>{const q=[...BG.wait.values()];BG.wait.clear();BG.w=BG.p=BG.key=null;BG.ready=false;w.terminate();q.forEach(x=>x[1](new Error('worker')))}}
+ return new Promise((ok,no)=>{const id=++BG.n;BG.wait.set(id,[ok,no]);BG.w.postMessage({id,op,...o},tr)})}
 function bgLoad(){
  if(BG.p)return BG.p;
- BG.pct=0;BG.files={};
- BG.p=(async()=>{const lib=await ML_IMPORT(ML_LIB);
-  try{lib.env.allowLocalModels=false}catch(_){} // models come from the Hugging Face hub, never from this site
-  const m=await lib.AutoModel.from_pretrained(BG_MODEL,{config:{model_type:'custom'},quantized:true,progress_callback:bgProgress});
-  BG.ready=true;return {lib,m}})().catch(e=>{BG.p=null;BG.ready=false;throw e});
+ BG.pct=0;
+ try{BG.p=bgCall('load').then(()=>{BG.ready=true},e=>{BG.p=null;BG.ready=false;throw e})}catch(e){return Promise.reject(e)} // opened as a file: no workers
  return BG.p}
 const imgFromUrl=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
 function encodeCut(c){const w=c.toDataURL('image/webp',.86);return w.startsWith('data:image/webp')?w:c.toDataURL('image/png')}
-// Returns the cut-out photo (cropped, transparent background) with its colour/hash, or null if no item was found.
-async function removeBg(src){
- const {lib,m}=await bgLoad();
- const im=await imgFromUrl(src),W=im.naturalWidth,H=im.naturalHeight,Z=1024,N=Z*Z;
- const c=document.createElement('canvas');c.width=c.height=Z;
- const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,Z,Z);
- const d=x.getImageData(0,0,Z,Z).data,f=new Float32Array(3*N);
- for(let i=0;i<N;i++){f[i]=d[i*4]/255-.5;f[N+i]=d[i*4+1]/255-.5;f[2*N+i]=d[i*4+2]/255-.5}
- const out=await m({input:new lib.Tensor('float32',f,[1,3,Z,Z])});
- const md=Object.values(out)[0].data;
- let mn=Infinity,mx=-Infinity;for(let i=0;i<md.length;i++){const v=md[i];if(v<mn)mn=v;if(v>mx)mx=v}
- const mc=document.createElement('canvas');mc.width=mc.height=Z;
- const mctx=mc.getContext('2d'),mi=mctx.createImageData(Z,Z);
- for(let i=0;i<N;i++){const a=(md[i]-mn)/(mx-mn||1);mi.data[i*4+3]=a<.15?0:a>.85?255:Math.round((a-.15)/.7*255)}
- mctx.putImageData(mi,0,0);
- const o=document.createElement('canvas');o.width=W;o.height=H;
- const ox=o.getContext('2d',{willReadFrequently:true});
- ox.drawImage(mc,0,0,W,H);ox.globalCompositeOperation='source-in';ox.drawImage(im,0,0,W,H);
+// The photo to cut: the larger version kept while an item is being added, or the saved one.
+const cutSrc=d=>d.hi&&d.hi.of===d.orig?d.hi.url:d.orig;
+// Gives the photo to the worker (once per photo) and returns it as a canvas with its long side at 1024.
+async function bgImage(src){
+ const im=await imgFromUrl(src),k=1024/Math.max(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+ const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ await bgLoad();
+ if(BG.key!==src){BG.key=src;const px=x.getImageData(0,0,c.width,c.height).data;
+  try{await bgCall('image',{w:c.width,h:c.height,px},[px.buffer])}catch(e){if(BG.key===src)BG.key=null;throw e}}
+ return c}
+// The answer of the worker as a see-through mask of the given size, with a soft edge.
+function maskCanvas(cut,W,H){
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),o=x.createImageData(W,H),{w,h,m}=cut;
+ for(let y=0;y<H;y++){const v=Math.min(h-1,Math.max(0,(y+.5)*h/H-.5)),y0=v|0,y1=Math.min(h-1,y0+1),b=v-y0;
+  for(let i=0;i<W;i++){const u=Math.min(w-1,Math.max(0,(i+.5)*w/W-.5)),x0=u|0,x1=Math.min(w-1,x0+1),a=u-x0;
+   const t=(m[y0*w+x0]*(1-a)+m[y0*w+x1]*a)*(1-b)+(m[y1*w+x0]*(1-a)+m[y1*w+x1]*a)*b;
+   o.data[(y*W+i)*4+3]=Math.max(0,Math.min(255,Math.round((t/3+.5)*255)))}}
+ x.putImageData(o,0,0);return c}
+// The cut-out photo (cropped, transparent background) with its colour/hash, or null if no item was found.
+function cutPhoto(c,cut){
+ if(!cut)return null;
+ const W=c.width,H=c.height,o=maskCanvas(cut,W,H),ox=o.getContext('2d',{willReadFrequently:true});
+ ox.globalCompositeOperation='source-in';ox.drawImage(c,0,0);
  const od=ox.getImageData(0,0,W,H).data;
  let x0=W,y0=H,x1=-1,y1=-1,fg=0;
  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const a=od[(y*W+xx)*4+3];if(a>128)fg++;if(a>40){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}}
  const share=fg/(W*H);
- if(x1<0||share<.02||share>.98)return null;
+ if(x1<0||share<.005||share>.98)return null;
  const pad=Math.round(Math.max(x1-x0,y1-y0)*.04);
  x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(W-1,x1+pad);y1=Math.min(H-1,y1+pad);
- const cc=document.createElement('canvas');cc.width=x1-x0+1;cc.height=y1-y0+1;
- cc.getContext('2d').drawImage(o,x0,y0,cc.width,cc.height,0,0,cc.width,cc.height);
- let h=null;try{h=dHash(cc)}catch(_){}
+ const w=x1-x0+1,h=y1-y0+1,k=Math.min(1,480/Math.max(w,h)),cc=document.createElement('canvas');cc.width=Math.max(1,Math.round(w*k));cc.height=Math.max(1,Math.round(h*k));
+ const cx=cc.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(o,x0,y0,w,h,0,0,cc.width,cc.height);
+ let hs=null;try{hs=dHash(cc)}catch(_){}
  const f2=detectFull(cc);
- return {img:encodeCut(cc),h,det:f2.list[0].id,auto:f2.auto,lab:f2.list[0].lab,lc:f2.learned,detCols:f2.list.map(x=>x.id)}}
+ return {img:encodeCut(cc),h:hs,det:f2.list[0].id,auto:f2.auto,lab:f2.list[0].lab,lc:f2.learned,detCols:f2.list.map(x=>x.id)}}
+// One photo at a time: the worker remembers only the last one.
+let bgLine=Promise.resolve();
+const bgTurn=f=>{const p=bgLine.then(f);bgLine=p.catch(()=>{});return p};
+const removeBg=src=>bgTurn(async()=>{const c=await bgImage(src);const cut=await bgCall('auto'),r=cutPhoto(c,cut);if(r)r.m={of:src,cut};return r});
+function useCut(d,r){
+ d.img=r.img;d.h=r.h;d.cut=true;d.cutErr=false;d.cutM=r.m;
+ // the colour question has not been answered yet: show the colour of the item itself
+ if(!d.id&&(d.phase==='confirm'||d.phase==='dupchk')){d.det=r.det;d.auto=r.auto;d.lab=r.lab;d.lc=r.lc;d.detCols=r.detCols}}
 /* ---------- photo orientation ----------
    Is the photo upside down or on its side? Only the outline of the item is looked at, on the device, without any download:
    the biggest shape that is not background is scaled to 16x16 and scored in its four turns with the weights of its group
@@ -1077,9 +1090,10 @@ async function turnPhoto(d,deg){
  if(!d||!d.img||d.cutting||d.turning)return;
  d.turning=true;
  try{
-  if(!d.rot||d.rot.now!==d.img)d.rot={img:d.img,h:d.h,cut:!!d.cut,orig:d.orig,hOrig:d.hOrig,deg:0};
+  if(!d.rot||d.rot.now!==d.img)d.rot={img:d.img,h:d.h,cut:!!d.cut,orig:d.orig,hOrig:d.hOrig,hi:d.hi&&d.hi.of===(d.orig||d.img)?d.hi.url:null,deg:0};
   const R=d.rot,a=(R.deg+deg)%360,m=a?await rotUrl(R.img,a,R.cut):R,o=R.orig?(R.orig===R.img?m:a?await rotUrl(R.orig,a,false):{img:R.orig,h:R.hOrig}):null;
   R.deg=a;R.now=d.img=m.img;d.h=m.h;if(o){d.orig=o.img;d.hOrig=o.h}
+  if(R.hi)d.hi={of:d.orig||d.img,url:a?(await rotUrl(R.hi,a,false)).img:R.hi}; // the larger photo for the background removal turns along
   d.turns=(d.turns||0)+1;d.ori=0;d.oriKey=d.cat+'|'+(d.sub||'');d.oriImg=d.img; // the user is turning it: no second opinion on this photo
   d.eye=null;d.eyeMsg=null;d.emb=null;d.nb=null;if(d.id)d.newImg=true;
   // the recognition looked at the photo before the turn: look again
@@ -1091,12 +1105,56 @@ function startCut(d){
  if(!d||!d.img||d.cutting)return;
  if(!d.orig){d.orig=d.img;d.hOrig=d.h}
  d.cutting=true;d.cutErr=false;
- removeBg(d.orig).then(r=>{
+ removeBg(cutSrc(d)).then(r=>{
   if(!r){d.cutErr='none';return}
-  d.img=r.img;d.h=r.h;d.cut=true;
-  // the colour question has not been answered yet: show the colour of the item itself
-  if(!d.id&&(d.phase==='confirm'||d.phase==='dupchk')){d.det=r.det;d.auto=r.auto;d.lab=r.lab;d.lc=r.lc;d.detCols=r.detCols}
- },()=>{d.cutErr='load'}).then(()=>{d.cutting=false;if(draft===d)sheet()})}
+  useCut(d,r)},()=>{d.cutErr='load'}).then(()=>{d.cutting=false;if(draft===d)sheet()})}
+
+/* Fixing a cut: a frame around the item, or taps on what is missing or left over. The result shows at once; nothing changes until Done. */
+let FIX=null;
+async function openFix(d){
+ if(!d||!d.orig||d.cutting||FIX)return;
+ const f=FIX={d,src:cutSrc(d),mode:'box',box:null,pts:[],drag:null,cut:null,c:null,busy:true,msg:'',from:document.activeElement};
+ const el=document.createElement('div');el.id='fix';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',T.fixB);
+ el.innerHTML=`<div class="fixp"><canvas></canvas></div><div class="fixb"><div class="small" role="status" aria-live="polite"></div><div class="chips"></div><div class="row"><button class="btn sec" data-f="no">${T.fixNo}</button><button class="btn" data-f="ok">${T.fixOk}</button></div></div>`;
+ document.body.appendChild(el);$('#sheet').inert=true;f.el=el;f.cv=el.querySelector('canvas');fixEvents(f);fixDraw();el.querySelector('[data-f=no]').focus();
+ try{await bgTurn(async()=>{f.c=await bgImage(f.src);if(FIX!==f)return;f.cv.width=f.c.width;f.cv.height=f.c.height;fixDraw();const m=d.cut&&d.cutM;f.cut=await(m&&m.of===f.src?bgCall('use',{cut:m.cut}):bgCall('auto'))})}catch(_){f.msg=T.bgLoadErr}
+ f.busy=false;if(FIX===f)fixDraw()}
+function closeFix(){const f=FIX;if(!f)return;FIX=null;f.el.remove();$('#sheet').inert=false;sheet();const b=$('#sheet [data-act=fixcut]');if(b)b.focus()}
+function fixDraw(){
+ const f=FIX;if(!f)return;const W=f.cv.width,H=f.cv.height,x=f.cv.getContext('2d');
+ if(f.c){
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  if(f.cut){ // the item as it is, the rest faded
+   if(f.mOf!==f.cut){f.mOf=f.cut;f.m=maskCanvas(f.cut,W,H);const m=f.m.getContext('2d');m.globalCompositeOperation='source-in';m.drawImage(f.c,0,0)}
+   x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=.22;x.drawImage(f.c,0,0);x.globalAlpha=1;x.drawImage(f.m,0,0)}
+  else x.drawImage(f.c,0,0);
+  const b=f.drag||f.box;if(b){x.lineWidth=Math.max(W,H)/200;x.strokeStyle='#fff';x.strokeRect(b[0]*W,b[1]*H,(b[2]-b[0])*W,(b[3]-b[1])*H);x.setLineDash([14,10]);x.strokeStyle='#111';x.strokeRect(b[0]*W,b[1]*H,(b[2]-b[0])*W,(b[3]-b[1])*H);x.setLineDash([])}
+  for(const p of f.pts){x.beginPath();x.arc(p[0]*W,p[1]*H,Math.max(W,H)/70,0,7);x.fillStyle=p[2]?'#1a7f37':'#c62828';x.fill();x.lineWidth=4;x.strokeStyle='#fff';x.stroke()}}
+ f.el.querySelector('.small').textContent=f.busy?T.bgWorking.replace(/^\S+\s/,'')+(BG.p&&!BG.ready?' '+T.mlDownloading(BG.pct):''):f.msg||T.fixTip[f.mode];
+ const ch=f.el.querySelector('.chips'),k=[['box',T.fixBox],['add','＋ '+T.fixAdd],['del','－ '+T.fixDel],['auto','↺ '+T.fixAuto]];
+ if(!ch.children.length)ch.innerHTML=k.map(([v,n])=>`<button class="chip" data-f="${v}">${n}</button>`).join('');
+ for(const b of ch.children){const v=b.dataset.f;if(v!=='auto'){b.classList.toggle('on',f.mode===v);b.setAttribute('aria-pressed',f.mode===v)}b.disabled=(v==='add'||v==='del')&&!f.cut}
+ f.el.querySelector('[data-f=ok]').disabled=f.busy||!f.cut}
+async function fixAsk(op,o){
+ const f=FIX;if(!f||f.busy||!f.c)return;f.busy=true;f.msg='';fixDraw();
+ try{const r=await bgTurn(()=>bgCall(op,o));if(r){f.cut=r}else{f.msg=T.fixNone;f.box=null;f.pts=[]}}catch(_){f.msg=T.bgLoadErr}
+ f.busy=false;if(FIX===f)fixDraw()}
+function fixEvents(f){
+ const at=e=>{const r=f.cv.getBoundingClientRect(),q=v=>Math.max(0,Math.min(1,v));return [q((e.clientX-r.left)/r.width),q((e.clientY-r.top)/r.height)]};
+ let st=null;
+ f.cv.addEventListener('pointerdown',e=>{if(f.busy||!f.c||!e.isPrimary)return;e.preventDefault();st=at(e);try{f.cv.setPointerCapture(e.pointerId)}catch(_){}});
+ f.cv.addEventListener('pointermove',e=>{if(!st||f.mode!=='box')return;const p=at(e);f.drag=[Math.min(st[0],p[0]),Math.min(st[1],p[1]),Math.max(st[0],p[0]),Math.max(st[1],p[1])];fixDraw()});
+ f.cv.addEventListener('pointercancel',()=>{st=null;f.drag=null;fixDraw()});
+ f.cv.addEventListener('pointerup',e=>{if(!st)return;const p=at(e),b=f.drag;st=null;f.drag=null;
+  if(f.mode==='box'){if(b&&b[2]-b[0]>.03&&b[3]-b[1]>.03){f.box=b;f.pts=[];fixAsk('cut',{box:b})}else fixDraw()}
+  else if(f.cut){const q=[p[0],p[1],f.mode==='add'?1:0];f.box=null;f.pts.push(q);fixAsk('tap',{pt:q})}});
+ f.el.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const v=b.dataset.f;
+  if(v==='no')closeFix();
+  else if(v==='auto'){if(!f.busy){f.box=null;f.pts=[];f.mode='box';fixAsk('auto')}}
+  else if(v==='ok'){const r=cutPhoto(f.c,f.cut);if(!r){f.msg=T.fixNone;fixDraw();return}
+   r.m={of:f.src,cut:f.cut};useCut(f.d,r);closeFix()}
+  else{f.mode=v;f.msg='';fixDraw()}});
+ f.el.addEventListener('keydown',e=>{if(e.key==='Tab'){const l=[...f.el.querySelectorAll('button:not([disabled])')],i=l.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===l.length-1){e.preventDefault();l[e.shiftKey?l.length-1:0].focus()}}})}
 
 function mlProgress(e){
  if(!e||!e.file)return;
@@ -1320,7 +1378,8 @@ function learnDupNo(d){
  saveLearn()}
 async function prepFile(f){const img=await loadImg(f),c=shrink(img);let h=null;try{h=dHash(c)}catch(_){}
  const f2=detectFull(c);
- return {img:c.toDataURL('image/jpeg',.82),det:f2.list[0].id,auto:f2.auto,lab:f2.list[0].lab,lc:f2.learned,detCols:f2.list.map(x=>x.id),h}}
+ const url=c.toDataURL('image/jpeg',.82);
+ return {img:url,hi:{of:url,url:shrink(img,1024).toDataURL('image/jpeg',.9)},det:f2.list[0].id,auto:f2.auto,lab:f2.list[0].lab,lc:f2.learned,detCols:f2.list.map(x=>x.id),h}}
 function startGuess(){
  const d=draft;
  if(!S.ml){d.guess=null;return}
@@ -1333,7 +1392,7 @@ function startGuess(){
   sheet()})}
 function showPrepared(p){
  qIndex++;
- const d=draft={id:null,clo:draftClo(),img:p.img,h:p.h,color:null,cat:null,phase:'dupchk',det:p.det,auto:p.auto,lab:p.lab,lc:p.lc,detCols:p.detCols,guess:null};
+ const d=draft={id:null,clo:draftClo(),img:p.img,hi:p.hi,h:p.h,color:null,cat:null,phase:'dupchk',det:p.det,auto:p.auto,lab:p.lab,lc:p.lc,detCols:p.detCols,guess:null};
  if(S.bg)startCut(d);
  // the same photo already in the closet is detected right away, before any questions
  const go2=dup=>{if(draft!==d)return;if(dup&&dup.strong){d.dup=dup;d.dupEarly=true;d.phase='dup'}else{d.phase='confirm';startGuess()}sheet()};
@@ -1854,6 +1913,7 @@ function toast(m){const el=$('#toast');if(!el)return;el.innerHTML='';const d=doc
 /* What lies on top of the page (sheet or side menu). It closes with the ✕, a tap outside, Esc, and the phone's Back button. */
 const isOver=()=>!!(draft||panel||S.menu);
 function closeTop(){
+ if(FIX){closeFix();return}
  if(!draft&&!panel){if(S.menu)setMenu(false);return}
  // a photo that is being added is not thrown away by a stray tap
  if(draft&&!draft.id&&draft.img&&!confirm(T.discardQ))return;
@@ -2126,7 +2186,7 @@ function draftHtml(){
  if(d.img&&d.phase!=='dup'&&!(d.picking&&d.phase==='form'))h+=`<img class="prev${d.phase==='form'?' sm':''}" src="${d.img}" alt="">`;
  if(d.img&&!['photo','dupchk','dup'].includes(d.phase)){
   if(d.cutting)h+=`<div class="small" style="margin:-6px 0 10px">${T.bgWorking}${BG.p&&!BG.ready?' '+T.mlDownloading(BG.pct):''}</div>`;
-  else h+=`<div class="chips" style="padding:0 0 10px">`+(d.cut&&d.orig?chip(false,'uncut','',T.bgUndo):d.cut?'':chip(false,'cut','',T.bgDo))+chip(false,'turn','90',T.turn)+`</div>`+(d.cutErr?`<div class="small" style="margin:-4px 0 10px">${d.cutErr==='load'?T.bgLoadErr:T.bgFail}</div>`:'');
+  else h+=`<div class="chips" style="padding:0 0 10px">`+(d.orig&&(d.cut||d.cutErr==='none')?chip(false,'fixcut','','✏️ '+T.fixB):'')+(d.cut&&d.orig?chip(false,'uncut','',T.bgUndo):d.cut?'':chip(false,'cut','',T.bgDo))+chip(false,'turn','90',T.turn)+`</div>`+(d.cutErr?`<div class="small" style="margin:-4px 0 10px">${d.cutErr==='load'?T.bgLoadErr:T.bgFail}</div>`:'');
   if(d.phase==='form'&&!d.cutting)h+=oriHtml(d);
  }
  const skip=qTotal>1&&!d.id?`<button class="btn sec" data-act="skip">${T.skipB}</button>`:'';
@@ -2419,6 +2479,7 @@ document.addEventListener('click',async e=>{
   if(a==='cut'&&draft)startCut(draft);
   bgLoad().then(()=>{if(draft||panel)sheet()},()=>{if(a==='togglebg')toast(T.bgLoadErr);if(draft||panel)sheet()});
   sheet()}
+ else if(a==='fixcut'){openFix(draft)}
  else if(a==='turn'){if(['90','180','270'].includes(v)){const d=draft,was=d&&d.img;await turnPhoto(d,+v);if(d&&d.img!==was)await keepView(d)}}
  else if(a==='oriok'){if(draft){draft.ori=0;draft.ok=[...new Set([...(draft.ok||[]),'ori'])];sheet();await keepView(draft)}}
  else if(a==='uncut'){if(draft&&draft.orig){draft.img=draft.orig;draft.h=draft.hOrig;draft.cut=false;sheet()}}
@@ -2531,7 +2592,7 @@ document.addEventListener('change',async e=>{
   const d=draft,f=t.files[0];t.value='';if(!d||!d.id)return;
   d.busy=true;sheet();
   try{const p=await prepFile(f);if(draft!==d)return;
-   d.img=p.img;d.h=p.h;d.cut=false;d.orig=null;d.ori=0;d.ok=(d.ok||[]).filter(x=>x!=='ori');d.newImg=true;d.emb=null;
+   d.img=p.img;d.hi=p.hi;d.h=p.h;d.cut=false;d.orig=null;d.ori=0;d.ok=(d.ok||[]).filter(x=>x!=='ori');d.newImg=true;d.emb=null;
    if(S.ml)embedImg(d.img).then(e=>{d.emb=Array.from(e)},()=>{})}
   catch(_){toast(T.imgErr)}
   d.busy=false;if(draft===d)sheet();
