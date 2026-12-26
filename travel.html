@@ -136,9 +136,9 @@ function daySeasons(w,date){
 
 /* ---------- outfit logic (a compact copy of the main app's colour rules) ---------- */
 const OCC=['casual','home','smart','night','formal','sport','outdoor','beach'];
-const ACC=['bag','belt','hat','sunglasses','scarf','winterscarf','gloves','watch','necklace','earrings','bracelet','ring','tights','socks','hairacc','umbrella','jewelry'];
+const ACC=['bag','belt','hat','sunglasses','scarf','winterscarf','gloves','tie','cufflinks','suspenders','watch','necklace','earrings','bracelet','ring','tights','socks','hairacc','umbrella','jewelry'];
 const MALE_HIDE=['dress','jumpsuit','tights','hairacc'];
-const EMOJI={top:'👚',bottom:'👖',dress:'👗',jumpsuit:'🥻',outer:'🧥',shoes:'👟',bag:'👜',belt:'➰',hat:'👒',sunglasses:'🕶️',scarf:'🎀',winterscarf:'🧣',gloves:'🧤',watch:'⌚',swim:'👙',homewear:'🩳'};
+const EMOJI={top:'👚',bottom:'👖',dress:'👗',jumpsuit:'🥻',outer:'🧥',shoes:'👟',bag:'👜',belt:'➰',hat:'👒',sunglasses:'🕶️',scarf:'🎀',winterscarf:'🧣',gloves:'🧤',watch:'⌚',swim:'👙',homewear:'🩳',tie:'👔',cufflinks:'🔘',suspenders:'🎽'};
 const fam=id=>own(COL,id)?COL[id][3]:'grey';
 const hex=id=>own(COL,id)?COL[id][0]:'#9b9b9b';
 const occOf=i=>Array.isArray(i.occ)&&i.occ.length?i.occ:(ACC.includes(i.cat)?OCC:['casual']);
@@ -192,7 +192,7 @@ function accessories(trip,ids){
  const pool=poolFor(trip,ids),ws=Object.values(trip.wx||{}),c=cond(ws.length?{tmax:Math.max(...ws.map(x=>x.tmax))}:null);
  const rainy=ws.some(x=>x.rain>=60),cold=ws.length&&Math.min(...ws.map(x=>x.tmax))<15,warm=ws.some(x=>x.tmax>=25);
  const cats=['bag','watch'];if(!rainy)cats.push('sunglasses');if(warm)cats.push('hat');if(cold)cats.push('winterscarf','gloves');
- if(trip.occs.includes('smart')||trip.occs.includes('formal'))cats.push('necklace','earrings');
+ if(trip.occs.includes('smart')||trip.occs.includes('formal'))cats.push('tie','necklace','earrings');
  const male=S.gender==='male',out=[];
  for(const k of cats){if(male&&MALE_HIDE.includes(k))continue;const c=pool.filter(i=>i.cat===k&&!(k==='bag'&&(i.sub==='wallet'||i.sub==='suitcase'))).sort((a,b)=>wears(b)-wears(a));if(c.length)out.push(c[0].id)}
  if(trip.occs.includes('beach')){const sw=pool.filter(i=>i.cat==='swim').slice(0,Math.min(3,Math.max(1,Math.ceil((rangeD(trip.a,trip.b).length)/3))));out.push(...sw.map(i=>i.id))}
