@@ -71,8 +71,9 @@ const Label=(()=>{
   return all.map(l=>({t:l.t,s:l.s,x:l.cx/c.width,y:l.cy/c.height,w:l.w/c.width,h:l.h/c.height})).sort((a,b)=>a.y-b.y)}
  /* A small emblem on a plain garment: something of another colour with the garment's own colour all around it.
     img: canvas of the item, lab: rgb -> Lab, main: Lab of its main colour. Returns {x,y,share,lab} (x, y within the garment, 0-1) or null.
+    open: also a spot that reaches the lower edge of the garment, such as an emblem on the cuff of a beanie.
     Gives up when the garment's colour also reaches the edges of the photo, because then it cannot be told from the background. */
- function mark(img,lab,main){
+ function mark(img,lab,main,open){
   const k=Math.min(1,320/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=canvas(w,h);c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,w,h);
   const d=px(c),N=w*h,L=[],fab=new Uint8Array(N),own=new Int32Array(N);
   for(let i=0;i<N;i++){const l=lab(d[i*4],d[i*4+1],d[i*4+2]);L.push(l);fab[i]=d[i*4+3]>128&&Math.abs(l[0]-main[0])<20&&Math.hypot(l[1]-main[1],l[2]-main[2])<9?1:0}
@@ -85,15 +86,54 @@ const Label=(()=>{
   const G=new Uint8Array(N);for(const q of F.m)G[q]=1;own.fill(0);
   const fw=F.x1-F.x0+1,fh=F.y1-F.y0+1,A=F.m.length;let best=null;
   // letters and parts of one emblem lie close together: holes are joined over small gaps
-  const holes=comp(i=>!G[i],1).filter(o=>o.x0>F.x0&&o.x1<F.x1&&o.y0>F.y0&&o.y1<F.y1&&o.m.length>=6);
+  // open: closed off by the garment on the left, on the right and above is enough
+  let in3=null;if(open){in3=new Uint8Array(N);const up=new Uint8Array(w);for(let y=0;y<h;y++){let l=0,z=0;for(let x=0;x<w;x++){const i=y*w+x;if(G[i]){l=1;up[x]=1}else if(l&&up[x])in3[i]=1}for(let x=w-1;x>=0;x--){const i=y*w+x;if(G[i])z=1;else if(!z)in3[i]=0}}}
+  const holes=comp(i=>!G[i]&&(!in3||in3[i]),1).filter(o=>o.x0>F.x0&&o.x1<F.x1&&o.y0>F.y0&&o.y1<F.y1&&o.m.length>=6);
   const near=(a,b)=>a.x0-b.x1<fw*.03&&b.x0-a.x1<fw*.03&&a.y0-b.y1<fh*.03&&b.y0-a.y1<fh*.03;
   for(let ch=true;ch;){ch=false;for(let i=0;i<holes.length&&!ch;i++)for(let j=i+1;j<holes.length;j++)if(near(holes[i],holes[j])){const a=holes[i],b=holes.splice(j,1)[0];a.m=a.m.concat(b.m);a.x0=Math.min(a.x0,b.x0);a.x1=Math.max(a.x1,b.x1);a.y0=Math.min(a.y0,b.y0);a.y1=Math.max(a.y1,b.y1);ch=true;break}}
   for(const o of holes){const s=o.m.length/A,bw=o.x1-o.x0+1,bh=o.y1-o.y0+1,x=((o.x0+o.x1)/2-F.x0)/fw,y=((o.y0+o.y1)/2-F.y0)/fh;
    if(s<.0015||s>.08||Math.max(bw/bh,bh/bw)>4.5||o.m.length/(bw*bh)<.2||y<.17||y>.9||x<.12||x>.88)continue;
    const md=j=>{const v=o.m.map(q=>L[q][j]).sort((a,b)=>a-b);return v[v.length>>1]},m=[md(0),md(1),md(2)];
    if(Math.hypot(m[0]-main[0],m[1]-main[1],m[2]-main[2])<28)continue; // folds and shadows
-   if(!best||s>best.share)best={x,y,share:s,lab:m,n:holes.length}}
+   if(!best||s>best.share)best={x,y,share:s,lab:m,n:holes.length,box:[o.x0/w,o.y0/h,(o.x1+1)/w,(o.y1+1)/h]}}
   return best&&best.n<=3?best:null} // many holes: seams, buttons or a pattern, not an emblem
+ const SPOT_K=4.5;
+ /* Places on the chest that may hold a small logo or embroidery, also in the garment's own colour: spots that differ from the fabric
+    right around them. Seams, buttons and folds come out too; whoever calls this has to tell them apart by looking at the crops.
+    Returns up to 4 of {x,y,box,lab,tone,crop}: x, y, box as in mark; tone: about the colour of the garment; crop: a square canvas. */
+ function spots(img,lab){
+  const k=Math.min(1,1024/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=canvas(w,h);c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,w,h);
+  const d=px(c),N=w*h,L=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N);
+  for(let i=0;i<N;i++){const l=lab(d[i*4],d[i*4+1],d[i*4+2]);L[i]=l[0];A[i]=l[1];B[i]=l[2]}
+  const med=a=>a.length?a.sort((x,y)=>x-y)[a.length>>1]:0,mid=q=>{const v=[];for(let y=(h*.3)|0;y<h*.7;y+=2)for(let x=(w*.35)|0;x<w*.65;x+=2)if(d[(y*w+x)*4+3]>128)v.push(q[y*w+x]);return med(v)},m=[mid(L),mid(A),mid(B)];
+  const flood=(ok,own,s,id)=>{const st=[s],o={m:[],x0:w,x1:0,y0:h,y1:0};own[s]=id;while(st.length){const q=st.pop(),x=q%w,y=(q/w)|0;o.m.push(q);if(x<o.x0)o.x0=x;if(x>o.x1)o.x1=x;if(y<o.y0)o.y0=y;if(y>o.y1)o.y1=y;
+    if(x>0&&!own[q-1]&&ok(q-1)){own[q-1]=id;st.push(q-1)}if(x<w-1&&!own[q+1]&&ok(q+1)){own[q+1]=id;st.push(q+1)}if(y>0&&!own[q-w]&&ok(q-w)){own[q-w]=id;st.push(q-w)}if(y<h-1&&!own[q+w]&&ok(q+w)){own[q+w]=id;st.push(q+w)}}return o};
+  const fab=i=>d[i*4+3]>128&&Math.abs(L[i]-m[0])<20&&Math.hypot(A[i]-m[1],B[i]-m[2])<9;let own=new Uint8Array(N),F=null;
+  for(let i=0;i<N;i++)if(!own[i]&&fab(i)){const o=flood(fab,own,i,1);if(!F||o.m.length>F.m.length)F=o}
+  if(!F||F.m.length<N*.06||(F.x0<2)+(F.y0<2)+(F.x1>w-3)+(F.y1>h-3)>1)return [];
+  // the garment with its holes filled: everything that cannot be reached from the edge of the photo
+  const G=new Uint8Array(N);for(const q of F.m)G[q]=1;own=new Uint8Array(N);const out=i=>!G[i];
+  for(let x=0;x<w;x++)for(const q of [x,(h-1)*w+x])if(!own[q]&&out(q))flood(out,own,q,1);
+  for(let y=0;y<h;y++)for(const q of [y*w,y*w+w-1])if(!own[q]&&out(q))flood(out,own,q,1);
+  for(let i=0;i<N;i++)G[i]=own[i]?0:1;
+  const S=new Float32Array(N);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;S[i]=(4*L[i]+2*(L[i-1]+L[i+1]+L[i-w]+L[i+w])+L[i-w-1]+L[i-w+1]+L[i+w-1]+L[i+w+1])/16}
+  const sum=f=>{const s=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=f(y*w+x);s[(y+1)*(w+1)+x+1]=s[y*(w+1)+x+1]+r}}return s},I=sum(i=>G[i]),J=sum(i=>G[i]?S[i]:0);
+  const fw=F.x1-F.x0+1,fh=F.y1-F.y0+1,r=Math.max(4,Math.round(fw*.022)),n=(2*r+1)**2,box=(s,x,y)=>s[(y+r+1)*(w+1)+x+r+1]-s[(y-r)*(w+1)+x+r+1]-s[(y+r+1)*(w+1)+x-r]+s[(y-r)*(w+1)+x-r];
+  const D=new Float32Array(N),dev=[];
+  for(let y=Math.max(r,Math.round(F.y0+.15*fh)),e=Math.min(h-r-1,Math.round(F.y0+.45*fh));y<e;y++)for(let x=Math.max(r,Math.round(F.x0+.2*fw)),z=Math.min(w-r-1,Math.round(F.x0+.8*fw));x<z;x++){
+   const g=box(I,x,y),i=y*w+x;if(g<n*.97||!G[i])continue;D[i]=S[i]-box(J,x,y)/g;dev.push(Math.abs(D[i]))}
+  if(dev.length<500)return [];
+  const t=Math.max(3,SPOT_K*(1.4826*med(dev)+.15)),H=new Uint8Array(N),g=Math.max(1,Math.round(fw*.006)),hit=[];
+  for(let i=0;i<N;i++)if(Math.abs(D[i])>t){hit.push(i);const x=i%w,y=(i/w)|0;for(let a=-g;a<=g;a++)for(let b=Math.abs(a)-g;b<=g-Math.abs(a);b++)if(y+a>=0&&y+a<h&&x+b>=0&&x+b<w)H[i+a*w+b]=1}
+  own=new Uint8Array(N);const C=[];
+  for(const s of hit)if(!own[s]){const o=flood(i=>H[i],own,s,1),bw=o.x1-o.x0+1,bh=o.y1-o.y0+1,x=((o.x0+o.x1)/2-F.x0)/fw,y=((o.y0+o.y1)/2-F.y0)/fh;
+   if(bw<fw*.025||bw>fw*.16||bh<fh*.02||bh>fh*.16||Math.max(bw/bh,bh/bw)>3.5||o.m.length<bw*bh*.35||!(x>.55&&x<.82||x>.18&&x<.45))continue;
+   C.push({o,bw,bh,x,y,e:o.m.reduce((a,q)=>a+Math.abs(D[q]),0)})}
+  return C.sort((a,b)=>b.e-a.e).slice(0,4).map(({o,bw,bh,x,y})=>{
+   let hi=0;for(const q of o.m)if(Math.abs(D[q])>Math.abs(hi))hi=D[q]; // its colour: the pixels that stand out most, not the edge around them
+   const p=o.m.filter(q=>D[q]*Math.sign(hi)>Math.max(t,Math.abs(hi)/2)),z=p.length?p:o.m,q=a=>med(z.map(i=>a[i])),l=[q(L),q(A),q(B)],s=Math.round(Math.max(bw*1.5,bh*1.5,fw*.09)),u=canvas(s,s);
+   u.getContext('2d').drawImage(c,Math.round((o.x0+o.x1+1-s)/2),Math.round((o.y0+o.y1+1-s)/2),s,s,0,0,s,s);
+   return {x,y,box:[o.x0/w,o.y0/h,(o.x1+1)/w,(o.y1+1)/h],lab:l,tone:Math.hypot(l[0]-m[0],l[1]-m[1],l[2]-m[2])<28,crop:u}})}
  /* What the lines say: a known brand, the fabric of a composition label, and words that are printed large.
     A brand is filled in only when it is on this list, because any other word on a garment is as likely a slogan. One wrong letter is
     forgiven in long names; short names and everyday words must be the whole line. */
@@ -120,4 +160,4 @@ const Label=(()=>{
   if(fib.length)out.mat=fib.sort((a,b)=>b[0]-a[0])[0][1];
   if(out.brand==='Carhartt'&&good.some(l=>/^c?wip$|workinprogress/.test(nrm(l.t))))out.brand='Carhartt WIP';
   out.words=[...new Set(out.words)].slice(0,3);return out}
- return {load,read,mark,facts}})();
+ return {load,read,mark,spots,facts}})();
