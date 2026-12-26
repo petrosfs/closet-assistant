@@ -15,7 +15,7 @@ const COLORS = ['white', 'blue', 'red', 'black', 'navy', 'grey'];
     p.on('dialog', d => { asked++; accept ? d.accept() : d.dismiss() });
     await p.goto(URL); await p.waitForSelector('nav');
     if (o.empty) return p;
-    await p.evaluate(async ([cats, cols, lang, skin]) => { localStorage.setItem('skin', skin); localStorage.setItem('lang', lang); localStorage.setItem('loc', JSON.stringify({ name: 'Αθήνα', lat: 38, lon: 23.7, mine: false })); for (let i = 0; i < 39; i++) await dbPut({ id: 'u' + i, img: null, cat: cats[i % 13], color: cols[i % 6], occ: ['casual', 'smart'], t: 1e12 + i }) }, [CATS, COLORS, o.lang || 'el', o.skin || 'auto']);
+    await p.evaluate(async ([cats, cols, lang, skin]) => { localStorage.setItem('skin', skin); localStorage.setItem('lang', lang); localStorage.setItem('ml', '0'); localStorage.setItem('loc', JSON.stringify({ name: 'Αθήνα', lat: 38, lon: 23.7, mine: false })); for (let i = 0; i < 39; i++) await dbPut({ id: 'u' + i, img: null, cat: cats[i % 13], color: cols[i % 6], occ: ['casual', 'smart'], t: 1e12 + i }) }, [CATS, COLORS, o.lang || 'el', o.skin || 'auto']);
     await p.reload(); await p.waitForSelector('#gridwrap .tile'); return p;
   };
   const t1 = async () => {

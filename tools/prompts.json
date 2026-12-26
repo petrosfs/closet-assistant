@@ -154,9 +154,15 @@
   },
   "outer": {
    "jacket": [
-    "a jacket",
-    "a bomber jacket",
-    "a denim jacket",
+    "a jacket"
+   ],
+   "bomber": [
+    "a bomber jacket"
+   ],
+   "denimjacket": [
+    "a denim jacket"
+   ],
+   "leatherjacket": [
     "a leather jacket"
    ],
    "coat": [
