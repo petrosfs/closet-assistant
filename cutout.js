@@ -1,12 +1,12 @@
 /* Cuts an item out of its photo. Runs as a worker, so the app stays responsive. Nothing is uploaded.
    Model: MobileSAM (Apache-2.0), made smaller by tools/build_cutout.py. It answers "which object is here?" for a point or a frame.
-   Messages in:  {id, op:'load'} | {id, op:'image', w, h, px} (RGBA, long side 1024) | {id, op:'auto'} | {id, op:'cut', box:[x0,y0,x1,y1]|null, pts:[[x,y,1|0],...]}
+   Messages in:  {id, op:'load'} | {id, op:'image', w, h, px} (RGBA, long side 1024) | {id, op:'auto'} | {id, op:'use', cut} (go on from an earlier cut) | {id, op:'cut', box:[x0,y0,x1,y1]} | {id, op:'tap', pt:[x,y,1 add|0 remove]}
    Positions are 0..1 of the photo. Messages out: {id, ok, ...} and {pct} while downloading.
    A cut is {w, h, m}: m holds one number per pixel of a w x h grid over the photo, above 0 = item. */
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
 const STORE = 'cutout-model-1'; // new name when the model files change
 const FILES = [['models/cutout-encoder.onnx', 14273500], ['models/cutout-decoder.onnx', 4700000]];
-let ort = null, enc = null, dec = null, loading = null, emb = null, W = 0, H = 0, last = null;
+let ort = null, enc = null, dec = null, loading = null, emb = null, W = 0, H = 0, last = null, held = [];
 
 async function getFile(path, prog) {
   const url = new URL(path, self.location.href).href; let store = null;
@@ -95,11 +95,14 @@ onmessage = ({ data: q }) => { line = line.then(async () => {
   try {
     await load(); let out = null;
     if (q.op === 'image') await setImage(q);
-    else if (q.op === 'auto') { last = await auto(); out = last && clean(last, []) }
-    else if (q.op === 'cut') {
-      const pts = q.pts || [];
-      // points correct the cut that is on the screen; a frame starts a new one
-      const r = await ask(q.box, pts, q.box && !pts.length ? null : last);
-      last = q.box || pts.length > 1 || last ? r.m(0) : best(r); if (q.box && !pts.length) last = best(r); out = clean(last, pts) }
+    else if (q.op === 'auto') { last = await auto(); held = []; out = last && clean(last, []) }
+    else if (q.op === 'use') { const { w, h, m } = q.cut; last = new Float32Array(65536).fill(-20); held = []; for (let y = 0; y < h; y++)for (let x = 0; x < w; x++)last[y * 256 + x] = m[y * w + x]; out = q.cut }
+    else if (q.op === 'cut') { last = best(await ask(q.box, [])); held = []; out = clean(last, held) }
+    else if (q.op === 'tap' && last) {
+      // what lies under the finger is joined to the cut that is on the screen, or taken out of it
+      const [x, y, add] = q.pt, r = await ask(null, [[x, y, 1]]), area = m => { let n = 0; for (const v of m) n += v > 0; return n }, now = area(last);
+      const l = [1, 2, 3].map(k => ({ m: r.m(k), q: r.q[k] })).filter(c => { if (add) return area(c.m) < 40000; let n = 0; for (let i = 0; i < 65536; i++)n += c.m[i] > 0 && last[i] > 0; return n > 0 && n < now * .95 }).sort((a, b) => b.q - a.q);
+      if (l.length) { const m = l[0].m; last = last.map((v, i) => add ? Math.max(v, m[i]) : Math.min(v, -m[i])); if (add) held.push([x, y, 1]); }
+      out = clean(last, held) }
     postMessage({ id: q.id, ok: true, cut: out });
   } catch (e) { postMessage({ id: q.id, ok: false, err: String(e && e.message || e) }) } }) };

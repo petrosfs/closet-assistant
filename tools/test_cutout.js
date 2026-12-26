@@ -29,7 +29,9 @@ let bad = 0; const ok = (c, m, x) => { if (!c) bad++; console.log((c ? 'ok   ' :
   const tap = async a => { const r = await p.locator('#fix canvas').boundingBox(); await p.mouse.click(r.x + a[0] * r.width, r.y + a[1] * r.height); await p.waitForFunction(() => !FIX.busy) };
   await open(); await drag([.04, .77], [.3, .96]); if (process.env.OUT) await p.screenshot({ path: path.join(process.env.OUT, 'fix.png') });
   await p.click('#fix [data-f=no]'); ok((await seen(p)).r > .97, 'Cancel changes nothing');
-  await open(); await drag([.04, .77], [.3, .96]); await p.click('#fix [data-f=ok]'); s = await seen(p); ok(s.b > .95, 'the frame picks the other item', s);
+  await open(); await drag([.04, .77], [.3, .96]); await p.click('#fix [data-f=ok]'); s = await seen(p); ok(s.b > .95, 'the frame picks the other item', s); await open(); await p.click('#fix [data-f=ok]'); ok((await seen(p)).b > .95, 'fixing again starts from the last fix');
+  await open(); await p.click('#fix [data-f=add]'); await tap([.63, .5]); await p.click('#fix [data-f=ok]'); s = await seen(p); ok(s.r > .3 && s.b > .05 && s.other < .06, 'a tap adds the other item', s);
+  await open(); await p.click('#fix [data-f=auto]'); await p.waitForFunction(() => !FIX.busy); await p.click('#fix [data-f=add]'); await tap([.166, .866]); await p.click('#fix [data-f=del]'); await tap([.63, .5]); await p.click('#fix [data-f=ok]'); s = await seen(p); ok(s.b > .95, 'a tap removes', s);
   await open(); await p.keyboard.press('Escape'); ok(await p.evaluate(() => !FIX && !!draft), 'Esc closes only the fix');
   await open(); await p.goBack(); await p.waitForTimeout(200); ok(await p.evaluate(() => !FIX && !!draft), 'Back closes only the fix');
   await open(); await p.click('#fix [data-f=auto]'); await p.waitForFunction(() => !FIX.busy); await p.click('#fix [data-f=ok]'); ok((await seen(p)).r > .97, 'Automatic brings the first cut back');
