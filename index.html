@@ -183,6 +183,7 @@ label:focus-within{outline:3px solid var(--acc);outline-offset:2px}label:focus-w
 <div id="app"></div>
 <div id="sheet"></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="label.js"></script>
 <script>
 const I18N={
 el:{uxEmptyT:'Η ντουλάπα σου ξεκινά εδώ',uxEmptyP:'Φωτογράφισε ένα ρούχο ή διάλεξε πολλές φωτογραφίες μαζί. Το χρώμα αναγνωρίζεται αυτόματα.',uxFirst:'Πρόσθεσε ρούχα',uxHave:'Έχω αντίγραφο ασφαλείας',
@@ -259,8 +260,8 @@ geoDenied:'Δεν δόθηκε άδεια τοποθεσίας. Μπορείς �
 geoUnavail:'Η τοποθεσία δεν είναι διαθέσιμη. Δοκίμασε αναζήτηση πόλης.',
 photoN:(k,n)=>`Φωτογραφία ${k} από ${n}`,palName:'Προχωρημένη παλέτα',palMore:'Περισσότερες αποχρώσεις',palBasic:'Βασικά χρώματα',palNote:'Δίνει περισσότερες αποχρώσεις όταν διαλέγεις χρώμα. Η αυτόματη ανίχνευση δίνει πάντα βασικά χρώματα και μπορείς να τα διορθώσεις.',skipB:'Παράλειψη',dupStrong:'Φαίνεται ότι αυτό το ρούχο υπάρχει ήδη στην ντουλάπα σου.',dupWeak:'Έχεις ήδη παρόμοιο κομμάτι (ίδιο είδος, χρώμα και σχέδιο).',dupAdd:'Προσθήκη ούτως ή άλλως',dupSkip:'Παράλειψη (δεν προστίθεται)',dupOld:'Υπάρχον',dupNew:'Νέο',saveMore:'Αποθήκευση και άλλο',processing:'Επεξεργασία φωτογραφιών…',
 mlName:'Αυτόματη αναγνώριση είδους',on:'Ενεργή',off:'Ανενεργή',
-mlNote:'Αναγνωρίζει είδος, σχέδιο, ύφασμα, περιστάσεις και εποχή από τη φωτογραφία. Τρέχει στη συσκευή σου και είναι δωρεάν. Την πρώτη φορά κατεβάζει ένα μοντέλο (περίπου 90 MB) και μετά το κρατά. Οι φωτογραφίες δεν ανεβαίνουν πουθενά. Μπορεί να κάνει λάθη, οπότε ρωτά ή σου αφήνει να διορθώσεις.',
-allTypes:'＋ Όλα τα είδη',descL:'Περιγραφή',descHint:'Γράφεται αυτόματα από τα στοιχεία του κομματιού. Αν την αλλάξεις, κρατώ τη δική σου.',descAuto:'↺ Αυτόματη περιγραφή',mlFirst:'Να αναγνωρίζω αυτόματα τι είναι κάθε κομμάτι από τη φωτογραφία; Κατεβαίνει μία φορά ένα μοντέλο (περίπου 90 MB, καλύτερα με Wi-Fi). Οι φωτογραφίες μένουν στη συσκευή σου. Αλλάζει από τις Ρυθμίσεις.',mlConfirm:'Θα κατεβάσει περίπου 90 MB (μία φορά). Καλύτερα με Wi-Fi. Συνέχεια;',
+mlNote:'Αναγνωρίζει είδος, σχέδιο, ύφασμα, μάρκα από ετικέτα, περιστάσεις και εποχή από τη φωτογραφία. Τρέχει στη συσκευή σου και είναι δωρεάν. Την πρώτη φορά κατεβάζει ένα μοντέλο (περίπου 115 MB) και μετά το κρατά. Οι φωτογραφίες δεν ανεβαίνουν πουθενά. Μπορεί να κάνει λάθη, οπότε ρωτά ή σου αφήνει να διορθώσεις.',
+allTypes:'＋ Όλα τα είδη',lbBusy:'Διαβάζω ετικέτα και στάμπα…',lbSeen:'Από τη φωτογραφία',lbDrop:'Αφαίρεση',lbShot:'🏷️ Φωτογραφία ετικέτας',lbNone:'Δεν διάβασα γνωστή μάρκα ή ύφασμα. Δοκίμασε πιο κοντά και με καλό φως.',lbErr:'Δεν μπόρεσα να διαβάσω την ετικέτα. Έλεγξε τη σύνδεση και δοκίμασε ξανά.',lbGot:x=>`Διάβασα: ${x}`,mkSmall:'μικρό σχέδιο',descL:'Περιγραφή',descHint:'Γράφεται αυτόματα από τα στοιχεία του κομματιού. Αν την αλλάξεις, κρατώ τη δική σου.',descAuto:'↺ Αυτόματη περιγραφή',mlFirst:'Να αναγνωρίζω αυτόματα τι είναι κάθε κομμάτι από τη φωτογραφία; Κατεβαίνει μία φορά ένα μοντέλο (περίπου 115 MB, καλύτερα με Wi-Fi). Οι φωτογραφίες μένουν στη συσκευή σου. Αλλάζει από τις Ρυθμίσεις.',mlConfirm:'Θα κατεβάσει περίπου 115 MB (μία φορά). Καλύτερα με Wi-Fi. Συνέχεια;',
 bgName:'✂️ Αφαίρεση φόντου',bgNote:'Κόβει το φόντο από τις φωτογραφίες, στη συσκευή σου (τίποτα δεν ανεβαίνει). Την πρώτη φορά κατεβάζει ένα μοντέλο ~45 MB. Σε κινητό μπορεί να θέλει μερικά δευτερόλεπτα ανά φωτογραφία.',
 bgConfirm:'Η αφαίρεση φόντου χρειάζεται μία λήψη ~45 MB (μόνο την πρώτη φορά, καλύτερα με Wi-Fi). Να συνεχίσω;',
 turn:'↻ Στροφή',oriUp:'🙃 Η φωτογραφία μοιάζει ανάποδη.',oriSide:'🙃 Η φωτογραφία μοιάζει γυρισμένη στο πλάι.',oriFix:'↻ Γύρισέ την',oriOk:'Είναι σωστή',bgDo:'✂️ Αφαίρεση φόντου',bgUndo:'↩️ Επαναφορά αρχικής φωτογραφίας',bgWorking:'✂️ Αφαιρώ το φόντο…',
@@ -364,8 +365,8 @@ geoDenied:'Location permission was not granted. You can search for a city instea
 geoUnavail:'Location is not available. Try searching for a city.',
 photoN:(k,n)=>`Photo ${k} of ${n}`,palName:'Advanced palette',palMore:'More shades',palBasic:'Basic colours',palNote:'Offers more shades when you pick a colour. Automatic detection always gives basic colours and you can refine them.',skipB:'Skip',dupStrong:'This item looks like it is already in your closet.',dupWeak:'You already have a similar item (same type, colour and pattern).',dupAdd:'Add anyway',dupSkip:'Skip (do not add)',dupOld:'Existing',dupNew:'New',saveMore:'Save and add another',processing:'Processing photos…',
 mlName:'Automatic item recognition',on:'On',off:'Off',
-mlNote:'Recognises type, pattern, fabric, occasions and season from the photo. Runs on your device and is free. The first time it downloads a model (about 90 MB) and then keeps it. Photos are never uploaded. It can make mistakes, so it asks or lets you correct.',
-allTypes:'＋ All types',descL:'Description',descHint:'Written automatically from the details of the item. If you change it, I keep yours.',descAuto:'↺ Automatic description',mlFirst:'Recognise what each item is from its photo? A model is downloaded once (about 90 MB, better on Wi-Fi). Photos stay on your device. You can change this in Settings.',mlConfirm:'This will download about 90 MB (once). Better on Wi-Fi. Continue?',
+mlNote:'Recognises type, pattern, fabric, brand from a label, occasions and season from the photo. Runs on your device and is free. The first time it downloads a model (about 115 MB) and then keeps it. Photos are never uploaded. It can make mistakes, so it asks or lets you correct.',
+allTypes:'＋ All types',lbBusy:'Reading label and print…',lbSeen:'From the photo',lbDrop:'Remove',lbShot:'🏷️ Photo of the label',lbNone:'I could not read a known brand or fabric. Try closer and in good light.',lbErr:'I could not read the label. Check the connection and try again.',lbGot:x=>`I read: ${x}`,mkSmall:'small motif',descL:'Description',descHint:'Written automatically from the details of the item. If you change it, I keep yours.',descAuto:'↺ Automatic description',mlFirst:'Recognise what each item is from its photo? A model is downloaded once (about 115 MB, better on Wi-Fi). Photos stay on your device. You can change this in Settings.',mlConfirm:'This will download about 115 MB (once). Better on Wi-Fi. Continue?',
 bgName:'✂️ Background removal',bgNote:'Cuts the background out of your photos, on your device (nothing is uploaded). The first time it downloads a ~45 MB model. On a phone it may take a few seconds per photo.',
 bgConfirm:'Background removal needs a one-time ~45 MB download (better on Wi-Fi). Continue?',
 turn:'↻ Rotate',oriUp:'🙃 The photo looks upside down.',oriSide:'🙃 The photo looks turned on its side.',oriFix:'↻ Turn it',oriOk:'It is right',bgDo:'✂️ Remove background',bgUndo:'↩️ Restore original photo',bgWorking:'✂️ Removing the background…',
@@ -753,6 +754,7 @@ function cleanItem(o){
  if(Array.isArray(o.occ)){const occ=OCC.filter(x=>o.occ.includes(x));if(occ.length)it.occ=occ}
  if(subOk(it.cat,o.sub))it.sub=o.sub;
  {const x=cleanDesc(o.desc);if(x)it.desc=x}
+ Object.assign(it,putRead(o));
  if(o.clo==='me'||(typeof o.clo==='string'&&CLO_RE.test(o.clo)))it.clo=o.clo;
  if(typeof o.em==='string'&&EM_RE.test(o.em)&&it.img)it.em=o.em;
  if(Array.isArray(o.ok)){const k=AUDIT_CODES.filter(x=>o.ok.includes(x));if(k.length)it.ok=k}
@@ -1320,7 +1322,7 @@ function learnDupNo(d){
  saveLearn()}
 async function prepFile(f){const img=await loadImg(f),c=shrink(img);let h=null;try{h=dHash(c)}catch(_){}
  const f2=detectFull(c);
- return {img:c.toDataURL('image/jpeg',.82),det:f2.list[0].id,auto:f2.auto,lab:f2.list[0].lab,lc:f2.learned,detCols:f2.list.map(x=>x.id),h}}
+ return {img:c.toDataURL('image/jpeg',.82),det:f2.list[0].id,auto:f2.auto,lab:f2.list[0].lab,lc:f2.learned,detCols:f2.list.map(x=>x.id),h,file:f}}
 function startGuess(){
  const d=draft;
  if(!S.ml){d.guess=null;return}
@@ -1334,6 +1336,7 @@ function startGuess(){
 function showPrepared(p){
  qIndex++;
  const d=draft={id:null,clo:draftClo(),img:p.img,h:p.h,color:null,cat:null,phase:'dupchk',det:p.det,auto:p.auto,lab:p.lab,lc:p.lc,detCols:p.detCols,guess:null};
+ readLabel(d,p.file);
  if(S.bg)startCut(d);
  // the same photo already in the closet is detected right away, before any questions
  const go2=dup=>{if(draft!==d)return;if(dup&&dup.strong){d.dup=dup;d.dupEarly=true;d.phase='dup'}else{d.phase='confirm';startGuess()}sheet()};
@@ -1357,7 +1360,7 @@ function autoFill(d){
  if(!t.pat&&!patOfColor(d.color)){
   const p=g.pat&&g.pat!=='solid'?g.pat:(d.cols&&d.cols.length?'multi':'solid');
   d.pat=p;if(p==='solid')delete f.pat;else f.pat=1}
- if(!t.mat){const gm=SUB_MAT[d.sub]||g.mat;if(gm){d.mat=gm;f.mat=1}else if(f.mat){d.mat=undefined;delete f.mat}}
+ if(!t.mat){const gm=d.lmat||SUB_MAT[d.sub]||g.mat;if(gm){d.mat=gm;f.mat=1}else if(f.mat){d.mat=undefined;delete f.mat}}
  if(!t.occ){const h=hintOcc(d.cat,d.sub),hb=h.length?h:['casual'];const o=g.occ||(g.occAdd?OCC.filter(k=>hb.includes(k)||g.occAdd.includes(k)):h);if(o.length){d.occ=o;f.occ=1}else{d.occ=undefined;delete f.occ}}
  if(!t.ssn){const n=g.ssn||hintSsn(d.cat,d.sub,d.mat);d.ssn=n;if(n.length)f.ssn=1;else delete f.ssn}}
 const afterColor=()=>go(S.ml&&draft.guess!==null?'confirmcat':'form');
@@ -1808,12 +1811,12 @@ const DESC={
   pat:{stripes:'με ρίγες',checks:'με καρό σχέδιο',dots:'πουά',floral:'με φλοράλ σχέδιο',print:'με στάμπα',animal:'με animal print',multi:'με πολλά χρώματα',other:'με σχέδιο'},
   mat:{cotton:'από βαμβάκι',linen:'από λινό',denim:'από τζιν ύφασμα',wool:'από μαλλί',knit:'από πλεκτό ύφασμα',fleece:'από fleece',leather:'από δέρμα',suede:'από καστόρι',silk:'από μετάξι',satin:'από σατέν',velvet:'από βελούδο',lace:'από δαντέλα',corduroy:'από κοτλέ',fur:'από γούνα',synthetic:'από συνθετικό ύφασμα'},
   occ:{casual:'καθημερινή χρήση',home:'το σπίτι',smart:'τη δουλειά',night:'βραδινή έξοδο',formal:'επίσημες περιστάσεις',sport:'γυμναστική',outdoor:'εκδρομή',beach:'παραλία'},
-  ssn:{spring:'άνοιξη',summer:'καλοκαίρι',autumn:'φθινόπωρο',winter:'χειμώνας'},f:'Για ',s:'Εποχή: ',b:'Μάρκα: '},
+  ssn:{spring:'άνοιξη',summer:'καλοκαίρι',autumn:'φθινόπωρο',winter:'χειμώνας'},txt:l=>`με την επιγραφή ${l}`,mk:'με μικρό σχέδιο',in:c=>` σε ${c} χρώμα`,chest:' στο στήθος',f:'Για ',s:'Εποχή: ',b:'Μάρκα: '},
  en:{cat:{top:'Top',bottom:'Bottoms',outer:'Outerwear',hat:'Hat',tie:'Tie',homewear:'Loungewear'},and:' and ',col:l=>` in ${l}`,pc:l=>` with ${l} print`,
   pat:{stripes:'with stripes',checks:'with checks',dots:'with polka dots',floral:'with a floral pattern',print:'with a print',animal:'with an animal print',multi:'multicoloured',other:'patterned'},
   mat:{cotton:'made of cotton',linen:'made of linen',denim:'made of denim',wool:'made of wool',knit:'knitted',fleece:'made of fleece',leather:'made of leather',suede:'made of suede',silk:'made of silk',satin:'made of satin',velvet:'made of velvet',lace:'made of lace',corduroy:'made of corduroy',fur:'made of fur',synthetic:'made of synthetic fabric'},
   occ:{casual:'everyday wear',home:'home',smart:'work',night:'a night out',formal:'formal occasions',sport:'sport',outdoor:'the outdoors',beach:'the beach'},
-  ssn:{spring:'spring',summer:'summer',autumn:'autumn',winter:'winter'},f:'For ',s:'Season: ',b:'Brand: '}};
+  ssn:{spring:'spring',summer:'summer',autumn:'autumn',winter:'winter'},txt:l=>`with the words ${l}`,mk:'with a small motif',in:c=>` in ${c}`,chest:' on the chest',f:'For ',s:'Season: ',b:'Brand: '}};
 const DESC_MAX=300,cleanDesc=x=>typeof x==='string'?x.replace(/[\u0000-\u001f]+/g,' ').trim().slice(0,DESC_MAX):'';
 function autoDesc(i){
  const D=DESC[LANG],join=a=>a.length>1?a.slice(0,-1).join(', ')+D.and+a[a.length-1]:a[0]||'';
@@ -1822,6 +1825,7 @@ function autoDesc(i){
  if(pl.length)h+=D.col(low(pl),pl.length);
  if(pc.length)h+=D.pc(low(pc));
  const more=[busy(i)&&!pc.length?D.pat[patOf(i)]:'',SUB_MAT[i.sub]===i.mat?'':D.mat[i.mat]||''].filter(Boolean);
+ {const w=i.txt||[],m=i.mk;if(w.length||m)more.push((w.length?D.txt(join(w.map(x=>'«'+x+'»'))):D.mk)+(m?D.in(cname(m.c).toLowerCase())+(m.p?D.chest:''):''))}
  if(more.length)h+=', '+more.join(', ');
  h+='.';
  const oc=occOf(i),sn=ssnOf(i);
@@ -1829,6 +1833,43 @@ function autoDesc(i){
  if(sn.length&&sn.length<4)h+=' '+D.s+sn.map(k=>D.ssn[k]).join(', ')+'.';
  const b=String(i.brand||'').trim();if(b)h+=' '+D.b+b+'.';
  return h}
+/* What was read on the item. txt: words printed on it (up to 3). mk: a small emblem {c:basic colour, p:'chest' or ''}. */
+const cleanTxt=a=>[...new Set((Array.isArray(a)?a:[]).filter(x=>typeof x==='string').map(x=>x.replace(/[\u0000-\u001f<>"«»]/g,'').trim().slice(0,24)).filter(Boolean))].slice(0,3);
+const cleanMk=m=>m&&BASE.includes(m.c)?{c:m.c,p:m.p==='chest'?'chest':''}:null;
+function putRead(o){const t=cleanTxt(o.txt),m=cleanMk(o.mk);return {...(t.length?{txt:t}:{}),...(m?{mk:m}:{})}}
+// Redraws the form, but not under someone who is typing in it.
+function sheetSoon(d){const a=document.activeElement;
+ if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&$('#sheet').contains(a))a.addEventListener('blur',()=>setTimeout(()=>{if(draft===d)sheet()},300),{once:true});else sheet()}
+/* Reads the original photo of a new item (or a close-up of its label: only=true, which is not kept). Fills only what is still empty;
+   when the item was saved meanwhile, the saved item is completed. */
+async function readLabel(d,file,only){
+ if(!S.ml||!file)return;
+ const run=d.lbRun=(d.lbRun||0)+1;d.lb='busy';let f=null;
+ try{f=Label.facts(await Label.read(file))}catch(_){}
+ if(d.lbRun!==run)return;
+ d.lb='';if(!f){if(only){toast(T.lbErr);if(draft===d)sheetSoon(d)}return}
+ if(only)f.words=[];
+ const got=[f.brand,f.mat?T.mats[f.mat]:''].filter(Boolean);
+ if(d.sid){
+  const it=S.items.find(x=>x.id===d.sid);if(!it||draft&&draft.id===it.id)return;
+  const n={...it};if(f.brand&&!n.brand)n.brand=f.brand;if(f.mat&&!n.mat)n.mat=f.mat;if(f.words.length&&!n.txt)n.txt=cleanTxt(f.words);
+  if(['brand','mat','txt'].some(k=>n[k]!==it[k])){await dbPut(n);await reload();if(!draft)render();if(got.length)toast(T.lbGot(got.join(', ')))}
+  return}
+ if(draft!==d&&!queue.length&&d.id)return;
+ const a=d.autoF||(d.autoF={}),t=d.touched||(d.touched={});
+ if(f.brand&&(!String(d.brand||'').trim()||(only&&a.brand))){d.brand=f.brand;a.brand=1}
+ if(f.words.length&&!d.noRead){d.txt=cleanTxt(f.words)}
+ if(f.mat&&(!t.mat||only)){d.lmat=f.mat;d.mat=f.mat;a.mat=1}
+ if(only)toast(got.length?T.lbGot(got.join(', ')):T.lbNone);
+ if(draft===d)sheetSoon(d)}
+/* Looks for a small emblem on a plain new item. Runs again when the photo changes (background removed, turned). */
+function checkMark(d){
+ if(d.id||d.phase!=='form'||!d.img||d.mkOf===d.img||d.noRead||!['top','hat','bag','bottom'].includes(d.cat))return;
+ const src=d.mkOf=d.img;
+ imgFromUrl(src).then(im=>{if(draft!==d||d.img!==src)return;
+  const c=shrink(im,320),g=detectFull(c).list[0],m=busy(d)?null:Label.mark(c,lab,g.lab),had=JSON.stringify(d.mk||null);
+  d.mk=m?{c:suggestColor(m.lab).id,p:d.cat==='top'&&m.y<.5?'chest':''}:null;
+  if(JSON.stringify(d.mk)!==had)sheetSoon(d)},()=>{})}
 const descOf=i=>cleanDesc(i.desc)||autoDesc(i);
 
 /* ---------- interface pieces ---------- */
@@ -1888,7 +1929,7 @@ function keep(root){
 // what an item is called on screen: its sub-type when it has one, else its category
 const kind=i=>i.sub&&T.subs[i.sub]?T.subs[i.sub]:T.cats[i.cat];
 const strip=x=>x.replace(/^[^\p{L}]+/u,'');
-const hay=i=>[T.cats[i.cat],i.desc||'',...colsOf(i).filter(c=>own(P,c)).map(cname),i.brand||'',i.mat?T.mats[i.mat]:'',busy(i)?T.pats[patOf(i)]:'',i.sub?T.subs[i.sub]:'',...occOf(i).map(o=>T.occs[o]),...ssnOf(i).map(x=>T.ssns[x])].join(' ').toLowerCase();
+const hay=i=>[T.cats[i.cat],i.desc||'',...(i.txt||[]),...colsOf(i).filter(c=>own(P,c)).map(cname),i.brand||'',i.mat?T.mats[i.mat]:'',busy(i)?T.pats[patOf(i)]:'',i.sub?T.subs[i.sub]:'',...occOf(i).map(o=>T.occs[o]),...ssnOf(i).map(x=>T.ssns[x])].join(' ').toLowerCase();
 const fxCount=()=>{const f=S.fx;return (f.col?1:0)+(f.ssn?1:0)+(f.occ?1:0)+(f.pat?1:0)+(f.sort!=='new'?1:0)};
 const passFx=i=>{const f=S.fx;return (!f.col||colsOf(i).some(c=>fam(c)===f.col))&&(!f.ssn||seasonOk(i,[f.ssn]))&&(!f.occ||occOf(i).includes(f.occ))&&(!f.pat||patOf(i)===f.pat)};
 // second row of the navigation: a sub-type, an accessory category, or '-' for items without a sub-type
@@ -2173,6 +2214,9 @@ function draftHtml(){
   if(!d.id&&d.autoF&&Object.keys(d.autoF).length)h+=`<div class="small" style="margin-bottom:6px">${T.autoNote}</div>`;
   const st=k=>!d.id&&d.autoF&&d.autoF[k]?' ✨':'';
   if(d.cat&&d.color)h+=`<div class="lbl"><label for="desc">${T.descL}${d.desc?'':' ✨'}</label></div><textarea id="desc" class="inp" rows="3" maxlength="${DESC_MAX}" style="width:100%;resize:vertical;font:inherit;line-height:1.4">${esc(d.desc||autoDesc(d))}</textarea><div class="small" style="margin:4px 0 6px">${d.desc?`<button class="lnk" data-act="descauto">${T.descAuto}</button>`:T.descHint}</div>`;
+  {const x=(d.txt||[]).map((w,j)=>['t'+j,'«'+esc(w)+'»']);if(d.mk&&!busy(d))x.push(['m',T.mkSmall+' · '+esc(cname(d.mk.c).toLowerCase())]);
+   if(d.lb==='busy')h+=`<div class="small" style="margin:0 0 6px">${T.lbBusy}</div>`;
+   if(x.length)h+=`<div class="lbl">${T.lbSeen}</div><div class="sel">`+x.map(([k,w])=>`<span class="selc">${w}<button class="lnk" data-act="dropread" data-v="${k}" aria-label="${T.lbDrop}">✕</button></span>`).join('')+`</div>`}
   // 1. what it is
   h+=`<div class="lbl">${T.pickCat}</div>`;
   if(d.cat&&!d.openCat)h+=`<div class="chips">${chip(true,'opencat','',`${EMOJI[d.cat]} ${T.cats[d.cat]}`)}${chip(false,'opencat','',T.change)}</div>`;
@@ -2208,8 +2252,9 @@ function draftHtml(){
   // 4. optional details open on demand
   h+=`<div class="lbl">${T.optQ}</div>`;
   {const ob=d.openBrand||d.brand;
-   if(!ob)h+=`<div class="chips">${chip(false,'openbrand','',T.addBrand)}</div>`;
-   else h+=`<div class="lbl">${T.brandQ}</div><input id="brand" class="inp" style="width:100%" maxlength="40" value="${esc(d.brand||'')}" autocomplete="off">`}
+   const shot=S.ml?`<label class="chip">${T.lbShot}<input type="file" accept="image/*" capture="environment" data-lab class="vh"></label>`:'';
+   if(!ob)h+=`<div class="chips">${chip(false,'openbrand','',T.addBrand)}${shot}</div>`;
+   else h+=`<div class="lbl">${T.brandQ+st('brand')}</div><input id="brand" class="inp" style="width:100%" maxlength="40" value="${esc(d.brand||'')}" autocomplete="off">`+(shot?`<div class="chips" style="padding:8px 0 0">${shot}</div>`:'')}
   if(d.id)h+=`<div class="row"><label class="btn sec">${d.img?T.changePhoto:T.addPhoto}<input type="file" accept="image/*" data-in2 hidden></label></div>`;
   const more=!d.id&&qTotal<=1?`<button class="btn sec" data-act="savemore" ${d.color&&d.cat?'':'disabled'}>${T.saveMore}</button>`:'';
   if(d.id){const n=(d.w||[]).length;
@@ -2235,7 +2280,7 @@ function viewHtml(d){
  return h}
 let sheetKey='',sheetFrom=null;
 function sheet(){
- if(draft)checkOri(draft);
+ if(draft){checkOri(draft);checkMark(draft)}
  const el=$('#sheet'),app=$('#app'),open=!!(draft||panel);
  app.inert=open;overlay();
  if(!open){
@@ -2297,6 +2342,8 @@ async function doSave(a){
   {const b=String(d.brand||'').replace(/[<>"&]/g,'').trim().slice(0,40);if(b)it.brand=b}
   if(Array.isArray(d.w)&&d.w.length)it.w=d.w;
   if(subOk(it.cat,d.sub))it.sub=d.sub;
+  if(busy(it))d.mk=null; // the emblem is looked for on plain pieces only
+  Object.assign(it,putRead(d));
   {const x=cleanDesc(d.desc);if(x&&x!==autoDesc(it))it.desc=x}
   if(d.clo==='me'||cloById(d.clo))it.clo=d.clo;
   if(Array.isArray(d.ok)&&d.ok.length)it.ok=d.ok;
@@ -2307,7 +2354,7 @@ async function doSave(a){
    if(it.em)learnItem(dq8(Array.from(b64i8(it.em))),it);
    if(isNew&&Array.isArray(d.guess)&&d.cat&&!d.counted){LEARN.st.n++;if(d.guess[0].cat===d.cat)LEARN.st.ok++;d.counted=true;saveLearn()}
   }catch(_){}
-  hcache.delete(it.id);
+  hcache.delete(it.id);if(d.lb==='busy')d.sid=it.id;
   await dbPut(it);await reload();S.outfits=null;
   if(a==='savemore'&&isNew)draft=newDraft();
   else if(isNew&&queue.length)advance();
@@ -2449,6 +2496,7 @@ document.addEventListener('click',async e=>{
   if(!busy(d)&&!d.id){d.lab=r.lab;d.det=r.id;d.auto=S.pal?r.id:suggestColor(r.lab).auto}
   setCol(d,r.id,true);sheet()}
  else if(a==='alltypes'){draft.allT=true;sheet()}
+ else if(a==='dropread'){const d=draft;d.noRead=1;if(v==='m')d.mk=null;else d.txt=(d.txt||[]).filter((_,j)=>'t'+j!==v);sheet()}
  else if(a==='descauto'){delete draft.desc;sheet()}
  else if(a==='opencat'){draft.openCat=!draft.openCat;sheet()}
  else if(a==='cat'){draft.cat=v;draft.openCat=false;if(!subOk(v,draft.sub)){draft.sub=null;if(draft.fo)delete draft.fo.sub}autoFill(draft);sheet()}
@@ -2509,7 +2557,7 @@ document.addEventListener('input',e=>{
  else if(t.id==='ceq'&&S.ce)S.ce.q=t.value;
  else if(t.id==='price'&&draft){const v=parseFloat(String(t.value).replace(',','.'));draft.price=Number.isFinite(v)&&v>0&&v<=1e6?Math.round(v*100)/100:undefined}
  else if(t.id==='desc'&&draft)draft.desc=cleanDesc(t.value)===autoDesc(draft)?'':String(t.value).slice(0,DESC_MAX);
- else if(t.id==='brand'&&draft)draft.brand=String(t.value).slice(0,40);
+ else if(t.id==='brand'&&draft){draft.brand=String(t.value).slice(0,40);if(draft.autoF)delete draft.autoF.brand}
  else if(t.id==='cs'){S.cq=t.value;const g=$('#gridwrap');if(g)g.innerHTML=gridHtml()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(isOver()){e.preventDefault();closeTop()}}
  else if(e.key==='Enter'&&e.target&&e.target.id==='q'){e.preventDefault();doSearch()}
@@ -2532,9 +2580,12 @@ document.addEventListener('change',async e=>{
   d.busy=true;sheet();
   try{const p=await prepFile(f);if(draft!==d)return;
    d.img=p.img;d.h=p.h;d.cut=false;d.orig=null;d.ori=0;d.ok=(d.ok||[]).filter(x=>x!=='ori');d.newImg=true;d.emb=null;
+   readLabel(d,f);
    if(S.ml)embedImg(d.img).then(e=>{d.emb=Array.from(e)},()=>{})}
   catch(_){toast(T.imgErr)}
   d.busy=false;if(draft===d)sheet();
+ }else if(t.matches&&t.matches('[data-lab]')&&t.files&&t.files[0]){
+  const d=draft,f=t.files[0];t.value='';if(d){readLabel(d,f,true);sheet()}
  }else if(t.matches&&t.matches('[data-imp]')&&t.files&&t.files[0]){
   const f=t.files[0];t.value='';S.menu=false;await importData(f);render();
  }else if(t.matches&&t.matches('[data-pd]')){S.planD=t.value}
