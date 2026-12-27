@@ -164,27 +164,34 @@ function poolFor(trip,ids){
  return S.items.filter(i=>(ids?ids.includes(i.id):(cloOf(i)===src||cloOf(i)==='me'||(trip.moved&&own(trip.moved,i.id))))&&!(male&&MALE_HIDE.includes(i.cat))&&occOf(i).some(x=>occs.includes(x)))}
 function wears(i){return Array.isArray(i.w)?i.w.length:0}
 /* Day by day: the pieces already in the suitcase are preferred (so it stays small), a top is not repeated while another is free,
-   and the same combination never comes twice. Returns {days, ids, missing}. */
-function plan(trip,ids,only){
+   and the same combination never comes twice. With `only` one day is planned again: it gets a different outfit,
+   or, with `keep`, it holds on to the pieces it still has and just fills what is missing. Returns {days, missing}. */
+const BODY=['top','bottom','dress','jumpsuit'],comboKey=l=>l.filter(i=>BODY.includes(i.cat)).map(i=>i.id).sort().join();
+function plan(trip,ids,only,keep){
  const pool=poolFor(trip,ids),days=only?{...trip.days}:{},used=new Map(),combos=new Set(),missing=new Set();
  const dates=rangeD(trip.a,trip.b);
  const pack=new Set(only?Object.entries(trip.days).filter(([d])=>d!==only).flatMap(([,v])=>v):[]);
- if(only)for(const id of trip.days[only]||[])used.set(id,0);
+ const mine=new Set(only?trip.days[only]||[]:[]),piecesOf=v=>v.map(id=>S.items.find(i=>i.id===id)).filter(Boolean),old=only&&!keep?comboKey(piecesOf([...mine])):'';
+ if(only)for(const [d,v] of Object.entries(trip.days)){
+  if(d===only&&keep)continue;
+  for(const id of v)used.set(id,(used.get(id)||0)+1);
+  if(d!==only)combos.add(comboKey(piecesOf(v)))}
  let prev=[];
  for(const d of dates){
   if(only&&d!==only){prev=trip.days[d]||[];continue}
   const w=trip.wx&&trip.wx[d]||null,ss=daySeasons(w,d),ok=i=>seasonOk(i,ss),by=c=>pool.filter(i=>ok(i)&&(Array.isArray(c)?c.includes(i.cat):i.cat===c));
-  const bonus=i=>(pack.has(i.id)?.8:0)+(used.get(i.id)||0)*-.9+(prev.includes(i.id)?-1.5:0)+Math.min(wears(i),5)*.1+Math.random()*.4;
+  const bonus=i=>(pack.has(i.id)?.8:0)+(used.get(i.id)||0)*-.9+(prev.includes(i.id)?-1.5:0)+(keep&&mine.has(i.id)?1000:0)+Math.min(wears(i),5)*.1+Math.random()*.4;
+  const again=i=>i.cat==='bottom'?0:(used.get(i.id)||0)*-100;
   let best=null,bs=-1e9;
   const tops=by('top'),bots=by('bottom'),ones=by(['dress','jumpsuit']);
-  const consider=(l)=>{const key=l.map(i=>i.id).sort().join();if(combos.has(key))return;const s=fit(l)+l.reduce((n,i)=>n+bonus(i),0);if(s>bs){bs=s;best=l}};
+  const consider=(l)=>{const key=comboKey(l);if(combos.has(key))return;const s=fit(l)+l.reduce((n,i)=>n+bonus(i)+again(i),0)-(key===old?1000:0);if(s>bs){bs=s;best=l}};
   for(const o of ones)consider([o]);
   for(const t of tops)for(const b of bots)consider([t,b]);
   if(!best){missing.add(T.cats.top);continue}
   const out=[...best];
   const pick=(cat,need)=>{if(!need)return;const c=by(cat);if(!c.length){missing.add(T.cats[cat]);return}let b=null,s0=-1e9;for(const i of c){const s=fit([...out,i])+bonus(i);if(s>s0){s0=s;b=i}}if(b)out.push(b)};
   pick('shoes',true);pick('outer',needOuter(w)||(!w&&ss.includes('winter')));
-  days[d]=out.map(i=>i.id);combos.add(best.map(i=>i.id).sort().join());
+  days[d]=out.map(i=>i.id);combos.add(comboKey(best));
   for(const id of days[d]){used.set(id,(used.get(id)||0)+1);pack.add(id)}
   prev=days[d]}
  return {days,missing:[...missing]}}
@@ -299,9 +306,9 @@ document.addEventListener('click',async e=>{
  else if(a==='open'){S.id=v;S.view='trip';S.tab='bag'}
  else if(a==='tab'){S.tab=v}
  else if(a==='chk'){t.chk=t.chk||{};t.chk[v]=!t.chk[v];saveTrips()}
- else if(a==='out'){t.ids=t.ids.filter(x=>x!==v);for(const d in t.days)t.days[d]=t.days[d].filter(x=>x!==v);
-  const p=plan(t,t.ids);const gaps=Object.keys(t.days).filter(d=>!t.days[d].length);
-  for(const d of gaps)if(p.days[d])t.days[d]=p.days[d];saveTrips()}
+ else if(a==='out'){const gaps=Object.keys(t.days).filter(d=>t.days[d].includes(v));
+  t.ids=t.ids.filter(x=>x!==v);for(const d of gaps)t.days[d]=t.days[d].filter(x=>x!==v);
+  for(const d of gaps)t.days=plan(t,t.ids,d,true).days;saveTrips()}
  else if(a==='addp'){S.sheet={k:'add'}}
  else if(a==='addone'){if(!t.ids.includes(v))t.ids.push(v);saveTrips()}
  else if(a==='regen'){build(t);t.chk={};saveTrips()}

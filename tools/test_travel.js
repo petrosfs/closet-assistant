@@ -50,18 +50,22 @@ const CL = [{ id: 'c1', name: 'Αθήνα' }, { id: 'c2', name: 'Εξοχικό'
   ok(Object.values(t.days).every(d => d.some(id => byId[id].cat === 'outer')), 'cold: every day has a coat or jacket');
   ok(Object.values(t.days).every(d => d.some(id => byId[id].cat === 'shoes')), 'shoes every day');
   const key = d => d.slice().sort().join(); ok(new Set(Object.values(t.days).map(key)).size === 4, 'no outfit repeats');
-  ok(new Set(Object.values(t.days).map(d => d.find(id => byId[id].cat === 'top'))).size >= 3, 'tops rotate');
+  ok(new Set(Object.values(t.days).map(d => d.find(id => byId[id].cat === 'top'))).size === 4, 'no top repeats while another is free');
   ok(t.ids.length < ITEMS.length - 1, 'the suitcase is smaller than the closet', t.ids.length);
   ok(/2–9°|2-9°/.test(await p.innerText('.wx')) || /2–9/.test(await p.innerText('.wx')), 'forecast strip shows the temperatures');
   await act('tab', 'days'); ok(await p.locator('.card .strip').count() === 4, 'days tab: 4 cards'); 
   const before = key((await trips())[0].days[plus(3)]);
   await p.locator(`[data-act=regenday][data-v="${plus(3)}"]`).click(); await p.waitForTimeout(100);
   const after = (await trips())[0].days[plus(3)]; ok(after.length >= 3, 'changing a day keeps a full outfit');
+  const body = d => key(d.filter(id => ['top', 'bottom'].includes(byId[id].cat))), dayList = async () => Object.values((await trips())[0].days);
+  ok(key(after) !== before && new Set((await dayList()).map(body)).size === 4, 'a changed day differs from before and from the other days');
   await act('tab', 'bag');
   // taking a piece out
-  const gone = t.ids.find(id => byId[id].cat === 'top'); await act('out', gone); t = (await trips())[0];
+  t = (await trips())[0]; const was = t.days, gone = t.days[plus(3)].find(id => byId[id].cat === 'top'); await act('out', gone); t = (await trips())[0];
   ok(!t.ids.includes(gone) && Object.values(t.days).every(d => !d.includes(gone)), 'a removed piece leaves the list and the days');
   ok(Object.values(t.days).every(d => d.length >= 3), 'days refilled without it');
+  ok(Object.values(t.days).every(d => ['top', 'bottom', 'shoes', 'outer'].every(c => d.filter(id => byId[id].cat === c).length === 1)), 'every day still has a top, bottom, shoes and coat', t.days);
+  ok(Object.keys(was).every(d => was[d].includes(gone) || key(was[d]) === key(t.days[d])), 'days without the removed piece stay as they were');
   await act('addp'); const n = await p.locator('.sheet .grid button').count(); ok(n > 0, 'add-piece sheet lists other pieces'); await p.locator('.sheet .grid button').first().click(); await act('sclose');
   ok((await trips())[0].ids.length === t.ids.length + 1, 'added piece joins the suitcase');
   // other things
