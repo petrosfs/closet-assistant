@@ -61,14 +61,14 @@ const LANG=ls.get('lang')==='en'?'en':'el';
 const I18N={el:{
  title:'Ταξίδι',back:'← Closet',none:'Δεν έχεις ταξίδια ακόμα.',add:'+ Νέο ταξίδι',newT:'Νέο ταξίδι',dest:'Προορισμός',destPh:'Πόλη',search:'Αναζήτηση',noRes:'Δεν βρέθηκε η πόλη.',
  from:'Από ποια ντουλάπα',a:'Αναχώρηση',b:'Επιστροφή',occ:'Τι θα κάνεις',go:'Ετοίμασε τη βαλίτσα',dates:'Βάλε προορισμό και ημερομηνίες (η επιστροφή μετά την αναχώρηση, έως 21 ημέρες).',
- wx:'Καιρός',wxNone:'Δεν υπάρχει ακόμα πρόγνωση για αυτές τις μέρες (διαθέσιμη περίπου 16 ημέρες νωρίτερα). Η βαλίτσα φτιάχνεται με μέτριο καιρό.',wxFail:'Δεν φορτώθηκε η πρόγνωση. Η βαλίτσα φτιάχνεται με μέτριο καιρό.',
+ wx:'Καιρός',wxNone:'Δεν υπάρχει ακόμα πρόγνωση για αυτές τις μέρες (διαθέσιμη περίπου 16 ημέρες νωρίτερα). Η βαλίτσα φτιάχνεται με μέτριο καιρό. Άνοιξε ξανά το ταξίδι πιο κοντά στην αναχώρηση και θα ζητηθεί μόνη της.',wxNew:'Η πρόγνωση άλλαξε από τότε που φτιάχτηκε η βαλίτσα.',wxNewS:'Αν την προσαρμόσεις, φτιάχνεται από την αρχή και χάνονται όσα άλλαξες ή τσέκαρες.',wxNewB:'Προσάρμοσε',wxNewNo:'Άσ’ την έτσι',full:'Δεν αποθηκεύτηκε: ο χώρος της συσκευής γέμισε. Ελευθέρωσε χώρο και δοκίμασε ξανά.',wxFail:'Δεν φορτώθηκε η πρόγνωση. Η βαλίτσα φτιάχνεται με μέτριο καιρό.',
  tabBag:'Βαλίτσα',tabDays:'Ημέρες',tabMore:'Λοιπά',rain:'βροχή',pieces:'κομμάτια',nights:n=>n+(n===1?' νύχτα':' νύχτες'),
  remove:'Βγάλε από τη βαλίτσα',addPiece:'+ Προσθήκη κομματιού',noMore:'Δεν υπάρχουν άλλα κομμάτια.',regen:'Ξανά από την αρχή',regenDay:'Άλλαγή',
  missing:(c,h,n)=>`${c}: έχεις ${h}, χρειάζονται ${n}`,none2:'Δεν βρέθηκε κανένα κομμάτι που να ταιριάζει.',
- mark:'Βάλ’ τα στο «Μαζί μου»',marked:'Τα κομμάτια είναι στο «Μαζί μου». Μόλις τελειώσει το ταξίδι θα σου θυμίσω να τα γυρίσεις.',markHint:'Έτσι στην κύρια εφαρμογή δεν θα προτείνονται όσο λείπεις.',
+ mark:'Βάλ’ τα στο «Μαζί μου»',marked:'Τα κομμάτια είναι στο «Μαζί μου». Μόλις τελειώσει το ταξίδι θα σου θυμίσω να τα γυρίσεις.',markHint:'Έτσι στην κύρια εφαρμογή δεν θα προτείνονται όσο λείπεις.',markHint2:n=>`Έτσι δεν θα προτείνονται στη ντουλάπα «${n}» όσο λείπεις. Σε άλλη ντουλάπα προτείνονται, γιατί τα έχεις μαζί σου.`,
  ret:'Γύρνα τα στη ντουλάπα',retDone:'Τα κομμάτια γύρισαν στη ντουλάπα τους.',ended:'Το ταξίδι τελείωσε.',retAsk:'Να γυρίσουν τα κομμάτια στη ντουλάπα τους;',
  extras:'Λοιπά πράγματα',extraAdd:'Πρόσθεσε κάτι',extraAddB:'Προσθήκη',extraNote:'Η λίστα είναι δική σου: πρόσθεσε ή βγάλε ό,τι θες.',
- del:'Διαγραφή ταξιδιού',delAsk:'Να διαγραφεί το ταξίδι; Τα ρούχα σου δεν αλλάζουν.',cancel:'Άκυρο',yes:'Ναι',close:'Κλείσιμο',
+ del:'Διαγραφή ταξιδιού',delAsk:'Να διαγραφεί το ταξίδι; Τα ρούχα σου δεν αλλάζουν.',delAsk2:'Να διαγραφεί το ταξίδι; Τα κομμάτια του γυρίζουν από το «Μαζί μου» στη ντουλάπα τους.',cancel:'Άκυρο',yes:'Ναι',close:'Κλείσιμο',
  cats:{top:'Μπλούζες',bottom:'Κάτω',dress:'Φορέματα και ολόσωμα',outer:'Πανωφόρια',shoes:'Παπούτσια',swim:'Μαγιό',acc:'Αξεσουάρ'},
  occs:{casual:'Καθημερινά',home:'Σπίτι',smart:'Έξοδος',night:'Βράδυ',formal:'Επίσημο',sport:'Αθλητικά',outdoor:'Εξοχή',beach:'Παραλία'},
  ex:['Ταυτότητα / διαβατήριο','Εισιτήρια και κρατήσεις','Πορτοφόλι και κάρτες','Φορτιστές','Powerbank','Είδη υγιεινής','Φάρμακα'],
@@ -76,14 +76,14 @@ const I18N={el:{
 en:{
  title:'Trip',back:'← Closet',none:'No trips yet.',add:'+ New trip',newT:'New trip',dest:'Destination',destPh:'City',search:'Search',noRes:'City not found.',
  from:'From which closet',a:'Departure',b:'Return',occ:'What you will do',go:'Prepare the suitcase',dates:'Enter a destination and dates (return after departure, up to 21 days).',
- wx:'Weather',wxNone:'No forecast yet for these days (available about 16 days ahead). The suitcase is planned for mild weather.',wxFail:'The forecast did not load. The suitcase is planned for mild weather.',
+ wx:'Weather',wxNone:'No forecast yet for these days (available about 16 days ahead). The suitcase is planned for mild weather. Open the trip again closer to departure and the forecast is requested by itself.',wxNew:'The forecast has changed since the suitcase was prepared.',wxNewS:'Adapting it starts again: your changes and ticks are lost.',wxNewB:'Adapt it',wxNewNo:'Leave it',full:'Not saved: the device is out of space. Free some space and try again.',wxFail:'The forecast did not load. The suitcase is planned for mild weather.',
  tabBag:'Suitcase',tabDays:'Days',tabMore:'Other',rain:'rain',pieces:'pieces',nights:n=>n+(n===1?' night':' nights'),
  remove:'Take out of the suitcase',addPiece:'+ Add a piece',noMore:'No more pieces.',regen:'Start again',regenDay:'Change',
  missing:(c,h,n)=>`${c}: you have ${h}, ${n} needed`,none2:'No matching piece found.',
- mark:'Put them in “With me”',marked:'The pieces are in “With me”. When the trip is over I will remind you to put them back.',markHint:'So the main app will not suggest them while you are away.',
+ mark:'Put them in “With me”',marked:'The pieces are in “With me”. When the trip is over I will remind you to put them back.',markHint:'So the main app will not suggest them while you are away.',markHint2:n=>`So they are not suggested in the closet “${n}” while you are away. In another closet they are, because you have them with you.`,
  ret:'Put them back',retDone:'The pieces are back in their closet.',ended:'The trip is over.',retAsk:'Put the pieces back in their closet?',
  extras:'Other things',extraAdd:'Add something',extraAddB:'Add',extraNote:'The list is yours: add or remove anything.',
- del:'Delete trip',delAsk:'Delete this trip? Your clothes are not changed.',cancel:'Cancel',yes:'Yes',close:'Close',
+ del:'Delete trip',delAsk:'Delete this trip? Your clothes are not changed.',delAsk2:'Delete this trip? Its pieces go from “With me” back to their closet.',cancel:'Cancel',yes:'Yes',close:'Close',
  cats:{top:'Tops',bottom:'Bottoms',dress:'Dresses and jumpsuits',outer:'Outerwear',shoes:'Shoes',swim:'Swimwear',acc:'Accessories'},
  occs:{casual:'Everyday',home:'Home',smart:'Going out',night:'Evening',formal:'Formal',sport:'Sport',outdoor:'Outdoors',beach:'Beach'},
  ex:['ID / passport','Tickets and bookings','Wallet and cards','Chargers','Power bank','Toiletries','Medicines'],
@@ -97,7 +97,7 @@ document.documentElement.lang=LANG;
 let db=null;
 function openDB(){return new Promise(res=>{try{const r=indexedDB.open('closet',1);r.onupgradeneeded=()=>r.result.createObjectStore('items',{keyPath:'id'});r.onsuccess=()=>{db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})}
 const dbAll=()=>new Promise(res=>{try{const q=db.transaction('items').objectStore('items').getAll();q.onsuccess=()=>res((q.result||[]).filter(i=>!i.del));q.onerror=()=>res([])}catch(e){res([])}});
-const dbPut=i=>new Promise(res=>{try{const t=db.transaction('items','readwrite');t.objectStore('items').put(i);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}});
+const dbPut=i=>new Promise(res=>{try{const t=db.transaction('items','readwrite');t.objectStore('items').put(i);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>res(false)}catch(e){res(false)}});
 let CLO=(()=>{let a=[];try{a=JSON.parse(ls.get('closets'))}catch(e){}a=Array.isArray(a)?a.filter(c=>c&&typeof c.id==='string'):[];
  if(a.length)return a;let l=null;try{l=JSON.parse(ls.get('loc'))}catch(e){}return [{id:'c1',name:'',loc:l}]})();
 const cloById=id=>CLO.find(c=>c.id===id);
@@ -124,12 +124,26 @@ async function geo(q){
  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language='+LANG+'&name='+encodeURIComponent(q));
  const j=await r.json();return (j.results||[]).map(g=>({name:[g.name,g.admin1,g.country].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '),lat:g.latitude,lon:g.longitude}))}
 async function forecast(l){
- const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat}&longitude=${l.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16`);
- const j=await r.json(),d=j.daily||{},o={};
- (d.time||[]).forEach((t,i)=>{o[t]={tmax:Math.round(d.temperature_2m_max[i]),tmin:Math.round(d.temperature_2m_min[i]),rain:Math.round(d.precipitation_probability_max[i]||0)}});
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat}&longitude=${l.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16`,typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(10000)}:{});
+ if(!r.ok)throw new Error('wx');
+ const j=await r.json(),d=j.daily,o={},num=v=>typeof v==='number'&&Number.isFinite(v);if(!d)throw new Error('wx');
+ // the last day may come without values: no forecast, not 0 °C
+ (d.time||[]).forEach((t,i)=>{if(num(d.temperature_2m_max[i])&&num(d.temperature_2m_min[i]))o[t]={tmax:Math.round(d.temperature_2m_max[i]),tmin:Math.round(d.temperature_2m_min[i]),rain:Math.round((d.precipitation_probability_max||[])[i]||0)}});
  return o}
 const cond=w=>!w?'mild':w.tmax>=25?'warm':w.tmax<15?'cold':'mild';
 const needOuter=w=>w&&(w.tmin<12||w.tmax<19||w.rain>=60);
+/* Asks for the forecast of the trip's days again. Days that already passed keep what they had. When a day turns out different from what the suitcase
+   was prepared for (first forecast, or another kind of weather), t.wxNew offers to adapt it; the suitcase never changes by itself. */
+const wxKind=w=>w?cond(w)+(needOuter(w)?'+':''):'';
+const wxBusy=new Set();
+async function loadTripWx(t){
+ if(wxBusy.has(t.id))return false;wxBusy.add(t.id);
+ try{const all=await forecast(t.dest),old=t.wx||{},n={...old};let diff=false;
+  for(const d of rangeD(t.a,t.b))if(all[d]){n[d]=all[d];if(wxKind(old[d])!==wxKind(all[d]))diff=true}
+  t.wx=n;t.wxT=Date.now();t.wxState=Object.keys(n).length?'':'none';if(diff)t.wxNew=true;return true}
+ catch(_){if(!Object.keys(t.wx||{}).length)t.wxState='fail';return false}
+ finally{wxBusy.delete(t.id)}}
+async function freshWx(t){if(!t||ended(t)||Date.now()-(t.wxT||0)<3*36e5)return;await loadTripWx(t);if(!tripOf(t.id))return;saveTrips();if(S.view==='trip'&&S.id===t.id)render()}
 function daySeasons(w,date){
  if(w){const t=w.tmax;return t>=26?['summer']:t>=20?['spring','summer','autumn']:t>=14?['spring','autumn']:t>=8?['autumn','winter']:['winter']}
  const m=toD(date).getMonth(),order=['winter','spring','summer','autumn'],k=Math.floor(((m+1)%12)/3),pos=(m+1)%3,out=[order[k]];
@@ -163,13 +177,17 @@ const fit=l=>cs(l)+patScore(l);
 function poolFor(trip,ids){
  const male=S.gender==='male',src=trip.from,occs=trip.occs;
  return S.items.filter(i=>(ids?ids.includes(i.id):(cloOf(i)===src||cloOf(i)==='me'||(trip.moved&&own(trip.moved,i.id))))&&!(male&&MALE_HIDE.includes(i.cat))&&occOf(i).some(x=>occs.includes(x)))}
+// the same table as OCC_NEAR in index.html
+const OCC_NEAR={home:['casual'],outdoor:['casual','sport'],beach:['casual'],night:['formal','smart'],formal:['night'],sport:['outdoor'],smart:[],casual:[]};
 function wears(i){return Array.isArray(i.w)?i.w.length:0}
 /* Day by day: the pieces already in the suitcase are preferred (so it stays small), a top is not repeated while another is free,
    and the same combination never comes twice. With `only` one day is planned again: it gets a different outfit,
-   or, with `keep`, it holds on to the pieces it still has and just fills what is missing. Returns {days, missing}. */
+   or, with `keep`, it holds on to the pieces it still has and just fills what is missing. Returns {days, docc, missing}.
+   Every day has one occasion (docc), and all its clothes and shoes suit it. The trip's occasions take turns, everyday twice as often as the others;
+   an occasion whose tops are used up gives its day to one that still has a free top. */
 const BODY=['top','bottom','dress','jumpsuit'],comboKey=l=>l.filter(i=>BODY.includes(i.cat)).map(i=>i.id).sort().join();
 function plan(trip,ids,only,keep){
- const pool=poolFor(trip,ids),days=only?{...trip.days}:{},used=new Map(),combos=new Set(),missing=new Set();
+ const pool=poolFor(trip,ids),days=only?{...trip.days}:{},docc=only?{...(trip.docc||{})}:{},used=new Map(),combos=new Set(),missing=new Set();
  const dates=rangeD(trip.a,trip.b);
  const pack=new Set(only?Object.entries(trip.days).filter(([d])=>d!==only).flatMap(([,v])=>v):[]);
  const mine=new Set(only?trip.days[only]||[]:[]),piecesOf=v=>v.map(id=>S.items.find(i=>i.id===id)).filter(Boolean),old=only&&!keep?comboKey(piecesOf([...mine])):'';
@@ -183,19 +201,35 @@ function plan(trip,ids,only,keep){
   const w=trip.wx&&trip.wx[d]||null,ss=daySeasons(w,d),ok=i=>seasonOk(i,ss),ts=typeof Warm==='undefined'?null:Warm.temps(w,ss),off=(i,under)=>ts?Warm.off(i,ts,under):0,cover=needOuter(w)||(!w&&ss.includes('winter')),by=c=>pool.filter(i=>ok(i)&&(Array.isArray(c)?c.includes(i.cat):i.cat===c));
   const bonus=i=>(pack.has(i.id)?.8:0)+(used.get(i.id)||0)*-.9+(prev.includes(i.id)?-1.5:0)+(keep&&mine.has(i.id)?1000:0)-off(i,cover&&['top','dress','jumpsuit'].includes(i.cat))+Math.min(wears(i),5)*.1+Math.random()*.4;
   const again=i=>i.cat==='bottom'?0:(used.get(i.id)||0)*-100;
-  let best=null,bs=-1e9;
-  const tops=by('top'),bots=by('bottom'),ones=by(['dress','jumpsuit']);
-  const consider=(l)=>{const key=comboKey(l);if(combos.has(key))return;const s=fit(l)+l.reduce((n,i)=>n+bonus(i)+again(i),0)-(key===old?1000:0);if(s>bs){bs=s;best=l}};
-  for(const o of ones)consider([o]);
-  for(const t of tops)for(const b of bots)consider([t,b]);
+  let best=null,bs=-1e9,near=false,rep=false,occ='';
+  const suits=(i,o)=>{const x=occOf(i);return x.includes(o)||near&&(OCC_NEAR[o]||[]).some(k=>x.includes(k))};
+  const consider=(l)=>{const key=comboKey(l);if(!rep&&combos.has(key))return;const s=fit(l)+l.reduce((n,i)=>n+bonus(i)+again(i),0)-(key===old?1000:0);if(s>bs){bs=s;best=l}};
+  const look=o=>{best=null;bs=-1e9;const at=c=>by(c).filter(i=>suits(i,o)),bots=at('bottom');
+   for(const x of at(['dress','jumpsuit']))consider([x]);
+   for(const t of at('top'))for(const b of bots)consider([t,b])};
+  // whose turn it is; a day that is planned again keeps its occasion if it can
+  const turns={};for(const [k,o] of Object.entries(docc))if(k!==d)turns[o]=(turns[o]||0)+(o==='casual'?.5:1);
+  const had=only?piecesOf(trip.days[only]||[]):[],want=only?docc[only]||trip.occs.find(o=>had.length&&had.every(i=>occOf(i).includes(o))):'';
+  const order=[...trip.occs].sort((a,b)=>(b===want)-(a===want)||(turns[a]||0)-(turns[b]||0));
+  let last=null; // the outfit the day already has, if there is really no other
+  // only when nothing suits: similar occasions, and with several occasions a combination that was already worn
+  for(const [n,r] of [[false,false],[true,false],...(order.length>1?[[false,true],[true,true]]:[])]){
+   near=n;rep=r;let win=null;
+   for(const o of order){look(o);if(!best)continue;
+    if(bs>-50&&!keep){win={best,bs,o};break} // the first one in turn that repeats no top
+    if(!win||bs>win.bs)win={best,bs,o}}
+   if(win&&win.bs<-500){last=last||win;win=null}
+   if(win){last=win;break}}
+  best=last&&last.best;if(last)occ=last.o;
   if(!best){missing.add(T.cats.top);continue}
   const out=[...best];
-  const pick=(cat,need)=>{if(!need)return;const c=by(cat);if(!c.length){missing.add(T.cats[cat]);return}let b=null,s0=-1e9;for(const i of c){const s=fit([...out,i])+bonus(i);if(s>s0){s0=s;b=i}}if(b)out.push(b)};
+  const pick=(cat,need)=>{if(!need)return;const all=by(cat);near=false;let c=all.filter(i=>suits(i,occ));if(!c.length){near=true;c=all.filter(i=>suits(i,occ))}if(!c.length&&cat==='outer')c=all;if(!c.length){missing.add(T.cats[cat]);return}let b=null,s0=-1e9;for(const i of c){const s=fit([...out,i])+bonus(i);if(s>s0){s0=s;b=i}}if(b)out.push(b)};
   pick('shoes',true);pick('outer',cover);
-  days[d]=out.map(i=>i.id);combos.add(comboKey(best));
+  days[d]=out.map(i=>i.id);docc[d]=occ;combos.add(comboKey(best));
   for(const id of days[d]){used.set(id,(used.get(id)||0)+1);pack.add(id)}
   prev=days[d]}
- return {days,missing:[...missing]}}
+ return {days,docc,missing:[...missing]}}
+function dayPlan(t,ids,d,keep){const p=plan(t,ids,d,keep);t.days=p.days;t.docc=p.docc}
 function accessories(trip,ids){
  const pool=poolFor(trip,ids),ws=Object.values(trip.wx||{}),c=cond(ws.length?{tmax:Math.max(...ws.map(x=>x.tmax))}:null);
  const rainy=ws.some(x=>x.rain>=60),cold=ws.length&&Math.min(...ws.map(x=>x.tmax))<15,warm=ws.some(x=>x.tmax>=25);
@@ -209,7 +243,7 @@ function build(trip){
  const p=plan(trip);trip.days=p.days;
  const set=new Set(Object.values(p.days).flat());
  for(const id of accessories(trip))set.add(id);
- trip.ids=[...set];trip.missing=p.missing}
+ trip.ids=[...set];trip.missing=p.missing;trip.docc=p.docc;delete trip.wxNew}
 
 /* ---------- views ---------- */
 const itemById=id=>S.items.find(i=>i.id===id);
@@ -240,12 +274,13 @@ function formView(){
  h+=`<div class="pad">${okF?'':`<div class="small" style="margin-bottom:8px">${T.dates}</div>`}<button class="btn" style="width:100%" data-act="create" ${okF&&!f.busy?'':'disabled'}>${f.busy?T.busy:T.go}</button></div>`;return h}
 function wxStrip(t){
  const ds=rangeD(t.a,t.b);
- return `<div class="wx">${ds.map(d=>{const w=t.wx&&t.wx[d];return `<div><b>${fmt(d)}</b><br>${w?`${w.tmin}–${w.tmax}°<br>💧${w.rain}%`:'—'}</div>`}).join('')}</div>`+(t.wxState?`<div class="pad small">${t.wxState==='fail'?T.wxFail:T.wxNone}</div>`:'')}
+ return `<div class="wx">${ds.map(d=>{const w=t.wx&&t.wx[d];return `<div><b>${fmt(d)}</b><br>${w?`${w.tmin}–${w.tmax}°<br>💧${w.rain}%`:'—'}</div>`}).join('')}</div>`+(t.wxState?`<div class="pad small">${t.wxState==='fail'?T.wxFail:T.wxNone}</div>`:'')+(t.wxNew&&!ended(t)?`<div class="card"><b>${T.wxNew}</b><div class="small">${T.wxNewS}</div><div class="row"><button class="btn" data-act="regen" ${S.regen?'disabled':''}>${S.regen?T.busy:T.wxNewB}</button><button class="btn sec" data-act="wxkeep">${T.wxNewNo}</button></div></div>`:'')}
 function tripView(t){
  const items=t.ids.map(itemById).filter(Boolean);
  let h=`<header><button class="back" data-act="list">←</button><h1>${esc(t.name)}</h1></header>`;
  h+=`<div class="pad small">${fmt(t.a)} – ${fmt(t.b)} · ${T.nights(diffD(t.a,t.b))} · 📍 ${esc(t.dest.name)}</div>`;
  if(ended(t)&&t.moved&&!t.back)h+=`<div class="card warn"><b>${T.ended}</b> ${T.retAsk}<div class="row"><button class="btn" data-act="giveback">${T.ret}</button></div></div>`;
+ if(S.note)h+=`<div class="card warn" role="alert">${S.note}</div>`;
  h+=wxStrip(t);
  h+=`<div class="chips">${[['bag',T.tabBag],['days',T.tabDays],['more',T.tabMore]].map(([k,l])=>`<button class="chip ${S.tab===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</div>`;
  if(S.tab==='bag'){
@@ -253,9 +288,9 @@ function tripView(t){
   for(const g of ['top','bottom','dress','outer','shoes','swim','acc']){
    const gi=items.filter(i=>grp(i.cat)===g);if(!gi.length)continue;
    h+=`<div class="lbl">${T.cats[g]} · ${gi.length}</div><div class="card">${gi.map(i=>`<div class="pk ${t.chk&&t.chk[i.id]?'done':''}"><button class="pk" style="flex:1;padding:0" data-act="chk" data-v="${esc(i.id)}"><span class="ck">${t.chk&&t.chk[i.id]?'✓':''}</span>${tile(i)}<span class="t">${esc(nm(i))}</span></button><button class="x" aria-label="${T.remove}" data-act="out" data-v="${esc(i.id)}">✕</button></div>`).join('')}</div>`}
-  h+=`<div class="pad"><div class="row"><button class="btn sec" data-act="addp">${T.addPiece}</button><button class="btn sec" data-act="regen">${T.regen}</button></div></div>`;
+  h+=`<div class="pad"><div class="row"><button class="btn sec" data-act="addp">${T.addPiece}</button><button class="btn sec" data-act="regen" ${S.regen?'disabled':''}>${S.regen?T.busy:T.regen}</button></div></div>`;
   if(!ended(t)||!t.back){
-   h+=`<div class="pad">`+(t.moved?`<div class="small">✓ ${T.marked}</div>`:`<button class="btn" style="width:100%" data-act="mark">${T.mark}</button><div class="small" style="margin-top:6px">${T.markHint}</div>`)+`</div>`}
+   h+=`<div class="pad">`+(t.moved?`<div class="small">✓ ${T.marked}</div>`:`<button class="btn" style="width:100%" data-act="mark">${T.mark}</button><div class="small" style="margin-top:6px">${CLO.length>1?T.markHint2(esc(cloName(cloById(t.from)?t.from:CLO[0].id))):T.markHint}</div>`)+`</div>`}
   if(t.back)h+=`<div class="pad small">✓ ${T.retDone}</div>`}
  else if(S.tab==='days'){
   for(const d of rangeD(t.a,t.b)){
@@ -273,7 +308,7 @@ function sheetHtml(){
  let b='';
  if(s.k==='add'){const t=tripOf(S.id),c=poolFor(t).filter(i=>!t.ids.includes(i.id));
   b=c.length?`<div class="grid">${c.map(i=>`<button style="border:0;background:none;padding:0" data-act="addone" data-v="${esc(i.id)}">${tile(i)}</button>`).join('')}</div>`:`<div class="small">${T.noMore}</div>`}
- if(s.k==='del')b=`<p>${T.delAsk}</p><div class="row"><button class="btn sec" data-act="sclose">${T.cancel}</button><button class="btn danger" data-act="delyes">${T.yes}</button></div>`;
+ if(s.k==='del')b=`<p>${out(tripOf(S.id))?T.delAsk2:T.delAsk}</p><div class="row"><button class="btn sec" data-act="sclose">${T.cancel}</button><button class="btn danger" data-act="delyes">${T.yes}</button></div>`;
  return `<div class="sheet-bg" data-act="sclose"><div class="sheet">${b}<div class="row" style="margin-top:12px"><button class="btn sec" data-act="sclose">${T.close}</button></div></div></div>`}
 function render(){
  const keep=document.activeElement&&document.activeElement.id,val=keep?document.activeElement.value:null;
@@ -285,14 +320,34 @@ function render(){
 /* ---------- actions ---------- */
 const newF=()=>({q:'',dest:null,res:null,a:'',b:'',occs:['casual'],from:CLO[0].id,busy:false});
 const uid=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* "With me". t.moved = {piece id: the closet it was in}, only for pieces the trip itself moved. While the trip is out, the pieces of the suitcase and
+   t.moved are kept the same (syncMoved): what is added goes "with me", what is taken out goes back. A piece the person has moved elsewhere since is
+   not touched, and one that another trip on its way also has is handed over to that trip. */
+const out=t=>!!t&&!!t.moved&&!t.back;
+async function takePiece(t,id){
+ const i=itemById(id);if(!i||cloOf(i)==='me')return;
+ const o=i.clo;i.clo='me';
+ if(await dbPut(i))t.moved[id]=o===undefined?null:o;else{if(o===undefined)delete i.clo;else i.clo=o;S.note=T.full}}
+async function backPiece(t,id){
+ const i=itemById(id),o=t.moved[id],next=TRIPS.find(x=>x!==t&&out(x)&&x.ids.includes(id));
+ if(i&&i.clo==='me'){
+  if(next)next.moved[id]=o;
+  else{if(o===null||o===undefined)delete i.clo;else i.clo=cloById(o)?o:cloById(t.from)?t.from:CLO[0].id;
+   if(!await dbPut(i)){i.clo='me';S.note=T.full;return false}}}
+ delete t.moved[id];return true}
+async function syncMoved(t){
+ if(!out(t))return;
+ for(const id of Object.keys(t.moved))if(!t.ids.includes(id))await backPiece(t,id);
+ for(const id of t.ids)await takePiece(t,id)}
 async function moveTrip(t,toMe){
- if(toMe){t.moved={};for(const id of t.ids){const i=itemById(id);if(!i||cloOf(i)==='me')continue;t.moved[id]=i.clo===undefined?null:i.clo;i.clo='me';await dbPut(i)}}
- else{for(const id of Object.keys(t.moved||{})){const i=itemById(id);if(!i)continue;const o=t.moved[id];if(o===null)delete i.clo;else i.clo=cloById(o)?o:t.from;await dbPut(i)}t.back=true}}
+ if(toMe){t.moved={};await syncMoved(t);return true}
+ let all=true;for(const id of Object.keys(t.moved||{}))if(!await backPiece(t,id))all=false;
+ if(all)t.back=true;return all}
 document.addEventListener('input',e=>{if(S.f&&e.target.id==='q')S.f.q=e.target.value});
 document.addEventListener('change',e=>{if(!S.f)return;if(e.target.id==='da'){S.f.a=e.target.value;if(S.f.b&&S.f.b<S.f.a)S.f.b=S.f.a;render()}if(e.target.id==='db'){S.f.b=e.target.value;render()}});
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-act]');if(!el)return;if(el.classList.contains('sheet-bg')&&e.target!==el)return;
- const a=el.dataset.act,v=el.dataset.v,t=tripOf(S.id),f=S.f;
+ const a=el.dataset.act,v=el.dataset.v,t=tripOf(S.id),f=S.f;S.note='';
  if(a==='list'){S.view='list';S.f=null}
  else if(a==='new'){if(!S.items.length){S.err=T.empty;render();return}S.err='';S.f=newF();S.view='form'}
  else if(a==='find'){const q=(document.getElementById('q').value||'').trim();if(!q)return;f.q=q;f.res=null;try{f.res=await geo(q)}catch(_){f.res=[]}}
@@ -302,25 +357,26 @@ document.addEventListener('click',async e=>{
  else if(a==='create'){
   if(!(f.dest&&validRange(f.a,f.b)&&f.occs.length))return;f.busy=true;render();
   const tr={id:uid(),name:f.dest.name.split(',')[0],dest:f.dest,a:f.a,b:f.b,occs:f.occs,from:f.from,ids:[],days:{},wx:{},wxState:'',extras:(XTRA||T.ex).map((x,k)=>({id:'x'+k+Date.now().toString(36),t:x,d:false})),chk:{},moved:null,back:false};
-  try{const all=await forecast(f.dest);for(const d of rangeD(f.a,f.b))if(all[d])tr.wx[d]=all[d];if(!Object.keys(tr.wx).length)tr.wxState='none'}catch(_){tr.wxState='fail'}
+  await loadTripWx(tr);
   build(tr);TRIPS.push(tr);saveTrips();S.id=tr.id;S.view='trip';S.tab='bag';S.f=null}
- else if(a==='open'){S.id=v;S.view='trip';S.tab='bag'}
+ else if(a==='open'){S.id=v;S.view='trip';S.tab='bag';freshWx(tripOf(v))}
  else if(a==='tab'){S.tab=v}
  else if(a==='chk'){t.chk=t.chk||{};t.chk[v]=!t.chk[v];saveTrips()}
  else if(a==='out'){const gaps=Object.keys(t.days).filter(d=>t.days[d].includes(v));
   t.ids=t.ids.filter(x=>x!==v);for(const d of gaps)t.days[d]=t.days[d].filter(x=>x!==v);
-  for(const d of gaps)t.days=plan(t,t.ids,d,true).days;saveTrips()}
+  for(const d of gaps)dayPlan(t,t.ids,d,true);await syncMoved(t);saveTrips()}
  else if(a==='addp'){S.sheet={k:'add'}}
- else if(a==='addone'){if(!t.ids.includes(v))t.ids.push(v);saveTrips()}
- else if(a==='regen'){build(t);t.chk={};saveTrips()}
- else if(a==='regenday'){const p=plan(t,[...new Set([...t.ids,...poolFor(t).map(i=>i.id)])],v);t.days=p.days;for(const id of t.days[v]||[])if(!t.ids.includes(id))t.ids.push(id);saveTrips()}
+ else if(a==='addone'){if(!t.ids.includes(v))t.ids.push(v);await syncMoved(t);saveTrips()}
+ else if(a==='wxkeep'){delete t.wxNew;saveTrips()}
+ else if(a==='regen'){if(S.regen)return;if(!ended(t)&&(!t.wxNew||Date.now()-(t.wxT||0)>6e5)){S.regen=true;render();await loadTripWx(t);S.regen=false}build(t);t.chk={};await syncMoved(t);saveTrips()}
+ else if(a==='regenday'){dayPlan(t,[...new Set([...t.ids,...poolFor(t).map(i=>i.id)])],v);for(const id of t.days[v]||[])if(!t.ids.includes(id))t.ids.push(id);await syncMoved(t);saveTrips()}
  else if(a==='mark'){await moveTrip(t,true);saveTrips()}
  else if(a==='giveback'){await moveTrip(t,false);saveTrips()}
  else if(a==='xchk'){const x=t.extras.find(q=>q.id===v);if(x)x.d=!x.d;saveTrips()}
  else if(a==='xdel'){t.extras=t.extras.filter(q=>q.id!==v);XTRA=t.extras.map(q=>q.t);ls.set('tripExtras',JSON.stringify(XTRA));saveTrips()}
  else if(a==='xadd'){const i=document.getElementById('xn'),s=(i.value||'').trim().slice(0,60);if(s){t.extras.push({id:'x'+Date.now().toString(36),t:s,d:false});XTRA=t.extras.map(q=>q.t);ls.set('tripExtras',JSON.stringify(XTRA));saveTrips()}}
  else if(a==='delask'){S.sheet={k:'del'}}
- else if(a==='delyes'){TRIPS=TRIPS.filter(x=>x.id!==S.id);saveTrips();S.sheet=null;S.view='list'}
+ else if(a==='delyes'){if(out(t)&&!await moveTrip(t,false)){saveTrips();S.sheet=null;render();return}TRIPS=TRIPS.filter(x=>x.id!==S.id);saveTrips();S.sheet=null;S.view='list'}
  else if(a==='sclose'){S.sheet=null}
  render()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='xn'){document.querySelector('[data-act=xadd]').click()}if(e.key==='Enter'&&e.target.id==='q'){document.querySelector('[data-act=find]').click()}});
@@ -329,7 +385,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='xn'){
  if(!ok){document.getElementById('app').innerHTML=`<div class="pad" style="padding-top:30px">${T.noDb}</div>`;return}
  S.items=await dbAll();
  const h=location.hash.match(/trip=([\w-]+)/);if(h&&tripOf(h[1])){S.id=h[1];S.view='trip'}
- render();window.__ready=true})();
+ render();window.__ready=true;if(S.view==='trip')freshWx(tripOf(S.id))})();
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()}); // the closet may have changed meanwhile
 </script>
 </body>
 </html>

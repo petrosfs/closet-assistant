@@ -237,7 +237,7 @@ occasion:'Περίσταση',occs:{casual:'Καθημερινά',home:'Σπίτ
 withOuter:'Με εξωτερικό (μπουφάν, παλτό)',go:'Πρότεινε συνδυασμούς',again:'Άλλες προτάσεις',
 needBase:'Χρειάζεται τουλάχιστον ένα φόρεμα ή μια ολόσωμη φόρμα, ή ένα πάνω και ένα κάτω.',
 needOuter:'Δεν έχεις αποθηκεύσει εξωτερικό, οπότε οι προτάσεις είναι χωρίς.',
-imgErr:'Δεν μπόρεσα να διαβάσω τη φωτογραφία.',
+fullErr:'Δεν αποθηκεύτηκε: ο χώρος της συσκευής γέμισε. Ελευθέρωσε χώρο ή άδειασε τον κάδο της εφαρμογής και δοκίμασε ξανά.',saveErr:'Δεν αποθηκεύτηκε. Δοκίμασε ξανά.',importPart:(n,m)=>`Ο χώρος δεν έφτασε: μπήκαν ${n} από τα ${m} νέα κομμάτια. Ελευθέρωσε χώρο και κάνε ξανά εισαγωγή του ίδιου αρχείου.`,tripSkip:n=>n===1?'1 κομμάτι είναι σε βαλίτσα και δεν προτείνεται.':n+' κομμάτια είναι σε βαλίτσα και δεν προτείνονται.',imgErr:'Δεν μπόρεσα να διαβάσω τη φωτογραφία.',
 reasons:{allNeutral:'Ουδέτερα χρώματα',oneColor:'Ένα χρώμα με ουδέτερα',analog:'Παρόμοιες αποχρώσεις',compl:'Συμπληρωματικά χρώματα',mix:'Χρωματικός συνδυασμός',patMix:'Ένα σχέδιο, τα άλλα μονόχρωμα'},
 note:'Τα δεδομένα αποθηκεύονται μόνο σε αυτή τη συσκευή. Αν καθαρίσεις τα δεδομένα του browser, χάνονται. Κάνε εξαγωγή αντιγράφου κατά διαστήματα.',
 coldHint:'Κασκόλ και γάντια προτείνονται μόνο όταν αυτό είναι τικαρισμένο.',
@@ -346,7 +346,7 @@ occasion:'Occasion',occs:{casual:'Everyday',home:'Home / lounge',smart:'Work / o
 withOuter:'With outerwear (jacket, coat)',go:'Suggest outfits',again:'More suggestions',
 needBase:'You need at least a dress or a jumpsuit, or one top and one bottom.',
 needOuter:'You have no outerwear saved, so suggestions are without.',
-imgErr:'Could not read the photo.',
+fullErr:'Not saved: the device is out of space. Free some space or empty the app’s bin and try again.',saveErr:'Not saved. Please try again.',importPart:(n,m)=>`Not enough space: ${n} of the ${m} new items were added. Free some space and import the same file again.`,tripSkip:n=>n===1?'1 piece is in a suitcase and is not suggested.':n+' pieces are in a suitcase and are not suggested.',imgErr:'Could not read the photo.',
 reasons:{allNeutral:'Neutral colours',oneColor:'One colour with neutrals',analog:'Similar shades',compl:'Complementary colours',mix:'Colour mix',patMix:'One pattern, the rest plain'},
 note:'Data is stored on this device only. Clearing browser data erases it. Export a backup from time to time.',
 coldHint:'Winter scarves and gloves are only suggested when this is ticked.',
@@ -599,7 +599,7 @@ let SKIN=ls.get('skin')||'auto';const SKINS={a:['#faf7fb','#7b4b94','#fff','#241
 if(SKIN!=='auto'&&!own(SKINS,SKIN))SKIN='auto';
 let THEME=ls.get('theme');if(!['auto','light','dark'].includes(THEME))THEME='auto';
 let T=I18N[LANG];
-const VERSION='1.2.0'; // shown in the side menu; when to raise it: docs/DEVELOPMENT.md, "Έκδοση"
+const VERSION='1.2.1'; // shown in the side menu; when to raise it: docs/DEVELOPMENT.md, "Έκδοση"
 function cleanFav(a){const seen=new Set(),out=[];
  for(const f of Array.isArray(a)?a:[]){
   const ids=f&&Array.isArray(f.ids)?f.ids.filter(x=>typeof x==='string'&&/^[\w.-]{1,64}$/.test(x)).slice(0,12):[];
@@ -724,6 +724,11 @@ function tripHtml(){
  const t=Array.isArray(a)?a.find(x=>x&&x.moved&&!x.back&&typeof x.b==='string'&&x.b<today()):null;
  if(!t)return '';
  return notice(T.tripBack(esc(t.name||'')),`<a class="btn" style="text-decoration:none" href="travel.html#trip=${encodeURIComponent(t.id)}">${T.tripOpen}</a>`)}
+// Pieces of a trip marked "with me" and not back yet: they are in the suitcase, so the closet they left does not suggest them. In another closet
+// (the place of the trip) they are suggested, like every "with me" piece.
+function packedIds(){
+ let a=[];try{a=JSON.parse(ls.get('trips'))}catch(e){}
+ return new Set((Array.isArray(a)?a:[]).filter(t=>t&&t.moved&&!t.back&&Array.isArray(t.ids)&&(cloById(t.from)?t.from:CLO[0].id)===S.clo).flatMap(t=>t.ids))}
 function sugHtml(){
  if(!S.cloSug||!cloById(S.cloSug)||S.cloSug===S.clo)return '';
  return notice(T.sugBanner(esc(cloName(S.cloSug))),`<button class="btn" data-act="sugyes">${T.sugYes}</button><button class="btn sec" data-act="sugno">${T.sugNo}</button>`)}
@@ -751,7 +756,14 @@ function openDB(){return new Promise(res=>{try{const r=indexedDB.open('closet',1
 const store=m=>db.transaction('items',m).objectStore('items');
 const reqP=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function dbAll(){return db?reqP(store('readonly').getAll()):mem}
-async function dbPut(o){if(db)await reqP(store('readwrite').put(o));else{mem=mem.filter(x=>x.id!==o.id);mem.push(o)}}
+/* A write counts only when its transaction has finished: a full device often shows up there and not on the request. A failed write tells the
+   person (unless quiet) and stops whatever asked for it; an open form stays open with everything in it. */
+const txP=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok();t.onabort=t.onerror=()=>no(t.error||new Error('write'))});
+async function dbPut(o,quiet){
+ if(!db){mem=mem.filter(x=>x.id!==o.id);mem.push(o);return}
+ try{const t=db.transaction('items','readwrite'),p=txP(t);try{t.objectStore('items').put(o)}catch(e){p.catch(()=>{});throw e}await p}
+ catch(e){const x=new Error('not saved: '+(e&&e.name));x.notSaved=true;x.full=!!e&&e.name==='QuotaExceededError';if(!quiet)toast(x.full?T.fullErr:T.saveErr);throw x}}
+addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.notSaved){e.preventDefault();reload().then(()=>{S.outfits=null;render()},()=>{})}});
 async function dbDel(id){if(db)await reqP(store('readwrite').delete(id));else mem=mem.filter(x=>x.id!==id)}
 /* A deleted item stays in the store with del = the time of deletion (S.trash) for BIN_DAYS days; everything else sees only S.items. */
 const BIN_DAYS=30;
@@ -796,7 +808,7 @@ const SET_OK={lang:v=>own(I18N,v),theme:v=>['auto','light','dark'].includes(v),s
  loc:v=>{try{const o=JSON.parse(v);return !!o&&typeof o.name==='string'&&o.name.length<200&&Number.isFinite(o.lat)&&Number.isFinite(o.lon)}catch(_){return false}},
  cloGeo:v=>v==='0'||v==='1',
  // trip mode (travel.html) keeps its data in these two keys; here they only travel with the backup
- trips:v=>{try{const a=JSON.parse(v),D=/^\d{4}-\d{2}-\d{2}$/;return Array.isArray(a)&&a.length<=60&&v.length<2e6&&a.every(t=>t&&typeof t.id==='string'&&t.id.length<40&&typeof t.name==='string'&&t.name.length<200&&t.dest&&Number.isFinite(t.dest.lat)&&Number.isFinite(t.dest.lon)&&D.test(t.a)&&D.test(t.b)&&t.a<=t.b&&Array.isArray(t.ids)&&t.ids.every(x=>typeof x==='string')&&t.days&&typeof t.days==='object'&&Array.isArray(t.extras)&&t.extras.every(x=>x&&typeof x.t==='string'&&x.t.length<100)&&Array.isArray(t.occs)&&typeof t.from==='string')}catch(_){return false}},
+ trips:v=>{try{const a=JSON.parse(v),D=/^\d{4}-\d{2}-\d{2}$/;return Array.isArray(a)&&a.length<=500&&v.length<4e6&&a.every(t=>t&&typeof t.id==='string'&&t.id.length<40&&typeof t.name==='string'&&t.name.length<200&&t.dest&&Number.isFinite(t.dest.lat)&&Number.isFinite(t.dest.lon)&&D.test(t.a)&&D.test(t.b)&&t.a<=t.b&&Array.isArray(t.ids)&&t.ids.every(x=>typeof x==='string')&&t.days&&typeof t.days==='object'&&Array.isArray(t.extras)&&t.extras.every(x=>x&&typeof x.t==='string'&&x.t.length<100)&&Array.isArray(t.occs)&&typeof t.from==='string')}catch(_){return false}},
  tripExtras:v=>{try{const a=JSON.parse(v);return Array.isArray(a)&&a.length<=60&&a.every(x=>typeof x==='string'&&x.length<100)}catch(_){return false}}};
 function cleanSettings(o){const r={};if(o&&typeof o==='object')for(const k of SET_KEYS)if(typeof o[k]==='string'&&SET_OK[k](o[k]))r[k]=o[k];return r}
 // Storage: ask the browser to keep the data (it may refuse), and show how much space is used.
@@ -821,6 +833,10 @@ function exportData(){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='closet-backup-'+new Date().toISOString().slice(0,10)+'.json';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+// Backup: trips that are not here are added; one that is here stays as it is now.
+function mergeTrips(v){
+ if(!v)return;let a=[];try{a=JSON.parse(ls.get('trips'))}catch(_){}if(!Array.isArray(a))a=[];
+ const add=JSON.parse(v).filter(t=>!a.some(x=>x&&x.id===t.id));if(add.length)ls.set('trips',JSON.stringify([...a,...add]))}
 async function importData(file){
  let items,jl=null,jf=[],jr=[],jpl=[],js={},jc=[];
  try{const j=JSON.parse(await file.text());items=Array.isArray(j)?j:j.items;jl=Array.isArray(j)?null:j.learn;jf=Array.isArray(j)?[]:cleanFav(j.fav);jr=Array.isArray(j)?[]:cleanRate(j.rate);jpl=Array.isArray(j)?[]:cleanPlan(j.plan);js=Array.isArray(j)?{}:cleanSettings(j.settings);jc=Array.isArray(j)?[]:cleanClo(j.closets);if(!Array.isArray(items))throw 0}
@@ -831,8 +847,11 @@ async function importData(file){
  const cur=new Map((await dbAll()).filter(i=>!i.del).map(i=>[i.id,i])),fresh=ok.filter(i=>!cur.has(i.id)),old=ok.filter(i=>cur.has(i.id));
  if(!confirm(T.confirmImport(fresh.length,old.length)))return;
  mergeClo(jc);
- for(const it of fresh)await dbPut(it);
- for(const it of old){const o=cur.get(it.id),w=[...new Set([...(o.w||[]),...(it.w||[])])].sort().slice(-400);if(w.length>(o.w||[]).length)await dbPut({...o,w})}
+ let put=0;
+ try{for(const it of fresh){await dbPut(it,true);put++}
+ for(const it of old){const o=cur.get(it.id),w=[...new Set([...(o.w||[]),...(it.w||[])])].sort().slice(-400);if(w.length>(o.w||[]).length)await dbPut({...o,w},true)}}
+ catch(e){await reload();S.outfits=null;render();toast(!e||!e.full?T.saveErr:put<fresh.length?T.importPart(put,fresh.length):T.fullErr);return}
+ mergeTrips(js.trips);delete js.trips;if(ls.get('tripExtras'))delete js.tripExtras; // not settings: what is here stays
  try{const lj=cleanLearn(jl);if(lj.cat.length||lj.col.length||lj.dup.neg.length||lj.dup.pairs.length||Object.keys(lj.dup.weak).length){// importing the same backup twice must not double the remembered examples
   const ky=x=>JSON.stringify(x&&x.e?{...x,e:Array.from(x.e)}:x),nw=(a,b)=>{const k=new Set(a.map(ky));return b.filter(x=>!k.has(ky(x)))},nc=nw(LEARN.cat,lj.cat);
   LEARN.cat=[...LEARN.cat,...nc].slice(-LEARN_MAX.cat);LEARN.col=[...LEARN.col,...nw(LEARN.col,lj.col)].slice(-LEARN_MAX.col);LEARN.dup.neg=[...LEARN.dup.neg,...nw(LEARN.dup.neg,lj.dup.neg)].slice(-50);LEARN.dup.pairs=[...new Set([...LEARN.dup.pairs,...lj.dup.pairs])].slice(-200);for(const k in lj.dup.weak)LEARN.dup.weak[k]=Math.max(LEARN.dup.weak[k]||0,lj.dup.weak[k]);if(nc.length)LEARN.st={n:LEARN.st.n+lj.st.n,ok:LEARN.st.ok+lj.st.ok};saveLearn()}}catch(_){}
@@ -1868,7 +1887,7 @@ async function auditPhoto(it){
    out.push({id:it.id,code:'col',kind:'err',msg:T.aCol(cname(it.color),cname(top.id)),fix:{color:top.id},fixLbl:cname(top.id),lab:top.lab})}catch(_){}}
  if(S.ml&&ML.ready&&it.cat!=='jewelry'){try{
   let emb=emOf(it);
-  if(!emb){emb=Array.from(await embedImg(it.img));const cur=S.items.find(x=>x.id===it.id);if(cur){cur.em=i8b64(q8(emb));await dbPut(cur)}}
+  if(!emb){emb=Array.from(await embedImg(it.img));const cur=S.items.find(x=>x.id===it.id);if(cur){cur.em=i8b64(q8(emb));await dbPut(cur,true).catch(()=>{})}}
   const cats=new Set(Object.keys(I18N.el.cats).filter(c=>c!=='jewelry'&&(!catHid(c)||c===it.cat)));
   const nb=neighbours(emb,cats).filter(x=>x.s<0.98); // not the item's own remembered copy
   const rc=rankCats(emb,nb,cats),t=rc.ranked[0],own_=(rc.ranked.find(r=>r.cat===it.cat)||{score:0}).score;
@@ -2116,13 +2135,15 @@ function keep(root){
 // what an item is called on screen: its sub-type when it has one, else its category
 const kind=i=>i.sub&&T.subs[i.sub]?T.subs[i.sub]:T.cats[i.cat];
 const strip=x=>x.replace(/^[^\p{L}]+/u,'');
-const hay=i=>[T.cats[i.cat],i.desc||'',...(i.txt||[]),...colsOf(i).filter(c=>own(P,c)).map(cname),i.brand||'',i.mat?T.mats[i.mat]:'',busy(i)?T.pats[patOf(i)]:'',i.sub?T.subs[i.sub]:'',...occOf(i).map(o=>T.occs[o]),...ssnOf(i).map(x=>T.ssns[x])].join(' ').toLowerCase();
+// Search ignores accents, capitals and the two forms of the small sigma.
+const plain=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
+const hay=i=>plain([T.cats[i.cat],i.desc||'',...(i.txt||[]),...colsOf(i).filter(c=>own(P,c)).map(cname),i.brand||'',i.mat?T.mats[i.mat]:'',busy(i)?T.pats[patOf(i)]:'',i.sub?T.subs[i.sub]:'',...occOf(i).map(o=>T.occs[o]),...ssnOf(i).map(x=>T.ssns[x])].join(' '));
 const fxCount=()=>{const f=S.fx;return (f.col?1:0)+(f.ssn?1:0)+(f.occ?1:0)+(f.pat?1:0)+(f.sort!=='new'?1:0)};
 const passFx=i=>{const f=S.fx;return (!f.col||colsOf(i).some(c=>fam(c)===f.col))&&(!f.ssn||seasonOk(i,[f.ssn]))&&(!f.occ||occOf(i).includes(f.occ))&&(!f.pat||patOf(i)===f.pat)};
 // second row of the navigation: a sub-type, an accessory category, or '-' for items without a sub-type
 const passSub=i=>{const v=S.subF;return !v||(v==='-'?!i.sub:(i.sub===v||i.cat===v))};
 function closetList(src){
- const cats=NAV[S.nav],q=(S.cq||'').trim().toLowerCase();
+ const cats=NAV[S.nav],q=plain((S.cq||'').trim());
  const l=(src||vItems()).filter(i=>(!cats||cats.includes(i.cat))&&passSub(i)&&passFx(i)&&(!q||hay(i).includes(q)));
  const so=S.fx.sort;
  return so==='old'?[...l].reverse():so==='most'?l.sort((a,b)=>wearsOf(b)-wearsOf(a)):so==='least'?l.sort((a,b)=>wearsOf(a)-wearsOf(b)):l}
@@ -2557,14 +2578,15 @@ async function doSave(a){
   if(d.clo==='me'||cloById(d.clo))it.clo=d.clo;
   if(Array.isArray(d.ok)&&d.ok.length)it.ok=d.ok;
   if(it.img){if(d.emb)it.em=i8b64(q8(d.emb));else if(typeof d.em==='string'&&!d.newImg)it.em=d.em}
+  await dbPut(it);
+  hcache.delete(it.id);if(d.lb==='busy')d.sid=it.id;
   // every save teaches: a new item, and also a correction of an existing one
   try{
    if(isNew&&d.lab&&d.color&&!own(PXP,d.color)&&(d.color!==d.auto||d.color!==d.det))learnColor(d.lab,d.color);
    if(it.em)learnItem(dq8(Array.from(b64i8(it.em))),it);
    if(isNew&&Array.isArray(d.guess)&&d.cat&&!d.counted){LEARN.st.n++;if(d.guess[0].cat===d.cat)LEARN.st.ok++;d.counted=true;saveLearn()}
   }catch(_){}
-  hcache.delete(it.id);if(d.lb==='busy')d.sid=it.id;
-  await dbPut(it);await reload();S.outfits=null;
+  await reload();S.outfits=null;
   if(a==='savemore'&&isNew)draft=newDraft();
   else if(isNew&&queue.length)advance();
   else{draft=null;queue=[];qTotal=0;qIndex=0}
@@ -2579,11 +2601,11 @@ async function doSearch(){
 // again=true: the person asked for other suggestions, so the ones already shown step back
 function runPlan(again){
   const must=mustItem();
-  const all=multi()?poolOf(S.clo):S.items,pool=all.filter(i=>!i.wash),n=all.length-pool.length;
+  const all=multi()?poolOf(S.clo):S.items,away=packedIds(),home=all.filter(i=>!(i.clo==='me'&&away.has(i.id))),gone=all.length-home.length,pool=home.filter(i=>!i.wash),n=home.length-pool.length;
   const r=plan(pool,S.occ,curWx(),S.outer,S.mood,must,S.day,again?S.shown:[]);
   S.outfits=r.outfits;S.ctx=r.ctx||null;
   S.shown=[...(again?S.shown:[]),...(r.outfits||[]).map(o=>baseKey(o.main))].slice(-15);
-  S.msg=[...r.msgs.map(k=>T[k]),n?T.washSkip(n):''].filter(Boolean).join(' ');
+  S.msg=[...r.msgs.map(k=>T[k]),n?T.washSkip(n):'',gone?T.tripSkip(gone):''].filter(Boolean).join(' ');
   render()}
 document.addEventListener('click',async e=>{
  if(e.target.classList&&e.target.classList.contains('sheet-bg')){closeTop();return}
@@ -2820,6 +2842,8 @@ document.addEventListener('change',async e=>{
 });
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNear()});
+// Back from the trip page: the browser may show this page as it was left, but the trip may have moved pieces.
+addEventListener('pageshow',e=>{if(e.persisted)reload().then(()=>{S.outfits=null;render()})});
 // Home-screen install (PWA): offline copy through sw.js; Chrome/Android offers an install prompt that the Settings button can open.
 let INST=null;
 const INSTALLED=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}};
